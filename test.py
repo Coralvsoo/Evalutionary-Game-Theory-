@@ -1,6 +1,6 @@
 """Hand checks for game.py
 Run "pip install pytest" beforehand
-Run with:  pytest -v test_game.py
+Run with:  pytest -v test.py
 
 """
 import itertools
