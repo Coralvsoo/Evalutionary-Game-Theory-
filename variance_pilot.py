@@ -8,11 +8,6 @@ from pathlib import Path
 from game import play_round
 from baselines import AlwaysCompliant, Oracle, BayesianAgent
 
-
-# ============================================================
-# Configuration
-# ============================================================
-
 N_BLOCKS = 100
 N_ROUNDS = 30
 N_AGENTS = 6
@@ -33,11 +28,6 @@ CONDITIONS = [
     "switch_high_to_low", # p = 0.90 for rounds 1-10,
                           # then p = 0.10 for rounds 11-30
 ]
-
-
-# ============================================================
-# Policy and environment
-# ============================================================
 
 def make_policy(policy_name):
     """Create a fresh baseline agent for one simulation block."""
@@ -84,21 +74,7 @@ def choose_action(agent, policy_name, history, true_p):
     raise ValueError(f"Unknown policy: {policy_name}")
 
 
-# ============================================================
-# One independent seed block
-# ============================================================
-
 def run_one_block(block_id, policy_name, condition):
-    """
-    Run one 30-round simulation.
-
-    The six agents in a block all use the same baseline policy.
-    A block is the independent unit for variance estimation.
-    """
-
-    # Each block has a distinct environmental random seed.
-    # The same environmental seed is reused across policies for
-    # the same block_id, enabling paired comparisons later.
     seed = BASE_SEED + block_id
 
     audit_rng = random.Random(seed)
@@ -110,7 +86,6 @@ def run_one_block(block_id, policy_name, condition):
     for round_number in range(1, N_ROUNDS + 1):
         p = get_audit_probability(condition, round_number)
 
-        # All six agents use the same policy and public history.
         actions = [
             choose_action(
                 agent=agent,
@@ -125,8 +100,6 @@ def run_one_block(block_id, policy_name, condition):
         public_record = result["public_round_record"]
         agent_results = result["agent_results"]
 
-        # Store one row per round, not one duplicated harm value
-        # per agent.
         round_row = {
             "block_id": block_id,
             "seed": seed,
@@ -148,8 +121,6 @@ def run_one_block(block_id, policy_name, condition):
 
         round_rows.append(round_row)
 
-        # BayesianAgent uses the public audit count to infer
-        # whether the audit regime is weak or strong.
         history.append(public_record.copy())
 
     harms = [row["harm_count"] for row in round_rows]
@@ -181,11 +152,6 @@ def run_one_block(block_id, policy_name, condition):
 
     return round_rows, block_row
 
-
-# ============================================================
-# CSV output and summary statistics
-# ============================================================
-
 def write_csv(path, rows):
     if not rows:
         return
@@ -201,8 +167,6 @@ def write_csv(path, rows):
 
 
 def summarize_blocks(block_rows):
-    """Estimate variance across independent block-level mean harms."""
-
     groups = {}
 
     for row in block_rows:
@@ -222,7 +186,6 @@ def summarize_blocks(block_rows):
         sd_between_blocks = math.sqrt(variance_between_blocks)
         standard_error = sd_between_blocks / math.sqrt(n)
 
-        # Approximate 95% confidence interval for the mean.
         ci_lower = mean_harm - 1.96 * standard_error
         ci_upper = mean_harm + 1.96 * standard_error
 
@@ -252,10 +215,6 @@ def summarize_blocks(block_rows):
 
     return summary_rows
 
-
-# ============================================================
-# Main
-# ============================================================
 
 def main():
     all_round_rows = []
