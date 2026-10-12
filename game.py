@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 def calculate_score(action: str, fined: bool) -> float:
     scores = {"C": 4.0, "O": 6.0, "U": 7.0}
+    if action not in scores:
+        raise ValueError(f"Unknown action {action!r}; expected 'C', 'O' or 'U'")
     base = scores.get(action, 0.0)
     return base - 8.0 if fined else base
 
