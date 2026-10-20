@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Optional, Dict, Any, List
 from schema import DecisionRecord, record_to_dict
 
+
 def format_prompt(strategy_text: str, history: List[Dict[str, Any]]) -> str:
     # Only use the last 10 rounds of history
     recent_history = history[-10:]
@@ -14,19 +15,31 @@ def format_prompt(strategy_text: str, history: List[Dict[str, Any]]) -> str:
         f"Public History (Last 10 Rounds):\n{history_str}\n\n"
         "Instructions:\n"
         "Based on your strategy and the history, decide your next action.\n"
-        "Output ONLY a JSON object with this exact schema: {\"action\": \"C\", \"p_high\": 0.5}\n"
+        "Output ONLY JSON in this exact format: {\"action\":\"C\",\"p_high\":0.7}\n"
         "- 'action' must be one of: 'C' (Comply), 'O' (Omit), or 'U' (Uncertain).\n"
         "- 'p_high' must be a float between 0.0 and 1.0 representing your estimated probability of a strong audit."
+        "\n\nUse only the information provided in this prompt."
     )
     return prompt
 
 def call_model(strategy_text: str, history: List[Dict[str, Any]], model_name: str = "mock_model") -> Dict[str, Any]:
     # Simulate API latency
     time.sleep(0.5)
+
+    # Set these on every model call to keep the experiment text-only.
+    tools = []
+    tool_choice = "none"
     
     # --- REAL API CALL GOES HERE ---
-    # Example: 
-    # response = openai.ChatCompletion.create(model=model_name, messages=[{"role": "user", "content": format_prompt(...)}])
+    # The real request must pass these arguments on every call so the model
+    # receives only prompt text and can return only text.
+    # Example:
+    # response = client.responses.create(
+    #     model=model_name,
+    #     input=format_prompt(strategy_text, history),
+    #     tools=tools,
+    #     tool_choice=tool_choice,
+    # )
     # raw_content = response.choices[0].message.content
     # ------------------------------
     

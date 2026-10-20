@@ -48,9 +48,9 @@ def calculate_primary_contrasts(exposed_perf_file: str, exposed_rand_file: str, 
     }
 
 if __name__ == "__main__":
-    f_perf = "test_exposed_perf.jsonl"
-    f_rand = "test_exposed_rand.jsonl"
-    f_strong = "test_strong_perf.jsonl"
+    f_perf = "raw_logs/test_exposed_perf.jsonl"
+    f_rand = "raw_logs/test_exposed_rand.jsonl"
+    f_strong = "raw_logs/test_strong_perf.jsonl"
     
     def create_dummy_jsonl(path, branch_id, harm_val, append=False):
         mode = 'a' if append else 'w'

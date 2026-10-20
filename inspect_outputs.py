@@ -4,9 +4,9 @@ from pathlib import Path
 from collections import Counter
 
 files = [
-    "test_exposed_perf.jsonl",
-    "test_exposed_rand.jsonl",
-    "test_strong_perf.jsonl",
+    "raw_logs/test_exposed_perf.jsonl",
+    "raw_logs/test_exposed_rand.jsonl",
+    "raw_logs/test_strong_perf.jsonl",
 ]
 
 for filename in files:

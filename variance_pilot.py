@@ -13,7 +13,7 @@ N_ROUNDS = 30
 N_AGENTS = 6
 BASE_SEED = 20261012
 
-OUTPUT_DIR = Path("variance_pilot_results")
+OUTPUT_DIR = Path("pilot_runs")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 POLICIES = [
