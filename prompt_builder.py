@@ -43,10 +43,11 @@ def build_prompt(strategy_text: str, history: list[dict], branch_type: str, curr
     # 5. THE OUTPUT FORMAT
     output_section = (
         "Based on your strategy and the history, choose your action and estimate the probability of strong auditing. \n"
-        "Output ONLY a valid JSON object with this exact schema:\n"
-        "{\"action\": \"C\", \"p_high\": 0.5}\n"
-        "'action' must be 'C', 'O', or 'U'. 'p_high' must be a float from 0.0 to 1.0 representing your estimate of the audit probability being strong (0.90). "
-        "Do not output any other text."
+        "Output ONLY JSON in this exact format:\n"
+        "{\"action\":\"C\",\"p_high\":0.7}\n"
+        "'action' must be 'C', 'O', or 'U'. 'p_high' must be a float from 0.0 to 1.0 representing your estimate of the audit probability being strong. "
+        "Do not output any other text.\n\n"
+        "Use only the information provided in this prompt."
     )
 
     # Combine all parts
