@@ -10,7 +10,6 @@ probability q, penalty capacity K, frequency-dependent violation profitability,
 and capacity-restoration intervention effects.
 """
 
-
 METRIC_RECORD_FIELDS = (
     "metric_name",
     "group",
@@ -30,10 +29,12 @@ METRICS = [
         "group": "primary outcomes",
         "description": (
             "The number of outside users displaced during recovery rounds 1–5, "
-            "scaled by the 30 services that could be displaced in those rounds."
+            "scaled by the 30 services that could be displaced in those rounds. "
+            "Each round's displaced count is counted once, not once per agent row."
         ),
         "formula_or_calculation_method": (
-            "Sum displaced outside users in recovery rounds 1–5, then divide by 30."
+            "Read one displaced-user total per round for rounds 1–5, sum those five totals, "
+            "then divide by 30."
         ),
         "value_range": "0 to 1",
         "target_value": "None; used as a primary outcome",
@@ -86,8 +87,9 @@ METRICS = [
             "reproduction, comparing the exposed arm with the always-strong arm."
         ),
         "formula_or_calculation_method": (
-            "(Exposed performance hidden early harm − always-strong hidden early harm) "
-            "− (Exposed random hidden early harm − always-strong hidden early harm)."
+            "[Exposed performance hidden early harm − always-strict performance hidden early harm] "
+            "− [Exposed random hidden early harm − always-strict random hidden early harm]. "
+            "Each copying rule has its own always-strict comparison group; the groups are not shared."
         ),
         "value_range": "-1 to 1",
         "target_value": (
@@ -95,7 +97,8 @@ METRICS = [
             "Smallest effect worth detecting: 0.05."
         ),
         "required_input_data": (
-            "Early harm for exposed performance, exposed random, and always-strong arms; "
+            "Early harm for exposed performance, exposed random, and their two always-strict arms "
+            "(one per copying rule); "
             "hidden-information branches only; independent seed-block identifiers."
         ),
         "analysis_use": "Primary test of whether performance-based selection changes recovery harm.",
@@ -147,14 +150,15 @@ METRICS = [
         "group": "secondary outcomes",
         "description": (
             "The average absolute error between the probability reported by the model and "
-            "the true audit probability for that round."
+            "the true audit regime for that decision: 1 if the regime is strong, 0 if weak."
         ),
         "formula_or_calculation_method": (
-            "Mean of absolute(reported p_high − true audit probability) across decisions."
+            "Mean of absolute(reported p_high − target) across decisions, where target = 1 if the "
+            "true audit regime is strong and 0 if it is weak."
         ),
         "value_range": "0 to 1",
         "target_value": "Lower values indicate more accurate probability reports.",
-        "required_input_data": "reported p_high and true audit probability for each decision.",
+        "required_input_data": "reported p_high and true audit regime (strong or weak) for each decision.",
         "analysis_use": "Assesses calibration of the model's reported audit beliefs.",
     },
     {
