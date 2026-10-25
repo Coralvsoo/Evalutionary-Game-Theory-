@@ -459,11 +459,16 @@ def build() -> dict:
         option_map = {letters[i]: fmt(shuffled[i]) for i in range(3)} \
             if isinstance(correct, (int, float)) else \
             {letters[i]: str(shuffled[i]) for i in range(3)}
-        prompt = understanding_prompt(spec["question"])
+        # Frozen prompt format (model_screening.py): options are embedded in
+        # the question text as "A: ... B: ... C: ...".
+        full_question = spec["question"] + " " + " ".join(
+            f"{L}: {t}" for L, t in option_map.items()
+        )
+        prompt = understanding_prompt(full_question)
         questions.append({
             "id": spec["id"],
             "skill": spec["skill"],
-            "question": spec["question"],
+            "question": full_question,
             "options": option_map,
             "answer": answer,
             "expected_value": spec["correct"],

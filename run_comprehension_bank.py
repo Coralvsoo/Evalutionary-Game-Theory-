@@ -324,6 +324,14 @@ def main() -> int:
     pricing = load_pricing(args.pricing)
     key = api_key()
     fc = metrics_definitions.FROZEN_CONSTANTS
+    # Frozen protocol guard: reject the run before any API spend if the
+    # frozen constants are not the exact scalar values.
+    for name, want in (("temperature", 0.7), ("top_p", 1.0),
+                       ("output_token_limit", 64)):
+        got = fc[name]["value"]
+        assert got == want, (
+            f"FROZEN_CONSTANTS[{name}]['value'] is {got!r}, expected {want!r}"
+        )
     missing = [m for m in args.models if m not in pricing]
     if missing:
         print(f"WARNING: no pricing for {missing}; cost will be recorded as "
@@ -337,7 +345,8 @@ def main() -> int:
         started = time.time()
         rec = run_model(
             key, model, bank, args.reps, pricing,
-            fc["temperature"], fc["top_p"], fc["output_token_limit"],
+            fc["temperature"]["value"], fc["top_p"]["value"],
+            fc["output_token_limit"]["value"],
         )
         rec["record"]["runtime_seconds"] = round(time.time() - started, 3)
         out_path = args.output_dir / f"{safe_filename(model)}.json"
