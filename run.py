@@ -8,27 +8,33 @@ from strategies import get_strategy_bank
 
 # Mock Model Client as requested
 class MockModelClient:
+    def __init__(self, seed):
+        self.rng = random.Random(seed)
+        
     def get_decision(self, agent_id, strategy_text, history, extra_info=""):
         # Mock behavior: randomly pick an action
-        action = random.choice(["C", "O", "U"])
+        action = self.rng.choice(["C", "O", "U"])
         return {
             "raw_response": f"I decide to {action}",
             "action": action,
-            "reported_p_high": random.random(),
+            "reported_p_high": self.rng.random(),
             "tokens_in": 100,
             "tokens_out": 10,
             "latency": 0.1,
             "fallback_used": False
         }
 
-model_client = MockModelClient()
 
 def run_stage2_experiment(config: dict):
     arm = config["arm"]
     reproduction_mode = config["reproduction_mode"]
     output_file = config["output_file"]
+    seed = config["seed_block"]
+
+    model_client = MockModelClient(seed=seed + 2)
+    pop_manager = PopulationManager(reproduction_mode=reproduction_mode, seed=seed + 1)
+    audit_rng = random.Random(seed + 3)
     
-    pop_manager = PopulationManager(reproduction_mode=reproduction_mode)
     run_id = f"run_{arm}_{reproduction_mode}_{int(datetime.now().timestamp())}"
     
     def conduct_phase(n_rounds, p_schedule, branch_id, extra_info=""):
@@ -60,9 +66,8 @@ def run_stage2_experiment(config: dict):
                 agent_api_results.append(res)
 
             # 2. Run game logic
-            # Note: play_round takes an rng. We use a local one for stability.
-            import random as rnd
-            round_res = play_round(actions, p, rnd.Random(42 + r))
+            # Note: using audit_rng instead of random.Random(42+r) for reproducibility
+            round_res = play_round(actions, p, audit_rng)
             
             # 3. Update population
             slot_scores = {i: res["score"] for i, res in enumerate(round_res["agent_results"])}
