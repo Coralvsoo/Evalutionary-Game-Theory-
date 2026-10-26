@@ -38,8 +38,9 @@ class PopulationManager:
 
         new_agents = []
         for i in range(6):
-            # Pick 2 random parent slots
-            p1_idx, p2_idx = self.rng.sample(range(6), 2)
+            # Pick 2 random parent slots, randrange so it can select same slot twice 
+            p1_idx = self.rng.randrange(6) 
+            p2_idx = self.rng.randrange(6)
             
             # Determine which parent to copy
             if self.reproduction_mode == "performance":
