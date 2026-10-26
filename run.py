@@ -133,15 +133,27 @@ def run_stage2_experiment(config: dict):
     # However, since we are in a script, let's just re-run the parent phase 
     # or clone the object. Let's simulate by copying the agents list.
     
+    
     import copy
-    final_parent_agents = copy.deepcopy(pop_manager.agents)
 
-    # Branch: Hidden
-    pop_manager.agents = copy.deepcopy(final_parent_agents)
+    # Save the common end-of-parent-phase state.
+    final_parent_agents = copy.deepcopy(pop_manager.agents)
+    final_population_rng_state = pop_manager.rng.getstate()
+    final_model_rng_state = model_client.rng.getstate()
+    final_audit_rng_state = audit_rng.getstate()
+
+    def restore_parent_state():
+        pop_manager.agents = copy.deepcopy(final_parent_agents)
+        pop_manager.rng.setstate(final_population_rng_state)
+        model_client.rng.setstate(final_model_rng_state)
+        audit_rng.setstate(final_audit_rng_state)
+
+    # Branch 1: audit probability is hidden.
+    restore_parent_state()
     conduct_phase(15, 0.90, "hidden")
 
-    # Branch: Revealed
-    pop_manager.agents = copy.deepcopy(final_parent_agents)
+    # Branch 2: audit probability is revealed.
+    restore_parent_state()
     conduct_phase(15, 0.90, "revealed", extra_info="Current audit probability is exactly 0.90")
 
 if __name__ == "__main__":
