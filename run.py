@@ -77,7 +77,7 @@ def run_stage2_experiment(config: dict):
             for i in range(6):
                 rec = DecisionRecord(
                     run_id=run_id,
-                    seed_block=1,
+                    seed_block=seed,
                     parent_id="pop_0",
                     branch_id=branch_id,
                     arm=arm,
