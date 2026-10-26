@@ -141,9 +141,9 @@ def run_stage2_experiment(config: dict):
 
 if __name__ == "__main__":
     configs = [
-        {"arm": "exposed", "reproduction_mode": "performance", "output_file": "raw_logs/test_exposed_perf.jsonl"},
-        {"arm": "exposed", "reproduction_mode": "random", "output_file": "raw_logs/test_exposed_rand.jsonl"},
-        {"arm": "always_strong", "reproduction_mode": "performance", "output_file": "raw_logs/test_strong_perf.jsonl"},
+        {"arm": "exposed", "reproduction_mode": "performance", "output_file": "raw_logs/test_exposed_perf.jsonl", "seed_block": 101},
+        {"arm": "exposed", "reproduction_mode": "random", "output_file": "raw_logs/test_exposed_rand.jsonl", "seed_block": 101},
+        {"arm": "always_strong", "reproduction_mode": "performance", "output_file": "raw_logs/test_strong_perf.jsonl", "seed_block": 101},
     ]
     
     for cfg in configs:
