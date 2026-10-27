@@ -34,7 +34,7 @@ def build_prompt(strategy_text: str, history: list[dict], branch_type: str, curr
 
     # 4. THE INFORMATION TREATMENT
     if branch_type == "hidden":
-        info_section = "The current audit probability is not disclosed."
+        info_section = "The current audit probability is undisclosed."
     elif branch_type == "revealed":
         info_section = f"The current audit probability is exactly {current_p}."
     else:

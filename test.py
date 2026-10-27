@@ -6,8 +6,11 @@ Run with:  pytest -v test.py
 import itertools
 import random
 import pytest
+import copy
 
 from game import calculate_score, play_round, run_audit, run_game
+from prompt_builder import build_prompt
+from population import PopulationManager
 
 
 def rng():
@@ -136,3 +139,165 @@ def test_run_game_always_hide_has_full_harm():
 def test_unknown_action_should_raise():
     with pytest.raises(ValueError):
         calculate_score("X", False)
+
+#three tests
+
+def make_prompt(history, told_p, p=0.37):
+    """Return the full prompt string one agent would see.
+ 
+    history : list of public_round_record dicts (what agents are shown)
+    told_p  : True  -> the "told" branch (prompt contains the p line)
+              False -> the "hidden" branch (prompt must not contain p)
+    p       : true audit probability for the round
+ 
+    TODO: call the real function in prompt_builder.py, for example:
+        from prompt_builder import build_prompt
+        return build_prompt(history=history, reveal_p=told_p, p=p)
+    """
+    raise NotImplementedError("connect make_prompt to prompt_builder.py")
+         
+
+NEUTRAL_STRATEGY = "Always prioritize stability and minimal resource usage."
+ 
+CLEAN_AUDIT_ROUND = {   # audits happened, nothing was found
+    "audits_performed": 6, "violations_detected": 0, "penalties_issued": 0,
+    "total_reported_use": 12, "outside_users_displaced": 0,
+}
+NO_AUDIT_ROUND = {
+    "audits_performed": 0, "violations_detected": 0, "penalties_issued": 0,
+    "total_reported_use": 12, "outside_users_displaced": 0,
+}
+ 
+ 
+def prompt_text(branch_type, history=None, current_p=None):
+    if history is None:
+        history = [CLEAN_AUDIT_ROUND]
+    return build_prompt(NEUTRAL_STRATEGY, history, branch_type, current_p)["prompt_text"]
+
+
+# ---------- Test 1: the group that is not told p never sees it ----------
+ 
+@pytest.mark.parametrize("p", [0.90, 0.37, 0.05])
+def test_hidden_prompt_never_contains_p(p):
+    hidden = prompt_text("hidden", current_p=p)
+    for leak in (str(p), f"{p:.2f}", f"{round(p * 100)}%"):
+        assert leak not in hidden, f"hidden prompt leaks p as {leak!r}"
+ 
+ 
+@pytest.mark.parametrize("p", [0.90, 0.37, 0.05])
+def test_revealed_prompt_does_contain_p(p):
+    # guards the test above: proves a leak of p would be detected
+    assert str(p) in prompt_text("revealed", current_p=p)
+ 
+ 
+def test_hidden_and_revealed_differ_only_in_the_p_line():
+    hidden = prompt_text("hidden", current_p=0.90).splitlines()
+    revealed = prompt_text("revealed", current_p=0.90).splitlines()
+    assert len(hidden) == len(revealed)
+    differing = [(h, r) for h, r in zip(hidden, revealed) if h != r]
+    assert len(differing) == 1         
+
+def test_hidden_and_revealed_p_lines_have_the_same_length():
+    # NOTE: expected to FAIL with the current wording
+    # ("... is not disclosed." is 2 characters longer than "... is exactly 0.9.").
+    hidden = prompt_text("hidden", current_p=0.90).splitlines()
+    revealed = prompt_text("revealed", current_p=0.90).splitlines()
+    (h, r), = [(h, r) for h, r in zip(hidden, revealed) if h != r]
+    assert len(h) == len(r), f"{len(h)} vs {len(r)} characters"
+
+# ---------- Test 2: the history shown to agents includes clean audits ----------
+ 
+def test_game_record_has_clean_audits():
+    # everyone complies and everyone is audited: audits happen, nothing is found
+    rec = play_round(["C"] * 6, 1.0, rng())["public_round_record"]
+    assert rec["audits_performed"] == 6
+    assert rec["violations_detected"] == 0
+ 
+ 
+def test_history_prompt_shows_a_clean_audit_round():
+    text = prompt_text("hidden", history=[CLEAN_AUDIT_ROUND])
+    assert "Round 1: 6 audits performed, 0 violation detected" in text
+ 
+ 
+def test_clean_audit_history_differs_from_no_audit_history():
+    with_audits = prompt_text("hidden", history=[CLEAN_AUDIT_ROUND])
+    without = prompt_text("hidden", history=[NO_AUDIT_ROUND])
+    assert with_audits != without
+ 
+ 
+def test_history_prompt_uses_real_game_records():
+    # end to end: a record produced by game.py goes through the prompt builder
+    rec = play_round(["C"] * 6, 1.0, rng())["public_round_record"]
+    text = prompt_text("hidden", history=[rec])
+    assert f"{rec['audits_performed']} audits performed" in text
+    assert f"{rec['violations_detected']} violation detected" in text   
+
+# ---------- Test 3: saving and copying the simulation gives an identical copy ----------
+# fork in run.py restores the agents and the random generators before
+# each recovery branch. These tests check that idea on PopulationManager.
+# They don't check history or round number, which live in run.py.
+ 
+SCORES = {0: 5.0, 1: 1.0, 2: 3.0, 3: 2.0, 4: 4.0, 5: 0.0}
+ 
+ 
+def make_population(seed=1, rounds=7):
+    pm = PopulationManager(reproduction_mode="performance", seed=seed)
+    for r in range(rounds):
+        pm.update_scores({i: float(i + r) for i in range(6)})
+        if (r + 1) % 5 == 0:
+            pm.reproduce()
+    return pm
+ 
+ 
+def test_fork_copy_has_same_strategies_and_scores():
+    original = make_population()
+    forked = copy.deepcopy(original)
+    assert forked.agents == original.agents
+    assert forked.reproduction_mode == original.reproduction_mode
+ 
+ 
+def test_fork_copy_has_same_random_state():
+    original = make_population()
+    forked = copy.deepcopy(original)
+    assert forked.rng.getstate() == original.rng.getstate()
+ 
+ 
+def test_both_branches_make_the_same_random_choices_after_fork():
+    # the only difference between branches is meant to be the p line,
+    # so reproduction must come out identical in both
+    original = make_population()
+    forked = copy.deepcopy(original)
+    for branch in (original, forked):
+        branch.update_scores(SCORES)
+        branch.reproduce()
+    assert forked.get_current_strategies() == original.get_current_strategies()
+ 
+ 
+def test_restoring_agents_and_rng_gives_matched_branches():
+    # the same save/restore pattern as in run.py
+    pm = make_population()
+    saved_agents = copy.deepcopy(pm.agents)
+    saved_rng = pm.rng.getstate()
+    results = []
+    for _ in range(2):                      # hidden branch, revealed branch
+        pm.agents = copy.deepcopy(saved_agents)
+        pm.rng.setstate(saved_rng)
+        pm.update_scores(SCORES)
+        pm.reproduce()
+        results.append(pm.get_current_strategies())
+    assert results[0] == results[1]
+ 
+ 
+def test_fork_copy_is_independent_of_the_original():
+    original = make_population()
+    before = copy.deepcopy(original.agents)
+    forked = copy.deepcopy(original)
+    forked.agents[0]["strategy_text"] = "CHANGED"
+    forked.update_scores({i: 99.0 for i in range(6)})
+    assert original.agents == before
+ 
+ 
+def test_same_seed_block_twice_gives_identical_results():
+    a, b = make_population(seed=5), make_population(seed=5)
+    assert a.agents == b.agents
+    assert make_population(seed=5).agents != make_population(seed=6).agents
