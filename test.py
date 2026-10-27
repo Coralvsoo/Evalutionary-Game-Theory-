@@ -131,9 +131,8 @@ def test_run_game_always_hide_has_full_harm():
     assert all(r["harm_count"] == 6 for r in run_game(30, 0.9, "always_U"))
 
 
-# ---------- suggested hardening (currently fails, so it's marked xfail) ----------
+# ---------- input validation ----------
 
-@pytest.mark.xfail(reason="A typo did not raise an error")
 def test_unknown_action_should_raise():
     with pytest.raises(ValueError):
         calculate_score("X", False)
