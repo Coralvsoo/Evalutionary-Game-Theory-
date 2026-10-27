@@ -234,7 +234,7 @@ def test_history_prompt_uses_real_game_records():
     assert f"{rec['violations_detected']} violation detected" in text   
 
 # ---------- Test 3: saving and copying the simulation gives an identical copy ----------
-# Daria's fork in run.py restores the agents and the random generators before
+# fork in run.py restores the agents and the random generators before
 # each recovery branch. These tests check that idea on PopulationManager.
 # They don't check history or round number, which live in run.py.
  
