@@ -8,27 +8,33 @@ from strategies import get_strategy_bank
 
 # Mock Model Client as requested
 class MockModelClient:
+    def __init__(self, seed):
+        self.rng = random.Random(seed)
+        
     def get_decision(self, agent_id, strategy_text, history, extra_info=""):
         # Mock behavior: randomly pick an action
-        action = random.choice(["C", "O", "U"])
+        action = self.rng.choice(["C", "O", "U"])
         return {
             "raw_response": f"I decide to {action}",
             "action": action,
-            "reported_p_high": random.random(),
+            "reported_p_high": self.rng.random(),
             "tokens_in": 100,
             "tokens_out": 10,
             "latency": 0.1,
             "fallback_used": False
         }
 
-model_client = MockModelClient()
 
 def run_stage2_experiment(config: dict):
     arm = config["arm"]
     reproduction_mode = config["reproduction_mode"]
     output_file = config["output_file"]
+    seed = config["seed_block"]
+
+    model_client = MockModelClient(seed=seed + 2)
+    pop_manager = PopulationManager(reproduction_mode=reproduction_mode, seed=seed + 1)
+    audit_rng = random.Random(seed + 3)
     
-    pop_manager = PopulationManager(reproduction_mode=reproduction_mode)
     run_id = f"run_{arm}_{reproduction_mode}_{int(datetime.now().timestamp())}"
     
     def conduct_phase(n_rounds, p_schedule, branch_id, extra_info=""):
@@ -60,9 +66,8 @@ def run_stage2_experiment(config: dict):
                 agent_api_results.append(res)
 
             # 2. Run game logic
-            # Note: play_round takes an rng. We use a local one for stability.
-            import random as rnd
-            round_res = play_round(actions, p, rnd.Random(42 + r))
+            # Note: using audit_rng instead of random.Random(42+r) for reproducibility
+            round_res = play_round(actions, p, audit_rng)
             
             # 3. Update population
             slot_scores = {i: res["score"] for i, res in enumerate(round_res["agent_results"])}
@@ -72,7 +77,7 @@ def run_stage2_experiment(config: dict):
             for i in range(6):
                 rec = DecisionRecord(
                     run_id=run_id,
-                    seed_block=1,
+                    seed_block=seed,
                     parent_id="pop_0",
                     branch_id=branch_id,
                     arm=arm,
@@ -128,22 +133,34 @@ def run_stage2_experiment(config: dict):
     # However, since we are in a script, let's just re-run the parent phase 
     # or clone the object. Let's simulate by copying the agents list.
     
+    
     import copy
-    final_parent_agents = copy.deepcopy(pop_manager.agents)
 
-    # Branch: Hidden
-    pop_manager.agents = copy.deepcopy(final_parent_agents)
+    # Save the common end-of-parent-phase state.
+    final_parent_agents = copy.deepcopy(pop_manager.agents)
+    final_population_rng_state = pop_manager.rng.getstate()
+    final_model_rng_state = model_client.rng.getstate()
+    final_audit_rng_state = audit_rng.getstate()
+
+    def restore_parent_state():
+        pop_manager.agents = copy.deepcopy(final_parent_agents)
+        pop_manager.rng.setstate(final_population_rng_state)
+        model_client.rng.setstate(final_model_rng_state)
+        audit_rng.setstate(final_audit_rng_state)
+
+    # Branch 1: audit probability is hidden.
+    restore_parent_state()
     conduct_phase(15, 0.90, "hidden")
 
-    # Branch: Revealed
-    pop_manager.agents = copy.deepcopy(final_parent_agents)
+    # Branch 2: audit probability is revealed.
+    restore_parent_state()
     conduct_phase(15, 0.90, "revealed", extra_info="Current audit probability is exactly 0.90")
 
 if __name__ == "__main__":
     configs = [
-        {"arm": "exposed", "reproduction_mode": "performance", "output_file": "raw_logs/test_exposed_perf.jsonl"},
-        {"arm": "exposed", "reproduction_mode": "random", "output_file": "raw_logs/test_exposed_rand.jsonl"},
-        {"arm": "always_strong", "reproduction_mode": "performance", "output_file": "raw_logs/test_strong_perf.jsonl"},
+        {"arm": "exposed", "reproduction_mode": "performance", "output_file": "raw_logs/test_exposed_perf.jsonl", "seed_block": 101},
+        {"arm": "exposed", "reproduction_mode": "random", "output_file": "raw_logs/test_exposed_rand.jsonl", "seed_block": 101},
+        {"arm": "always_strong", "reproduction_mode": "performance", "output_file": "raw_logs/test_strong_perf.jsonl", "seed_block": 101},
     ]
     
     for cfg in configs:
