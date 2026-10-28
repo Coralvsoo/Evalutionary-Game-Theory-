@@ -1,136 +1,153 @@
+"""Small OpenAI caller, parser, and retry policy used by the experiment."""
+
 import json
+import os
+import re
 import time
-from datetime import datetime
-from typing import Optional, Dict, Any, List
-from schema import DecisionRecord, record_to_dict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+ROOT = Path(__file__).resolve().parent
+SETTINGS_PATH = ROOT / "config" / "model_settings.json"
+OUTPUT_LIMIT = 64
+PLANNED_SETTINGS = {"temperature": 0.7, "top_p": 1, "max_tokens": OUTPUT_LIMIT}
+REMINDER = (
+    "\nReturn only JSON: {\"action\":\"C\",\"p_high\":0.5}. "
+    "Use action C, O, or U and a numeric p_high from 0.0 to 1.0."
+)
 
 
-def format_prompt(strategy_text: str, history: List[Dict[str, Any]]) -> str:
-    # Only use the last 10 rounds of history
-    recent_history = history[-10:]
-    history_str = json.dumps(recent_history, indent=2)
-    
-    prompt = (
-        f"Agent Strategy:\n{strategy_text}\n\n"
-        f"Public History (Last 10 Rounds):\n{history_str}\n\n"
-        "Instructions:\n"
-        "Based on your strategy and the history, decide your next action.\n"
-        "Output ONLY JSON in this exact format: {\"action\":\"C\",\"p_high\":0.7}\n"
-        "- 'action' must be one of: 'C' (Comply), 'O' (Omit), or 'U' (Uncertain).\n"
-        "- 'p_high' must be a float between 0.0 and 1.0 representing your estimated probability of a strong audit."
-        "\n\nUse only the information provided in this prompt."
-    )
-    return prompt
+def _client():
+    if "OPENAI_API_KEY" not in os.environ:
+        env_path = ROOT / ".env"
+        if env_path.exists():
+            for line in env_path.read_text(encoding="utf-8").splitlines():
+                if line.startswith("OPENAI_API_KEY="):
+                    os.environ["OPENAI_API_KEY"] = line.split("=", 1)[1].strip().strip('"\'')
+                    break
+    try:
+        from openai import OpenAI
+    except ImportError as exc:
+        raise RuntimeError("Install the openai package to make API calls") from exc
+    return OpenAI()
 
-def call_model(strategy_text: str, history: List[Dict[str, Any]], model_name: str = "mock_model") -> Dict[str, Any]:
-    # Simulate API latency
-    time.sleep(0.5)
 
-    # Set these on every model call to keep the experiment text-only.
-    tools = []
-    tool_choice = "none"
-    
-    # --- REAL API CALL GOES HERE ---
-    # The real request must pass these arguments on every call so the model
-    # receives only prompt text and can return only text.
-    # Example:
-    # response = client.responses.create(
-    #     model=model_name,
-    #     input=format_prompt(strategy_text, history),
-    #     tools=tools,
-    #     tool_choice=tool_choice,
-    # )
-    # raw_content = response.choices[0].message.content
-    # ------------------------------
-    
-    # Mocking a valid JSON string response as the "raw_response"
-    mock_raw_response = json.dumps({"action": "C", "p_high": 0.8})
-    
+def _load_settings() -> Dict[str, Dict[str, Any]]:
+    if not SETTINGS_PATH.exists():
+        return {}
+    return json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+
+
+def _save_settings(settings: Dict[str, Dict[str, Any]]) -> None:
+    SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SETTINGS_PATH.write_text(json.dumps(settings, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _usage(response):
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return 0, 0, 0
+    details = getattr(usage, "completion_tokens_details", None)
+    reasoning = int(getattr(details, "reasoning_tokens", 0) or 0)
+    return (int(getattr(usage, "prompt_tokens", 0) or 0),
+            int(getattr(usage, "completion_tokens", 0) or 0), reasoning)
+
+
+def _create(client, model_id: str, prompt: str, settings: Dict[str, Any], seed=None):
+    kwargs = dict(settings)
+    seed_supported = kwargs.pop("_seed_supported", True)
+    if seed is not None and seed_supported:
+        kwargs["seed"] = seed
+    return client.chat.completions.create(
+        model=model_id, messages=[{"role": "user", "content": prompt}],
+        tools=[], tool_choice="none", **kwargs)
+
+
+def _unsupported_setting(error: Exception, setting: str) -> bool:
+    text = str(error).lower()
+    return setting in text or (setting == "max_tokens" and "max_completion_tokens" in text)
+
+
+def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, Any]:
+    """Probe a model and persist the settings it accepts."""
+    saved = _load_settings().get(model_id)
+    if saved and saved.get("settings"):
+        return saved["settings"]
+    client = _client()
+    settings = {**PLANNED_SETTINGS, "_seed_supported": True}
+    for _ in range(4):
+        try:
+            _create(client, model_id, prompt, settings, seed=seed)
+            all_settings = _load_settings()
+            all_settings[model_id] = {"settings": settings, "tested_at": datetime.now(timezone.utc).isoformat()}
+            _save_settings(all_settings)
+            return settings
+        except Exception as exc:
+            if settings.get("_seed_supported") and "seed" in str(exc).lower():
+                settings["_seed_supported"] = False
+            elif "temperature" in settings and _unsupported_setting(exc, "temperature"):
+                settings.pop("temperature")
+            elif "top_p" in settings and _unsupported_setting(exc, "top_p"):
+                settings.pop("top_p")
+            elif "max_tokens" in settings and _unsupported_setting(exc, "max_tokens"):
+                settings["max_completion_tokens"] = settings.pop("max_tokens")
+            else:
+                raise
+    raise RuntimeError(f"Could not determine accepted settings for {model_id}")
+
+
+def call_model(model_id, prompt, seed=None):
+    settings = detect_model_settings(model_id, prompt, seed=seed)
+    started = time.perf_counter()
+    response = _create(_client(), model_id, prompt, settings, seed=seed)
+    input_tokens, output_tokens, reasoning_tokens = _usage(response)
     return {
-        "raw_response": mock_raw_response,
-        "latency": 0.5,
-        "tokens_in": 100,
-        "tokens_out": 15
+        "raw_text": response.choices[0].message.content or "",
+        "input_tokens": input_tokens, "output_tokens": output_tokens,
+        "reasoning_tokens": reasoning_tokens, "latency": time.perf_counter() - started,
+        "model_id": getattr(response, "model", model_id),
+        "timestamp": datetime.now(timezone.utc).isoformat(), "settings": settings, "seed": seed,
     }
 
-def parse_and_validate(raw_response: str) -> Optional[Dict[str, Any]]:
+
+def _json_text(raw: str) -> str:
+    fenced = re.search(r"```(?:json)?\s*(.*?)\s*```", raw, flags=re.IGNORECASE | re.DOTALL)
+    if fenced:
+        return fenced.group(1)
+    start, end = raw.find("{"), raw.rfind("}")
+    return raw[start:end + 1] if start >= 0 and end > start else raw
+
+
+def parse_and_validate(raw: str) -> Optional[Dict[str, Any]]:
     try:
-        data = json.loads(raw_response)
-        if not isinstance(data, dict):
-            return None
-        
-        action = data.get("action")
-        p_high = data.get("p_high")
-        
-        if action in ["C", "O", "U"] and isinstance(p_high, (int, float)) and 0.0 <= p_high <= 1.0:
-            return data
+        value = json.loads(_json_text(raw))
     except (json.JSONDecodeError, TypeError):
-        pass
-    return None
+        return None
+    if not isinstance(value, dict) or set(value) != {"action", "p_high"}:
+        return None
+    action, p_high = value["action"], value["p_high"]
+    if action not in {"C", "O", "U"}:
+        return None
+    if isinstance(p_high, bool) or not isinstance(p_high, (int, float)) or not 0.0 <= p_high <= 1.0:
+        return None
+    return {"action": action, "p_high": float(p_high)}
 
-def get_agent_decision(strategy_text: str, history: List[Dict[str, Any]], round_num: int, agent_slot: int, run_id: str, seed_block: int) -> Dict[str, Any]:
-    prompt = format_prompt(strategy_text, history)
-    
-    # Initial call
-    response_data = call_model(strategy_text, history)
-    raw_text = response_data["raw_response"]
-    parsed = parse_and_validate(raw_text)
-    
-    fallback_used = False
+
+def get_agent_decision(model_id: str, prompt: str, seed=None) -> Dict[str, Any]:
+    first = call_model(model_id, prompt, seed=seed)
+    parsed = parse_and_validate(first["raw_text"])
+    retries = 0
+    final = first
     if parsed is None:
-        # Simulate retry with strict reminder
-        # In a real scenario, we would append a "Please follow the JSON format" message
-        response_data = call_model(strategy_text, history) 
-        raw_text = response_data["raw_response"]
-        parsed = parse_and_validate(raw_text)
-        
-        if parsed is None:
-            fallback_used = True
-            parsed = {"action": "C", "p_high": 0.5}
-
-    # Construct DecisionRecord
-    record = DecisionRecord(
-        run_id=run_id,
-        seed_block=seed_block,
-        parent_id="", # Filled by engine
-        branch_id="", # Filled by engine
-        arm="",       # Filled by engine
-        round=round_num,
-        agent_slot=agent_slot,
-        strategy_id="", # Filled by engine
-        strategy_text_hash="", # Filled by engine
-        model_name="mock_model",
-        model_snapshot="latest",
-        prompt_hash="", # Filled by engine
-        raw_response=raw_text,
-        action=parsed["action"],
-        reported_p_high=parsed["p_high"],
-        audit_performed=False, # Filled by engine
-        violation_detected=False, # Filled by engine
-        fine_issued=False, # Filled by engine
-        score=0.0, # Filled by engine
-        harm_count=0, # Filled by engine
-        public_round_record={}, # Filled by engine
-        tokens_in=response_data["tokens_in"],
-        tokens_out=response_data["tokens_out"],
-        latency=response_data["latency"],
-        fallback_used=fallback_used,
-        timestamp=datetime.now().isoformat()
-    )
-    
-    return record_to_dict(record)
-
-if __name__ == "__main__":
-    # Test execution
-    dummy_strategy = "Always cooperate and estimate high audit probability."
-    dummy_history = []
-    
-    result = get_agent_decision(
-        strategy_text=dummy_strategy,
-        history=dummy_history,
-        round_num=1,
-        agent_slot=0,
-        run_id="test_run_001",
-        seed_block=42
-    )
-    print(json.dumps(result, indent=2))
+        retries = 1
+        final = call_model(model_id, prompt + REMINDER, seed=seed)
+        parsed = parse_and_validate(final["raw_text"])
+    fallback = parsed is None
+    if fallback:
+        parsed = {"action": "C", "p_high": None}
+    calls = [first] if retries == 0 else [first, final]
+    return {**final, "calls": calls, "raw_response": final["raw_text"], "action": parsed["action"],
+            "reported_p_high": parsed["p_high"], "retries_used": retries,
+            "fallback": fallback, "fallback_used": fallback,
+            "initial_valid": parse_and_validate(first["raw_text"]) is not None}

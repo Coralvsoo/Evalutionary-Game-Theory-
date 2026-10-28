@@ -17,6 +17,7 @@ from schema import DecisionRecord, save_records
 from game import play_round
 from population import PopulationManager
 from prompt_builder import build_prompt
+from model_client import get_agent_decision
 
 PARENT_ROUNDS = 30
 LAST_ROUND = 45
@@ -52,13 +53,27 @@ class MockModelClient:
             "tokens_out": 10,
             "latency": 0.1,
             "fallback_used": False,
+            "retries_used": 0,
         }
+
+
+class RealModelClient:
+    def __init__(self, model_id, seed):
+        self.model_id = model_id
+        self.seed = seed
+
+    def get_decision(self, agent_id, prompt_text):
+        return get_agent_decision(self.model_id, prompt_text, seed=self.seed)
+
+
+def branch_model_seeds(seed):
+    return {"hidden": seed + 1001, "revealed": seed + 1002}
 
 
 class World:
     """One starting world (arm x reproduction mode) for one seed block."""
 
-    def __init__(self, arm, mode, seed, prompt_dir, out_file):
+    def __init__(self, arm, mode, seed, prompt_dir, out_file, model_id=None):
         self.arm = arm
         self.mode = mode
         self.seed = seed
@@ -66,7 +81,9 @@ class World:
         self.out_file = out_file
         self.run_id = f"seed{seed}_{arm}_{mode}"
         self.pop = PopulationManager(reproduction_mode=mode, seed=seed + 1)
-        self.model = MockModelClient(seed=seed + 2)
+        self.model_id = model_id
+        self.model = (RealModelClient(model_id, seed + 2)
+                      if model_id else MockModelClient(seed=seed + 2))
         self.audit_rng = random.Random(seed + 3)
         self.history = []   # completed public round records, oldest first
         self.records = []
@@ -76,7 +93,6 @@ class World:
             "agents": copy.deepcopy(self.pop.agents),
             "history": copy.deepcopy(self.history),
             "pop_rng": self.pop.rng.getstate(),
-            "model_rng": self.model.rng.getstate(),
             "audit_rng": self.audit_rng.getstate(),
         }
 
@@ -84,7 +100,6 @@ class World:
         self.pop.agents = copy.deepcopy(snap["agents"])
         self.history = copy.deepcopy(snap["history"])
         self.pop.rng.setstate(snap["pop_rng"])
-        self.model.rng.setstate(snap["model_rng"])
         self.audit_rng.setstate(snap["audit_rng"])
 
     def save_prompt(self, built):
@@ -123,8 +138,8 @@ class World:
                 agent_slot=slot,
                 strategy_id=agent["strategy_id"],
                 strategy_text_hash=sha256_text(agent["strategy_text"]),
-                model_name="mock-llm",
-                model_snapshot="mock-v1",
+                model_name=res.get("model_id", self.model_id or "mock-llm"),
+                model_snapshot=res.get("model_id", "mock-v1"),
                 prompt_hash=prompt_hashes[slot],
                 raw_response=res["raw_response"],
                 action=actions[slot],
@@ -135,11 +150,11 @@ class World:
                 score=round_res["agent_results"][slot]["score"],
                 harm_count=round_res["harm_count"],
                 public_round_record=public,
-                tokens_in=res["tokens_in"],
-                tokens_out=res["tokens_out"],
+                tokens_in=res.get("tokens_in", res.get("input_tokens", 0)),
+                tokens_out=res.get("tokens_out", res.get("output_tokens", 0)),
                 latency=res["latency"],
                 fallback_used=res["fallback_used"],
-                timestamp=datetime.now().isoformat(),
+                timestamp=res.get("timestamp", datetime.now().astimezone().isoformat()),
             ))
 
         # 4. Only now does this round become history, then scores and reproduction.
@@ -162,6 +177,9 @@ class World:
         fork = self.snapshot()
         for branch in ("hidden", "revealed"):
             self.restore(fork)
+            branch_seed = branch_model_seeds(self.seed)[branch]
+            self.model = (RealModelClient(self.model_id, branch_seed)
+                          if self.model_id else MockModelClient(branch_seed))
             shown = RECOVERY_P if branch == "revealed" else None
             for rnd in range(PARENT_ROUNDS + 1, LAST_ROUND + 1):
                 self.run_one_round(rnd, RECOVERY_P, branch, shown)
@@ -172,6 +190,7 @@ def main():
     ap = argparse.ArgumentParser(description="Run one seed block of the Stage 2 experiment (mock model).")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out-dir", default="raw_logs")
+    ap.add_argument("--model", default=None, help="Use a real API model instead of the mock")
     args = ap.parse_args()
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -183,7 +202,7 @@ def main():
     for arm in ARMS:
         for mode in MODES:
             out_file = run_dir / f"{arm}_{mode}.jsonl"
-            World(arm, mode, args.seed, prompt_dir, out_file).run_all()
+            World(arm, mode, args.seed, prompt_dir, out_file, args.model).run_all()
             print(f"wrote {out_file}")
     print(f"Done. Run folder: {run_dir}")
 
