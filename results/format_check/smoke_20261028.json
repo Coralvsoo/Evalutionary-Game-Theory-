@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-28",
+  "timezone": "Asia/Yekaterinburg",
+  "models": [
+    {
+      "display_name": "gpt-5-nano",
+      "api_id": "gpt-5-nano",
+      "runs": true,
+      "accepted_settings": {"top_p": 1, "max_completion_tokens": 64},
+      "exact_model_id_returned": "gpt-5-nano-2025-08-07"
+    },
+    {
+      "display_name": "gpt-6-luna",
+      "api_id": "gpt-6-luna",
+      "runs": true,
+      "accepted_settings": {"top_p": 1, "max_completion_tokens": 64},
+      "exact_model_id_returned": "gpt-6-luna"
+    },
+    {
+      "display_name": "gpt-4o-mini",
+      "api_id": "gpt-4o-mini",
+      "runs": true,
+      "accepted_settings": {"temperature": 0.7, "top_p": 1, "max_tokens": 64},
+      "exact_model_id_returned": "gpt-4o-mini-2024-07-18"
+    }
+  ]
+}

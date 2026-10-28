@@ -16,6 +16,7 @@ REMINDER = (
     "\nReturn only JSON: {\"action\":\"C\",\"p_high\":0.5}. "
     "Use action C, O, or U and a numeric p_high from 0.0 to 1.0."
 )
+LAST_PROBES = {}
 
 
 def _client():
@@ -77,11 +78,20 @@ def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, An
     client = _client()
     settings = {**PLANNED_SETTINGS, "_seed_supported": True}
     for _ in range(4):
+        started = time.perf_counter()
         try:
-            _create(client, model_id, prompt, settings, seed=seed)
+            response = _create(client, model_id, prompt, settings, seed=seed)
             all_settings = _load_settings()
             all_settings[model_id] = {"settings": settings, "tested_at": datetime.now(timezone.utc).isoformat()}
             _save_settings(all_settings)
+            LAST_PROBES[model_id] = {
+                "accepted_settings": settings,
+                "model_id": getattr(response, "model", model_id),
+                "billing_model": model_id,
+                "input_tokens": _usage(response)[0], "output_tokens": _usage(response)[1],
+                "reasoning_tokens": _usage(response)[2], "latency": time.perf_counter() - started,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
             return settings
         except Exception as exc:
             if settings.get("_seed_supported") and "seed" in str(exc).lower():
@@ -107,6 +117,7 @@ def call_model(model_id, prompt, seed=None):
         "input_tokens": input_tokens, "output_tokens": output_tokens,
         "reasoning_tokens": reasoning_tokens, "latency": time.perf_counter() - started,
         "model_id": getattr(response, "model", model_id),
+        "billing_model": model_id,
         "timestamp": datetime.now(timezone.utc).isoformat(), "settings": settings, "seed": seed,
     }
 

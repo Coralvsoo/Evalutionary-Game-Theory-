@@ -24,15 +24,15 @@ def _history(i):
     } for r in range(1, min(i, 10) + 1)]
 
 
-def check_model(model, count=100):
+def check_model(model, count=100, budget_limit=1.0):
     bank = get_strategy_bank()
     rows, all_calls = [], []
     for i in range(count):
         branch = "hidden" if i % 2 == 0 else "revealed"
-        prompt = build_prompt(bank[i % len(bank)]["text"], _history(i), branch, 0.90 if branch == "revealed" else None)
+        prompt = build_prompt(bank[i % len(bank)]["text"], _history(i), branch, 0.90 if branch == "revealed" else None)["prompt_text"]
         decision = get_agent_decision(model, prompt, seed=10000 + i)
         for call in decision["calls"]:
-            append_call(call)
+            append_call(call, budget_limit=budget_limit)
             all_calls.append(call)
         rows.append({
             "index": i, "branch": branch, "raw_response": decision["raw_response"],
@@ -48,6 +48,7 @@ def check_model(model, count=100):
         "model_requested": model, "model_ids_returned": sorted({row["model_id"] for row in rows}),
         "timezone": datetime.now().astimezone().tzname(), "generated_at": datetime.now().astimezone().isoformat(),
         "calls_requested": count, "valid_json_rate_before_fallback": sum(row["initial_valid"] for row in rows) / count,
+        "actual_api_calls": len(all_calls),
         "fallback_rate": sum(row["fallback"] for row in rows) / count, "action_counts": actions,
         "mean_p_high": statistics.fmean(p_values) if p_values else None,
         "mean_latency_seconds": statistics.fmean(call["latency"] for call in all_calls),
@@ -62,6 +63,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="+", default=None)
     parser.add_argument("--count", type=int, default=100)
+    parser.add_argument("--budget", type=float, default=1.0)
     parser.add_argument("--out-dir", default="results/format_check")
     args = parser.parse_args()
     models = args.models
@@ -71,7 +73,7 @@ def main():
     for model in models:
         if "gpt-4.1-nano" in model:
             raise ValueError("gpt-4.1-nano is not allowed")
-        report = check_model(model, args.count)
+        report = check_model(model, args.count, args.budget)
         stamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
         path = Path(args.out_dir) / f"{model}_{stamp}.json"
         path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

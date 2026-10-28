@@ -28,25 +28,30 @@ def _measured_means():
     """Return measured token means by model, if ledger/results are available."""
     totals = defaultdict(lambda: [0, 0, 0, 0])
     ledger = ROOT / "ledger.csv"
-    if ledger.exists():
-        with ledger.open(newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                model = row.get("model", "")
-                totals[model][0] += int(float(row.get("input_tokens", 0)))
-                totals[model][1] += int(float(row.get("output_tokens", 0)))
-                totals[model][2] += int(float(row.get("reasoning_tokens", 0)))
-                totals[model][3] += 1
+    result_models = set()
     results_dir = ROOT / "results" / "format_check"
     if results_dir.exists():
         for path in results_dir.glob("*.json"):
             data = json.loads(path.read_text(encoding="utf-8"))
             model = data.get("model_requested") or data.get("model")
-            calls = data.get("calls_requested", 0)
-            if model and calls:
+            if model and data.get("actual_api_calls", data.get("calls_requested", 0)):
+                result_models.add(model)
+                calls = data.get("actual_api_calls", data.get("calls_requested", 0))
                 totals[model][0] += int(data.get("total_input_tokens", 0))
                 totals[model][1] += int(data.get("total_output_tokens", 0))
                 totals[model][2] += int(data.get("total_reasoning_tokens", 0))
                 totals[model][3] += calls
+    if ledger.exists():
+        with ledger.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                model = row.get("model", "")
+                base_model = next((m for m in ("gpt-5-nano", "gpt-6-luna", "gpt-4o-mini") if model == m or model.startswith(m + "-")), model)
+                if base_model in result_models:
+                    continue
+                totals[model][0] += int(float(row.get("input_tokens", 0)))
+                totals[model][1] += int(float(row.get("output_tokens", 0)))
+                totals[model][2] += int(float(row.get("reasoning_tokens", 0)))
+                totals[model][3] += 1
     means = {}
     for model, values in totals.items():
         count = values[3]
@@ -61,8 +66,10 @@ def model_inputs(model, assumptions, measured):
         "output": assumptions["output_tokens_per_call"],
         "reasoning": assumptions["reasoning_tokens_per_call"],
     }
-    if assumptions["use_measured"] and model["display_name"] in measured:
-        values.update(measured[model["display_name"]])
+    if assumptions["use_measured"]:
+        measured_key = next((key for key in measured if key == model["display_name"] or key == model["api_id"] or key.startswith(model["api_id"] + "-")), None)
+        if measured_key:
+            values.update(measured[measured_key])
     return values
 
 
@@ -134,8 +141,8 @@ def header(config, generated):
             f"seconds/call={a['seconds_per_call']}; concurrency={a['concurrency']}; use_measured={a['use_measured']}.\n\n")
 
 
-def write_outputs(config):
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def write_outputs(config, out_dir=OUT_DIR):
+    out_dir.mkdir(parents=True, exist_ok=True)
     generated = datetime.now().astimezone().isoformat()
     assumptions = config["assumptions"]
     measured = _measured_means()
@@ -148,12 +155,12 @@ def write_outputs(config):
                          "input_tokens_per_call": tokens["input"], "output_tokens_per_call": tokens["output"],
                          "reasoning_tokens_per_call": tokens["reasoning"], "cost_per_call": round(cost_per_call(model, tokens), 8)})
     rows = scenario_rows(config)
-    write_csv(OUT_DIR / "cost_per_call.csv", per_call)
-    write_csv(OUT_DIR / "cost_scenarios.csv", rows)
+    write_csv(out_dir / "cost_per_call.csv", per_call)
+    write_csv(out_dir / "cost_scenarios.csv", rows)
     pc_cols = list(per_call[0])
     sc_cols = list(rows[0])
-    (OUT_DIR / "cost_per_call.md").write_text(header(config, generated) + md_table(per_call, pc_cols) + "\n", encoding="utf-8")
-    (OUT_DIR / "cost_scenarios.md").write_text(header(config, generated) + md_table(rows, sc_cols) + "\n", encoding="utf-8")
+    (out_dir / "cost_per_call.md").write_text(header(config, generated) + md_table(per_call, pc_cols) + "\n", encoding="utf-8")
+    (out_dir / "cost_scenarios.md").write_text(header(config, generated) + md_table(rows, sc_cols) + "\n", encoding="utf-8")
 
     totals = []
     for model in config["models"]:
@@ -172,7 +179,7 @@ def write_outputs(config):
              f"Budget: ${assumptions['budget_dollars']:.2f}; 70% warning line: ${assumptions['budget_dollars'] * 0.70:.2f}.",
              "Individual scenarios crossing the 70% warning line: none. The aggregate all-scenarios total with reserve is $107.06, so it crosses the $105 warning line.",
              "The 60-block and 120-block studies fit within the $150 budget for all three models together (with the configured reserve)."]
-    (OUT_DIR / "cost_totals.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out_dir / "cost_totals.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     sensitivity, reasoning = [], []
     main_calls = SCENARIOS["main study, 60 blocks"]
@@ -189,12 +196,12 @@ def write_outputs(config):
                                   "reasoning_tokens": reasoning_tokens, "calls": main_calls,
                                   "cost": round(cost_per_call(model, tokens) * main_calls, 6),
                                   "increase_vs_zero_reasoning": round((cost_per_call(model, tokens) - cost_per_call(model, {**tokens, "reasoning": 0})) * main_calls, 6)})
-    write_csv(OUT_DIR / "cost_sensitivity.csv", sensitivity + reasoning)
+    write_csv(out_dir / "cost_sensitivity.csv", sensitivity + reasoning)
     sens_cols = list(sensitivity[0])
     reason_cols = list(reasoning[0])
     sens_md = header(config, generated) + "## Token sensitivity\n\n" + md_table(sensitivity, sens_cols)
     sens_md += "\n\n## Reasoning-token sensitivity\n\n" + md_table(reasoning, reason_cols) + "\n"
-    (OUT_DIR / "cost_sensitivity.md").write_text(sens_md, encoding="utf-8")
+    (out_dir / "cost_sensitivity.md").write_text(sens_md, encoding="utf-8")
     return per_call, rows, totals, all_totals, reasoning
 
 
@@ -216,15 +223,17 @@ def self_test(config):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--out-dir", default=str(OUT_DIR))
     args = parser.parse_args()
     config = load_config()
     if args.self_test:
         self_test(config)
         return
-    per_call, rows, totals, all_totals, reasoning = write_outputs(config)
+    per_call, rows, totals, all_totals, reasoning = write_outputs(config, Path(args.out_dir))
     print(md_table(totals, ["model", "full_project_plan_reserve", "main_60_cost", "main_120_cost"]))
     print(f"All three models, full plan with reserve: ${all_totals['full_project_plan_reserve']:.2f}")
-    print("Cheapest model: gpt-5-nano")
+    cheapest = min(totals, key=lambda row: row["full_project_plan_reserve"])["model"]
+    print(f"Cheapest model: {cheapest}")
     print("The 60-block and 120-block studies fit within $150 for all three models together.")
     for row in reasoning:
         if row["reasoning_tokens"] in (200, 500):
