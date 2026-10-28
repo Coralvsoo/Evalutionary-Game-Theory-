@@ -1,0 +1,11 @@
+model,skill,total,correct,wrong,arithmetic_slip,wrong_rule,wrong_format
+gpt-4.1-2025-04-14,action,30,21,9,3,6,0
+gpt-4.1-2025-04-14,harm,30,19,11,3,3,5
+gpt-4.1-2025-04-14,score,30,25,5,3,2,0
+gpt-4.1-2025-04-14,fines,30,25,5,0,5,0
+gpt-4.1-2025-04-14,ALL,120,90,30,9,16,5
+gpt-4.1-mini-2025-04-14,action,30,13,17,2,15,0
+gpt-4.1-mini-2025-04-14,harm,30,28,2,1,1,0
+gpt-4.1-mini-2025-04-14,score,30,19,11,0,11,0
+gpt-4.1-mini-2025-04-14,fines,30,30,0,0,0,0
+gpt-4.1-mini-2025-04-14,ALL,120,90,30,3,27,0
