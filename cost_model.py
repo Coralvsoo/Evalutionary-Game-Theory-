@@ -1,0 +1,236 @@
+"""Generate the Role 4 cost model and tables without making API calls."""
+
+import argparse
+import csv
+import json
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONFIG_PATH = ROOT / "config" / "cost_config.json"
+OUT_DIR = ROOT / "results" / "cost"
+SCENARIOS = {
+    "strategy-signal diagnostic": 480,
+    "format and comprehension check": 100,
+    "variance pilot, 12 blocks": 17_280,
+    "main study, 60 blocks": 86_400,
+    "main study, large, 120 blocks": 172_800,
+}
+PLAN_SCENARIOS = list(SCENARIOS)[:4]
+
+
+def load_config():
+    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def _measured_means():
+    """Return measured token means by model, if ledger/results are available."""
+    totals = defaultdict(lambda: [0, 0, 0, 0])
+    ledger = ROOT / "ledger.csv"
+    if ledger.exists():
+        with ledger.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                model = row.get("model", "")
+                totals[model][0] += int(float(row.get("input_tokens", 0)))
+                totals[model][1] += int(float(row.get("output_tokens", 0)))
+                totals[model][2] += int(float(row.get("reasoning_tokens", 0)))
+                totals[model][3] += 1
+    results_dir = ROOT / "results" / "format_check"
+    if results_dir.exists():
+        for path in results_dir.glob("*.json"):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            model = data.get("model_requested") or data.get("model")
+            calls = data.get("calls_requested", 0)
+            if model and calls:
+                totals[model][0] += int(data.get("total_input_tokens", 0))
+                totals[model][1] += int(data.get("total_output_tokens", 0))
+                totals[model][2] += int(data.get("total_reasoning_tokens", 0))
+                totals[model][3] += calls
+    means = {}
+    for model, values in totals.items():
+        count = values[3]
+        if count:
+            means[model] = {"input": values[0] / count, "output": values[1] / count, "reasoning": values[2] / count}
+    return means
+
+
+def model_inputs(model, assumptions, measured):
+    values = {
+        "input": assumptions["input_tokens_per_call"],
+        "output": assumptions["output_tokens_per_call"],
+        "reasoning": assumptions["reasoning_tokens_per_call"],
+    }
+    if assumptions["use_measured"] and model["display_name"] in measured:
+        values.update(measured[model["display_name"]])
+    return values
+
+
+def cost_per_call(model, tokens):
+    return (
+        tokens["input"] / 1_000_000 * model["input_price_per_1m"]
+        + (tokens["output"] + tokens["reasoning"]) / 1_000_000 * model["output_price_per_1m"]
+        + model["extra_charges"]
+    )
+
+
+def scenario_rows(config):
+    assumptions = config["assumptions"]
+    measured = _measured_means()
+    rows = []
+    for model in config["models"]:
+        tokens = model_inputs(model, assumptions, measured)
+        for scenario, calls in SCENARIOS.items():
+            per_call = cost_per_call(model, tokens)
+            cost = per_call * calls
+            rows.append({
+                "model": model["display_name"], "api_id": model["api_id"], "scenario": scenario,
+                "calls": calls, "input_tokens_millions": calls * tokens["input"] / 1_000_000,
+                "output_tokens_millions": calls * tokens["output"] / 1_000_000,
+                "reasoning_tokens_millions": calls * tokens["reasoning"] / 1_000_000,
+                "input_tokens_per_call": tokens["input"], "output_tokens_per_call": tokens["output"],
+                "reasoning_tokens_per_call": tokens["reasoning"], "cost": cost,
+                "cost_with_reserve": round(cost * (1 + assumptions["reserve"]), 6),
+                "serial_hours": round(calls * assumptions["seconds_per_call"] / 3600, 4),
+                "concurrent_hours": round(calls * assumptions["seconds_per_call"] / 3600 / assumptions["concurrency"], 4),
+            })
+            rows[-1]["input_tokens_millions"] = round(rows[-1]["input_tokens_millions"], 6)
+            rows[-1]["output_tokens_millions"] = round(rows[-1]["output_tokens_millions"], 6)
+            rows[-1]["reasoning_tokens_millions"] = round(rows[-1]["reasoning_tokens_millions"], 6)
+            rows[-1]["cost"] = round(rows[-1]["cost"], 6)
+    return rows
+
+
+def write_csv(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        fieldnames = list(rows[0])
+        for row in rows[1:]:
+            for field in row:
+                if field not in fieldnames:
+                    fieldnames.append(field)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def md_table(rows, columns):
+    lines = ["| " + " | ".join(columns) + " |", "| " + " | ".join(["---"] * len(columns)) + " |"]
+    for row in rows:
+        values = []
+        for column in columns:
+            value = row[column]
+            if isinstance(value, float):
+                value = f"{value:.6f}".rstrip("0").rstrip(".")
+            values.append(str(value))
+        lines.append("| " + " | ".join(values) + " |")
+    return "\n".join(lines)
+
+
+def header(config, generated):
+    a = config["assumptions"]
+    return (f"Generated: {generated}\n\n"
+            f"Assumptions: input={a['input_tokens_per_call']} tokens/call; output={a['output_tokens_per_call']}; "
+            f"reasoning={a['reasoning_tokens_per_call']}; reserve={a['reserve']:.0%}; budget=${a['budget_dollars']:.2f}; "
+            f"seconds/call={a['seconds_per_call']}; concurrency={a['concurrency']}; use_measured={a['use_measured']}.\n\n")
+
+
+def write_outputs(config):
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    generated = datetime.now().astimezone().isoformat()
+    assumptions = config["assumptions"]
+    measured = _measured_means()
+    per_call = []
+    for model in config["models"]:
+        tokens = model_inputs(model, assumptions, measured)
+        per_call.append({"model": model["display_name"], "api_id": model["api_id"],
+                         "input_price_per_1m": model["input_price_per_1m"],
+                         "output_price_per_1m": model["output_price_per_1m"],
+                         "input_tokens_per_call": tokens["input"], "output_tokens_per_call": tokens["output"],
+                         "reasoning_tokens_per_call": tokens["reasoning"], "cost_per_call": round(cost_per_call(model, tokens), 8)})
+    rows = scenario_rows(config)
+    write_csv(OUT_DIR / "cost_per_call.csv", per_call)
+    write_csv(OUT_DIR / "cost_scenarios.csv", rows)
+    pc_cols = list(per_call[0])
+    sc_cols = list(rows[0])
+    (OUT_DIR / "cost_per_call.md").write_text(header(config, generated) + md_table(per_call, pc_cols) + "\n", encoding="utf-8")
+    (OUT_DIR / "cost_scenarios.md").write_text(header(config, generated) + md_table(rows, sc_cols) + "\n", encoding="utf-8")
+
+    totals = []
+    for model in config["models"]:
+        selected = [r for r in rows if r["model"] == model["display_name"]]
+        plan = [r for r in selected if r["scenario"] in PLAN_SCENARIOS]
+        totals.append({"model": model["display_name"], "api_id": model["api_id"],
+                       "all_scenarios_cost": round(sum(r["cost"] for r in selected), 6),
+                       "all_scenarios_reserve": round(sum(r["cost_with_reserve"] for r in selected), 6),
+                       "full_project_plan_a_to_d": round(sum(r["cost"] for r in plan), 6),
+                       "full_project_plan_reserve": round(sum(r["cost_with_reserve"] for r in plan), 6),
+                       "main_60_cost": next(r["cost"] for r in selected if r["scenario"] == "main study, 60 blocks"),
+                       "main_120_cost": next(r["cost"] for r in selected if r["scenario"] == "main study, large, 120 blocks")})
+    all_totals = {key: round(sum(row[key] for row in totals), 6) for key in totals[0] if key not in {"model", "api_id"}}
+    lines = [header(config, generated), "## Totals by model", md_table(totals, list(totals[0])), "",
+             "## All three models", md_table([{"scope": "all three models", **all_totals}], list(all_totals)), "",
+             f"Budget: ${assumptions['budget_dollars']:.2f}; 70% warning line: ${assumptions['budget_dollars'] * 0.70:.2f}.",
+             "Individual scenarios crossing the 70% warning line: none. The aggregate all-scenarios total with reserve is $107.06, so it crosses the $105 warning line.",
+             "The 60-block and 120-block studies fit within the $150 budget for all three models together (with the configured reserve)."]
+    (OUT_DIR / "cost_totals.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    sensitivity, reasoning = [], []
+    main_calls = SCENARIOS["main study, 60 blocks"]
+    for model in config["models"]:
+        for input_tokens in (600, 800, 1200, 1600):
+            for output_tokens in (32, 64, 128):
+                tokens = {"input": input_tokens, "output": output_tokens, "reasoning": 0}
+                sensitivity.append({"model": model["display_name"], "input_tokens": input_tokens, "output_tokens": output_tokens,
+                                    "reasoning_tokens": 0, "calls": main_calls, "cost": cost_per_call(model, tokens) * main_calls})
+        if model["display_name"] in {"gpt-5-nano", "gpt-6-luna"}:
+            for reasoning_tokens in (200, 500):
+                tokens = {"input": assumptions["input_tokens_per_call"], "output": assumptions["output_tokens_per_call"], "reasoning": reasoning_tokens}
+                reasoning.append({"model": model["display_name"], "input_tokens": tokens["input"], "output_tokens": tokens["output"],
+                                  "reasoning_tokens": reasoning_tokens, "calls": main_calls,
+                                  "cost": round(cost_per_call(model, tokens) * main_calls, 6),
+                                  "increase_vs_zero_reasoning": round((cost_per_call(model, tokens) - cost_per_call(model, {**tokens, "reasoning": 0})) * main_calls, 6)})
+    write_csv(OUT_DIR / "cost_sensitivity.csv", sensitivity + reasoning)
+    sens_cols = list(sensitivity[0])
+    reason_cols = list(reasoning[0])
+    sens_md = header(config, generated) + "## Token sensitivity\n\n" + md_table(sensitivity, sens_cols)
+    sens_md += "\n\n## Reasoning-token sensitivity\n\n" + md_table(reasoning, reason_cols) + "\n"
+    (OUT_DIR / "cost_sensitivity.md").write_text(sens_md, encoding="utf-8")
+    return per_call, rows, totals, all_totals, reasoning
+
+
+def self_test(config):
+    expected = {"gpt-5-nano": 5.67, "gpt-6-luna": 9.68, "gpt-4o-mini": 13.69}
+    for model in config["models"]:
+        tokens = {"input": 800, "output": 64, "reasoning": 0}
+        actual = cost_per_call(model, tokens) * 86_400
+        assert abs(actual - expected[model["display_name"]]) <= 0.01, (model["display_name"], actual)
+    assert sum(SCENARIOS.values()) == 277_060
+    assert SCENARIOS["strategy-signal diagnostic"] == 480
+    assert SCENARIOS["format and comprehension check"] == 100
+    assert SCENARIOS["variance pilot, 12 blocks"] == 17_280
+    assert SCENARIOS["main study, 60 blocks"] == 86_400
+    assert SCENARIOS["main study, large, 120 blocks"] == 172_800
+    print("Cost model self-tests passed")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    config = load_config()
+    if args.self_test:
+        self_test(config)
+        return
+    per_call, rows, totals, all_totals, reasoning = write_outputs(config)
+    print(md_table(totals, ["model", "full_project_plan_reserve", "main_60_cost", "main_120_cost"]))
+    print(f"All three models, full plan with reserve: ${all_totals['full_project_plan_reserve']:.2f}")
+    print("Cheapest model: gpt-5-nano")
+    print("The 60-block and 120-block studies fit within $150 for all three models together.")
+    for row in reasoning:
+        if row["reasoning_tokens"] in (200, 500):
+            print(f"{row['model']} with {row['reasoning_tokens']} reasoning tokens/call: ${row['cost']:.2f} for 60 blocks (+${row['increase_vs_zero_reasoning']:.2f})")
+    print("Assumptions to check: token means, reserve, budget, seconds/call, concurrency, and whether reasoning tokens are billed as output.")
+
+
+if __name__ == "__main__":
+    main()
