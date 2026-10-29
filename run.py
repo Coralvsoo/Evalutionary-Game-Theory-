@@ -12,6 +12,7 @@ import hashlib
 import random
 from datetime import datetime
 from pathlib import Path
+import json
 
 from schema import DecisionRecord, save_records
 from game import play_round
@@ -35,6 +36,35 @@ def parent_p(arm, rnd):
 def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
+def rng_to_json(state):
+    version, internal, gauss = state
+    return [version, list(internal), gauss]
+
+def rng_from_json(obj):
+    version, internal, gauss = obj
+    return (version, tuple(internal), gauss)
+
+def save_checkpoint(world, path):
+    snap = world.snapshot()
+    data = {
+        "agents": snap["agents"],
+        "history": snap["history"],
+        "pop_rng": rng_to_json(snap["pop_rng"]),
+        "model_rng": rng_to_json(snap["model_rng"]),
+        "audit_rng": rng_to_json(snap["audit_rng"]),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+def load_checkpoint(world, path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    world.restore({
+        "agents": data["agents"],
+        "history": data["history"],
+        "pop_rng": rng_from_json(data["pop_rng"]),
+        "model_rng": rng_from_json(data["model_rng"]),
+        "audit_rng": rng_from_json(data["audit_rng"]),
+    })
 
 class MockModelClient:
     """Random stand-in for the LLM. It ignores the prompt, so it cannot show history effects."""
@@ -152,13 +182,12 @@ class World:
         save_records(self.records, str(self.out_file))
         self.records = []
 
-    def run_all(self):
-        # Parent phase: rounds 1-30
+    def run_parent(self):
         for rnd in range(1, PARENT_ROUNDS + 1):
             self.run_one_round(rnd, parent_p(self.arm, rnd), "parent", None)
         self.flush()
 
-        # Fork: both branches start from the same saved state, history included.
+    def run_recovery(self):
         fork = self.snapshot()
         for branch in ("hidden", "revealed"):
             self.restore(fork)
@@ -166,6 +195,10 @@ class World:
             for rnd in range(PARENT_ROUNDS + 1, LAST_ROUND + 1):
                 self.run_one_round(rnd, RECOVERY_P, branch, shown)
             self.flush()
+
+    def run_all(self):
+        self.run_parent()
+        self.run_recovery()
 
 
 def main():
