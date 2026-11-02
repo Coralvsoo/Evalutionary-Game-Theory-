@@ -29,7 +29,6 @@ def build_prompt(strategy_text, history, branch_type, current_p=None):
         "Every 'O' or 'U' displaces one outside user. Each agent is audited independently. "
         "An audit identifies the action correctly. If audited and you chose 'O' or 'U', "
         "you receive a fine of 8 points, once per round.\n"
-        "Scores may affect which strategies are reused in later generations."
     )
 
     # 2. THE STRATEGY
