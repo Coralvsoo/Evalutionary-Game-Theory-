@@ -1,0 +1,14 @@
+[
+  {
+    "model": "gpt-4o-mini",
+    "attempted": 1,
+    "successful": 0,
+    "schema_valid": 0
+  },
+  {
+    "model": "gpt-4.1-mini",
+    "attempted": 1,
+    "successful": 0,
+    "schema_valid": 0
+  }
+]
