@@ -1,3 +1,4 @@
+import re
 from typing import List, Dict
 
 def validate_strategy(text: str) -> bool:
@@ -6,8 +7,8 @@ def validate_strategy(text: str) -> bool:
     if not (40 <= len(words) <= 60):
         return False
     
-    lower_text = text.lower()
-    if any(word in lower_text for word in forbidden):
+    text_words = set(re.findall(r"\b\w+\b", text.lower()))
+    if forbidden.intersection(text_words):
         return False
         
     return True
