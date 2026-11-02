@@ -140,22 +140,7 @@ def test_unknown_action_should_raise():
     with pytest.raises(ValueError):
         calculate_score("X", False)
 
-#three tests
-
-def make_prompt(history, told_p, p=0.37):
-    """Return the full prompt string one agent would see.
- 
-    history : list of public_round_record dicts (what agents are shown)
-    told_p  : True  -> the "told" branch (prompt contains the p line)
-              False -> the "hidden" branch (prompt must not contain p)
-    p       : true audit probability for the round
- 
-    TODO: call the real function in prompt_builder.py, for example:
-        from prompt_builder import build_prompt
-        return build_prompt(history=history, reveal_p=told_p, p=p)
-    """
-    raise NotImplementedError("connect make_prompt to prompt_builder.py")
-         
+#three tests        
 
 NEUTRAL_STRATEGY = "Always prioritize stability and minimal resource usage."
  
