@@ -2,6 +2,8 @@
 
 ## Role 4
 
+- On 2026-11-02, GPT-4.1-mini completed a 100-decision format check using the `prompt-fix` branch; returned snapshot `gpt-4.1-mini-2025-04-14`, 100% initial valid, 0% fallback, and $0.0337036 including the smoke call. This format check does not clear Gate 1, which also requires 90% comprehension.
+
 - GPT-5-nano and GPT-6-luna were added because comprehension on GPT-4.1-mini and GPT-4.1 was approximately 75–80%, not because of violation rates.
 - These are format and screening checks only; they do not clear Gate 1, which also requires 90% comprehension.
 - Luna returned no dated ID. The first nano smoke call is missing from the ledger; its cost is unknown.

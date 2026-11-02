@@ -3,7 +3,7 @@
     {"display_name": "gpt-5-nano", "api_id": "gpt-5-nano", "input_price_per_1m": 0.05, "output_price_per_1m": 0.40, "extra_charges": 0},
     {"display_name": "gpt-6-luna", "api_id": "gpt-6-luna", "input_price_per_1m": 0.10, "output_price_per_1m": 0.50, "extra_charges": 0},
     {"display_name": "gpt-4o-mini", "api_id": "gpt-4o-mini", "input_price_per_1m": 0.15, "output_price_per_1m": 0.60, "extra_charges": 0},
-    {"display_name": "gpt-4.1-mini", "api_id": "gpt-4.1-mini", "input_price_per_1m": "TODO", "output_price_per_1m": "TODO", "extra_charges": 0}
+    {"display_name": "gpt-4.1-mini", "api_id": "gpt-4.1-mini", "input_price_per_1m": 0.40, "output_price_per_1m": 1.60, "extra_charges": 0, "price_source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini", "price_checked_date": "2026-11-02"}
   ],
   "assumptions": {
     "input_tokens_per_call": 800,
