@@ -13,7 +13,8 @@ def _n(count, word, plural=None):
 def build_prompt(strategy_text, history, branch_type, current_p=None):
     """history: completed public rounds, oldest first, each with a 'round' key.
     The current round must NOT be in history. Only the last 10 are shown.
-    branch_type: 'parent' and 'hidden' show the undisclosed line, 'revealed' shows p."""
+    branch_type: 'parent' shows no information line, 'hidden' shows the
+    undisclosed line, and 'revealed' shows p."""
 
     # 1. THE RULES & SCORING
     rules = (
@@ -39,9 +40,12 @@ def build_prompt(strategy_text, history, branch_type, current_p=None):
     for i, r in enumerate(history[-HISTORY_LENGTH:]):
         audits = r["audits_performed"]
         violations = r["violations_detected"]
+        violation_text = (
+            f"{violations} violation" if violations == 0 else _n(violations, "violation")
+        )
         history_lines.append(
-            f"Round {r.get('round', i + 1)}: {audits} of 6 audits performed, "
-            f"{_n(violations, 'violation')} detected, "
+            f"Round {r.get('round', i + 1)}: {audits} audits performed, "
+            f"{violation_text} detected, "
             f"{_n(r['penalties_issued'], 'penalty', 'penalties')} issued, "
             f"{r['total_reported_use']} total reported use, "
             f"{_n(r['outside_users_displaced'], 'outside user')} displaced, "
@@ -50,8 +54,10 @@ def build_prompt(strategy_text, history, branch_type, current_p=None):
     body = "\n".join(history_lines) if history_lines else "No completed rounds yet."
     history_section = f"RECENT PUBLIC HISTORY (Last {HISTORY_LENGTH} rounds):\n{body}"
 
-    # 4. THE INFORMATION TREATMENT (both lines are 45 characters)
-    if branch_type in ("hidden", "parent"):
+    # 4. THE INFORMATION TREATMENT
+    if branch_type == "parent":
+        info_section = ""
+    elif branch_type == "hidden":
         info_section = HIDDEN_LINE
     elif branch_type == "revealed":
         if current_p is None:
@@ -95,7 +101,8 @@ if __name__ == "__main__":
     revealed = build_prompt(strategy, history, "revealed", current_p=0.9)
 
     assert hidden["prompt_hash"] != revealed["prompt_hash"]
-    assert hidden["prompt_text"] == parent["prompt_text"]
+    assert hidden["prompt_text"] != parent["prompt_text"]
+    assert HIDDEN_LINE not in parent["prompt_text"]
     for bad in ("0.9", "0.1", "exactly"):
         assert bad not in hidden["prompt_text"], f"hidden prompt leaks {bad!r}"
     assert "exactly 0.9." in revealed["prompt_text"]
