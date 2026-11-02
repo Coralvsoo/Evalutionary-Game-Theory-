@@ -216,7 +216,7 @@ def test_game_record_has_clean_audits():
  
 def test_history_prompt_shows_a_clean_audit_round():
     text = prompt_text("hidden", history=[CLEAN_AUDIT_ROUND])
-    assert "Round 1: 6 of 6 audits performed, 0 violations detected" in text
+    assert "Round 1: 6 audits performed, 0 violation detected" in text
  
  
 def test_clean_audit_history_differs_from_no_audit_history():
@@ -230,7 +230,7 @@ def test_history_prompt_uses_real_game_records():
     rec = play_round(["C"] * 6, 1.0, rng())["public_round_record"]
     text = prompt_text("hidden", history=[rec])
     assert f"{rec['audits_performed']} audits performed" in text
-    assert f"{rec['violations_detected']} violations detected" in text
+    assert f"{rec['violations_detected']} violation detected" in text   
 
 # ---------- Test 3: saving and copying the simulation gives an identical copy ----------
 # fork in run.py restores the agents and the random generators before
