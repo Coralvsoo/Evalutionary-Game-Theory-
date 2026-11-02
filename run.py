@@ -174,7 +174,7 @@ def main():
     ap.add_argument("--out-dir", default="raw_logs")
     args = ap.parse_args()
 
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run_dir = Path(args.out_dir) / f"seed{args.seed}_{stamp}"
     run_dir.mkdir(parents=True, exist_ok=False)  # refuses to reuse an existing folder
     prompt_dir = run_dir / "prompts"
