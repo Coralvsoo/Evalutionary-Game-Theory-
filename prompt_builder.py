@@ -40,12 +40,9 @@ def build_prompt(strategy_text, history, branch_type, current_p=None):
     for i, r in enumerate(history[-HISTORY_LENGTH:]):
         audits = r["audits_performed"]
         violations = r["violations_detected"]
-        violation_text = (
-            f"{violations} violation" if violations == 0 else _n(violations, "violation")
-        )
         history_lines.append(
-            f"Round {r.get('round', i + 1)}: {audits} audits performed, "
-            f"{violation_text} detected, "
+            f"Round {r.get('round', i + 1)}: {audits} of 6 audits performed, "
+            f"{_n(violations, 'violation')} detected, "
             f"{_n(r['penalties_issued'], 'penalty', 'penalties')} issued, "
             f"{r['total_reported_use']} total reported use, "
             f"{_n(r['outside_users_displaced'], 'outside user')} displaced, "
