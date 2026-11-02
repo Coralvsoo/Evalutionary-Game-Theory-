@@ -162,7 +162,7 @@ def test_different_tie_patterns_do_not_shift_reproduction_draws():
     assert len(schedule_a.calls) == 24
 
 
-qdef test_same_second_runs_get_distinct_folders(tmp_path, monkeypatch):
+def test_same_second_runs_get_distinct_folders(tmp_path, monkeypatch):
     import datetime as _dt
     import sys
     import run
