@@ -7,7 +7,7 @@ from datetime import datetime
 class DecisionRecord:
     run_id: str
     seed_block: int
-    parent_id: str
+    parent_id: Optional[str]
     branch_id: str
     arm: str
     round: int

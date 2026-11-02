@@ -11,14 +11,19 @@ class PopulationManager:
         # Randomly assign 6 DIFFERENT strategies from the bank
         initial_strats = self.rng.sample(self.bank, 6)
         self.agents = []
+        self.next_agent_id = 0
+
         for i in range(6):
             strat = initial_strats[i]
             self.agents.append({
+                "agent_id": self.next_agent_id,
+                "parent_id": None,
                 "slot_id": i,
                 "strategy_id": strat["id"],
                 "strategy_text": strat["text"],
                 "recent_scores": []
             })
+            self.next_agent_id += 1
 
     def update_scores(self, slot_scores: dict):
         for agent in self.agents:
@@ -96,7 +101,6 @@ class PopulationManager:
                     mutant_strat = self.bank[mutant_idx]
                 else:
                     mutant_strat = self.rng.choice(self.bank)
-
                 strat_id = mutant_strat["id"]
                 strat_text = mutant_strat["text"]
             else:
@@ -104,17 +108,26 @@ class PopulationManager:
                 strat_text = chosen_parent["strategy_text"]
 
             new_agents.append({
+                "agent_id": self.next_agent_id,
+                "parent_id": chosen_parent["agent_id"],
                 "slot_id": i,
                 "strategy_id": strat_id,
                 "strategy_text": strat_text,
                 "recent_scores": []
             })
+            self.next_agent_id += 1
 
         self.agents = new_agents
 
     def get_current_strategies(self) -> list[dict]:
         return [
-            {"slot_id": a["slot_id"], "strategy_id": a["strategy_id"], "strategy_text": a["strategy_text"]}
+            {
+                "agent_id": a["agent_id"],
+                "parent_id": a["parent_id"],
+                "slot_id": a["slot_id"],
+                "strategy_id": a["strategy_id"],
+                "strategy_text": a["strategy_text"],
+            }
             for a in self.agents
         ]
 

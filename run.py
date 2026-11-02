@@ -93,6 +93,7 @@ class World:
         return {
             "agents": copy.deepcopy(self.pop.agents),
             "history": copy.deepcopy(self.history),
+            "next_agent_id": self.pop.next_agent_id,
             "pop_rng": self.pop.rng.getstate(),
             "model_rng": self.model.rng.getstate(),
         }
@@ -100,6 +101,7 @@ class World:
     def restore(self, snap):
         self.pop.agents = copy.deepcopy(snap["agents"])
         self.history = copy.deepcopy(snap["history"])
+        self.pop.next_agent_id = snap["next_agent_id"]
         self.pop.rng.setstate(snap["pop_rng"])
         self.model.rng.setstate(snap["model_rng"])
 
@@ -133,7 +135,7 @@ class World:
             self.records.append(DecisionRecord(
                 run_id=self.run_id,
                 seed_block=self.seed,
-                parent_id="pop_0",  # placeholder carried over from the current code
+                parent_id=agent["parent_id"],
                 branch_id=branch_id,
                 arm=self.arm,
                 round=rnd,
