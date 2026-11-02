@@ -160,3 +160,34 @@ def test_different_tie_patterns_do_not_shift_reproduction_draws():
 
     assert schedule_a.calls == schedule_b.calls
     assert len(schedule_a.calls) == 24
+
+
+qdef test_same_second_runs_get_distinct_folders(tmp_path, monkeypatch):
+    import datetime as _dt
+    import sys
+    import run
+
+    # Freeze the seconds, but advance microseconds on every clock read.
+    # Before PR #14 the folder name had seconds only, so both runs collide.
+    base = _dt.datetime(2026, 11, 2, 12, 0, 0)
+    ticks = iter(range(1, 10_000))
+
+    class ClockWithMicroseconds(_dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return base + _dt.timedelta(microseconds=next(ticks))
+
+    monkeypatch.setattr(run, "datetime", ClockWithMicroseconds)
+    shared = tmp_path / "shared"
+
+    for _ in range(2):
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["run.py", "--seed", "123", "--out-dir", str(shared)],
+        )
+        run.main()
+
+    folders = sorted(p.name for p in shared.iterdir() if p.is_dir())
+    assert len(folders) == 2
+
