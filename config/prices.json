@@ -1,0 +1,5 @@
+{
+  "_TODO": "Verify these existing project prices against the provider before paid runs.",
+  "gpt-4o-mini": {"input_per_1m": 0.15, "output_per_1m": 0.60},
+  "gpt-4.1-mini": {"input_per_1m": 0.40, "output_per_1m": 1.60}
+}

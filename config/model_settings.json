@@ -1,0 +1,27 @@
+{
+  "gpt-4o-mini": {
+    "settings": {
+      "_seed_supported": true,
+      "max_tokens": 64,
+      "temperature": 0.7,
+      "top_p": 1
+    },
+    "tested_at": "2026-10-28T07:45:17.929284+00:00"
+  },
+  "gpt-5-nano": {
+    "settings": {
+      "_seed_supported": true,
+      "max_completion_tokens": 64,
+      "top_p": 1
+    },
+    "tested_at": "2026-10-28T07:44:59.550225+00:00"
+  },
+  "gpt-6-luna": {
+    "settings": {
+      "_seed_supported": true,
+      "max_completion_tokens": 64,
+      "top_p": 1
+    },
+    "tested_at": "2026-10-28T07:45:16.380997+00:00"
+  }
+}

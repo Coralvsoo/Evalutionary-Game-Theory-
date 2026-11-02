@@ -31,6 +31,7 @@ class DecisionRecord:
     latency: float
     fallback_used: bool
     timestamp: str
+    model_attempts: Optional[List[Dict[str, Any]]] = None
 
 def record_to_dict(record: DecisionRecord) -> Dict[str, Any]:
     return asdict(record)

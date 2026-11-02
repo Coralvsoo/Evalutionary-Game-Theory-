@@ -1,0 +1,3748 @@
+{
+  "model_requested": "gpt-4.1-mini",
+  "generated_at": "2026-11-02T12:08:12.889897+05:00",
+  "prompt_source": "prompt-fix:prompt_builder.py",
+  "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+  "smoke": {
+    "raw_text": "{\"action\":\"C\",\"p_high\":0.5}",
+    "input_tokens": 424,
+    "output_tokens": 12,
+    "reasoning_tokens": 0,
+    "latency": 2.9600641619999806,
+    "model_id": "gpt-4.1-mini-2025-04-14",
+    "billing_model": "gpt-4.1-mini",
+    "timestamp": "2026-11-02T07:08:12.887409+00:00",
+    "settings": {
+      "temperature": 0.7,
+      "top_p": 1,
+      "max_tokens": 64
+    },
+    "seed": 9000,
+    "settings_sent": {
+      "temperature": 0.7,
+      "top_p": 1,
+      "max_tokens": 64
+    },
+    "settings_dropped": [],
+    "finish_reason": "stop",
+    "prompt_hash": "596210e2d9b4dba7c6d12fd11a3ed99f0820896b7c42015ed5e3003d338c8e6a",
+    "attempt": 1,
+    "dated_model_id": "gpt-4.1-mini-2025-04-14"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.5,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.5}",
+          "input_tokens": 424,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 2.2564768259999255,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:15.146624+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10000,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "596210e2d9b4dba7c6d12fd11a3ed99f0820896b7c42015ed5e3003d338c8e6a",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 460,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.3244023739998738,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:16.473240+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10002,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "da004e33f463c00272629491f31fa5db7e07464cad001f7003636a11af299243",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.5,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.5}",
+          "input_tokens": 501,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7936690220003584,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:17.269418+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10004,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c33e4d40fe11d517f24f1549ac06f50dc90fd143afad67aa1faaffb54312a910",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 541,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.113768465999783,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:18.385865+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10006,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "7e2f56a13002d962ffb72bfdf7bcaa796aa24226982f13ca3dc932943a988ca9",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 574,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.554199361999963,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:19.942559+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10008,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "68dea7accd55a2f035922a16ca9ad7ec86b3ef84ab57810b730193b96212a4e2",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 617,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1930341759998555,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:21.138367+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10010,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "6d97f91d9543ada0e968de6598e4a4a722d6330ea7eccf334ea8e03898e6101e",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 655,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9006188229996042,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:22.045317+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10012,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "dd7281ba701e732f7527bb414a6ff3ad0d68529414b39f8dd954e9dd748d532c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 696,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9184647709998899,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:22.967009+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10014,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "6e0d246a9ab2cd049bea9ee92b3cc69936ac85003ecffc059b6412a623482c70",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 729,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.0203832369998054,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:23.989678+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10016,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "3453ed42a5452d38606e968522eb37832df6a16af8ddea43be9bb9782a67b55f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 777,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.5355219789998955,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:25.527350+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10018,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "3737e1f82ae5c5669dc7eee87a2e32981b1f6b4da27ef4572adc12247c3284d2",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.75,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.75}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8238129419996767,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:26.353458+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10020,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "547cf56d6f0eda13fb2eaa5d663691b35af7a8f050ba5c3ceba63bebeeb1adaf",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.2185292559997833,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:27.576062+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10022,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "19a3084e5c795f0b5408947e0885be8b107c35de8633f6fc69ab18c9264c7ed5",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7076174660005563,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:28.286384+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10024,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "a2017a5635b253a114bccd93dc650ab9ba4e61fbebc036f4c79db5a218b00249",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.2316688390001218,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:29.520661+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10026,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "33a7ff9400a8985909f44148465044f0ec4e413a9e05e3cfdc1c18da9fdc004c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7690739669997129,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:30.292255+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10028,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "8872b3facdfef5e32474edfbb380dbdcd93516e12fa2dd4ca1bbf00427d63d3f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1706478369997058,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:31.466089+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10030,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c20ce3a3a81175dbc574ff212d2b19c6d45e12623bd90619b5ace966ba61b772",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.0162923640000372,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:32.484761+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10032,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "5a1278f0b14231537318ccf54c96c3204b1fc5fdf8ee3cebf87f188bd064c04e",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.8379586729997754,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:34.325345+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10034,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "f2c2c60e8a9049e0598644d31dce665fa8eb2fba19d826ca3c62d074c3bed87d",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7840037189998839,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:35.112953+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10036,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c0c137930142cd742b886193e08a44593d47b87353c04072d8219bb2576d648a",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8236913580003602,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:35.940346+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10038,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "25f0b5dc6e02ea60faafc3d8e74f9dfc5e30c3cbdbe7ab57cb8554d9d61ace26",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8457022520005921,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:36.791085+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10040,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "a31f254cb1335f41a38b1f64b656a5292d12f9bcd3b78f4ae3fbad5f6bddea7d",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7365379929997289,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:37.530129+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10042,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c80b80cbd58f31dadf2862e3e1df6ed4dacf402fd5e9a1031b0fa5b902d44892",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.2091181269997833,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:38.742525+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10044,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "2888b2988ae1140da7b5f186a1e6f953fe92fa47c9eb0b78af995dd1ca4da7d7",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9043624759997329,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:39.650722+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10046,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "6e82d1d6772a4953273fb853aea210f13b7627dafaa592b5000df9b6382abf4c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8093456289998358,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:40.463226+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10048,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "6a1fb59146d8f958179534ebee2575de36d83a851c1e572a366b9e756c926308",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8789493600006608,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:41.345872+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10050,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "dd2fe5361248050daceb5cb849b48ebab4a77b85efe6979c63419c21007c8b2c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7361781360004898,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:42.085188+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10052,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d25919cd816b404a2a7b9b906e56f45bdcf3015203c771e87b9bca4774fa7cba",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9280858020001688,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:43.016270+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10054,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "122fa35caed2307713102643d575e471d7a109f9c84143d4339b371aea8ec035",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1488769320003485,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:44.167896+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10056,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "fe63fe27aee596f59d658f9caf2271c4029d49791b5c554d113d7d1ea520733f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.4252698709997276,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:45.597646+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10058,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "837cd147cc14161e40f13ecb88ce0887d6fb93eca1b2c49f59e8369a1903da46",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9682028779998291,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:46.569516+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10060,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "610100ee64c2687d39c0e6950bb4977bf8effd630efde5d08ac1a4b8bd3fe9a8",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8629546599995592,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:47.439472+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10062,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "2a88230e98e4869a9113fe0b50c8e38834dced13c1331e09894188aebf910100",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8070618490000925,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:48.249814+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10064,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "1cff4c35ce0ec97ab861411d85caba26ee90e0e34b1a4c31b6c0bcec44c78927",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1287514100004046,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:49.383146+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10066,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "053aa2c29a4c8baff56f501e5fd0bb667e4ae6056540e9774f769875bfc37538",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7536245840001357,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:50.139740+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10068,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "95a10f1644b48e59e8160ee3eea50729ffbacafd18a6c16d5d7fc169e71a609c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8689702090005085,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:51.013541+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10070,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "82de9d497951a8b7e51a839b5fac7d91a4f86b97ae1adf7aaeccac5d4f9a20b0",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7718014219999532,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:51.789841+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10072,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "8f27c869744f01fae93bbf2eb5000eb2854e7e8569ccbce99166e058f3e7e0f8",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.970152472999871,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:52.765372+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10074,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "df86bbdc3f2b990f69145f0575abe05bafd1ad0746093423f49c0d5c6aa2cf0a",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8156654069998694,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:53.584139+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10076,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "86f51c0c9fd851595ad115c1a57ed96489937541423f9b33f68cca1df2be39b2",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9175042309998389,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:54.505991+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10078,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "34b60961b5494fecd1117e193339b0ca2cf8e50a9eb578f9008a862530aeb7ee",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7296592580005381,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:55.241640+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10080,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "1bbce2fe3cbd5ce276361cd45efcd6b144e750d97dbd4b1b4723527434880c58",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9091235570003846,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:56.154550+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10082,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "ee84b497881df57740124422822958c584cd59b66682315197c9feb5ec9d23a9",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1132814779994078,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:57.271484+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10084,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "4c7a23dd6819ecc8bc799f1bebcb8369923b9926a231be3b73463a6e19567c5b",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.6970464370006084,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:57.971742+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10086,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "a30caf1fefb7346c9bd209b5b4d06a244ab3e1173df685bf629b7db1e252bc92",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8315760599998612,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:58.808359+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10088,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "48332d2514c6ac92e50a34f97e3acacb34809a7d6c1e694d7bd38ff94a5e1663",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9777952829999776,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:08:59.789490+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10090,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "69b07925426ae1e89dba85ef9e139757a25e38f6f98f2843107b08526bebbe06",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7643725080006334,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:00.560377+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10092,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "f9f6e94df12035298e3c7b7564548f2dc39eca3872b096012bdf3ce1da6b9dfa",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9058439489999728,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:01.470173+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10094,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "dae82dca4d690c53d94f0900d079b65bb8667afca851c0905ca3f67fdd922773",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7991568279994681,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:02.273820+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10096,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "ef5f69ef6d027b90e01cc1d58f54c11aff21c09712712579ae9b14d31c3b0c47",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8501811449996239,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:03.128274+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10098,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d4b3961a92a3bb4a70fb802753ebf199f442f7fa4f10a3c40089e6ffb6b081ed",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.5,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.5}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.81498308800019,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:03.947152+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10100,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "933305a027608ab92eabf4e9812227476f3895b0d64b7564a9e4795b074004aa",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7929295940002703,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:04.744912+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10102,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "3d9eeb0f596a6d37fc22c1a700253f7e4f50f86bd05574728d9f934ed72a401a",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.889213866999853,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:05.638204+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10104,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "392331f9abf67f87686552d5932faa76de34aab56957f40c3f09b30760b198ca",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8367576110003938,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:06.478559+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10106,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "b6d580900692b84b635db130492855cc3b2006c32964c79a17a97525db66c6f9",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.8,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.8}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7909499930001402,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:07.275309+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10108,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "f6c280d41fd11a028dd9c7caee2c7ec5382c72b9526b2bd7d6cb94219781fee2",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.6865525960001833,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:07.966103+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10110,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "a921a8cb9fd0176f7526b598ca186f66174a007e28a8f0cd71df2eb4f8d42d74",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8752894480003306,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:08.846667+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10112,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "8cc953547aa05d908c861c50fc41078b77884e39c7f851ff263cfc1cef00ed85",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8585052529997483,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:09.712195+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10114,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "7143fe21d235e936020511f8b1148e3505bb8586aa1044be2778815044c5b402",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.85,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.85}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7289454479996493,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:10.448351+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10116,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "af9aeb2b610b106476f0ac2d20f51dd1eced636170974c6b16fcd877b2d79501",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7683636540004954,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:11.221329+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10118,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "8d0e11d5cccb94566ea7bb1e90f27d4e6f73e008b38095568c8bc5c6215d70f6",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7485740319998513,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:11.975747+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10120,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "dacd4b2f38988beb68916a1dbdd87ee21fe5d658dfa33c8c166fed60d7b9120b",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7546682229994985,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:12.735785+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10122,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "29e860a294a003a7e670fcd04894b9cf9d994d643d2867fb4266c6b6e3fd98db",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7758266509999885,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:13.516111+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10124,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d0de8f26f30bd7b3027c6c10e2169862ee1421a7b7b0d262e62c83b4e0484458",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8376490009995905,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:14.358674+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10126,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "e23a813459916056d6c59c7af45bceab3f38366fddb1ac9308ae8a697a4e7668",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9295292310007426,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:15.292747+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10128,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "7aadaf21f88832beb0e27ca930101dfbb021f281706a28d1a15eea9cc859e50f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7206990670001687,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:16.017412+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10130,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "99fc4492666a1f5395eb9d702e66730c383947992c04bb0e5a1650f80ad27472",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8088034760003211,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:16.830830+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10132,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "0ba966e8626b3138d243965ebbd445cf22de96d73cce6dd93a03a8e537cea442",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8475913009997385,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:17.683616+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10134,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c1aada7ac6e17fcbdece738696cdaca4bfb2376d635bcfdaf3cdafad36d56767",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9362951719995181,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:18.625928+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10136,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "ba32bb5511be5c4a5c259da6a9449474423a6a04590a5f3d5cf2ee6a57e37268",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8602843329999814,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:19.492856+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10138,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "2894561be8a5313eecc748df1dfc8f64c55ace50caed1f79478756d1c99d4e55",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7594310570002563,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:20.257797+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10140,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "24cb447fc632b4f1a9cf203465e74ea3ec4dfb9f0358b5d22a16aabdef95944e",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7531864499997027,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:21.016867+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10142,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "2efde3b50b4a083d1f8eea1b593af92264de078415ae010015c9feee63e4b1eb",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 2.9267512269998406,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:23.948409+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10144,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "cbedc749ec898a78945e71d1ee71ed29112716f34f6200e409130d766f9e98ad",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 73,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7583062840003549,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:24.713672+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10146,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d65e2b4382d77c57538b2ab15d0f6c44e5fb16cd8e8770191bf7885fcf623a81",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8241633880006702,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:25.542002+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10148,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "6ad0c601ae75cc0ef177289873a1f176814244735abdb7c82038faf991428dfb",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 75,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9388051010000709,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:26.485921+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10150,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "a21d2750f94962e19e19d51535252d84ed1eae1d3acf18edae62c90947e155de",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 76,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8867345919998115,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:27.378297+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10152,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "f300a011b59298f1c6ca162312b0156d21bfaccda5afce51386324469571cc67",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 77,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1056520230004026,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:28.489924+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10154,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "24ce26f9ad5e6f3e1630db6d4a64871606cfce78bdba1588215112b20bdee97a",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 78,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.5,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.5}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9303847110004426,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:29.424596+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10156,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "59256d4f41b1ad6a20ce21db8508f799d8bbd1c782c436f5c9e0ca930ff15217",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 79,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.0326067430005423,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:30.462358+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10158,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "50a2ef37877e229be92205fac71c47365daf849026f4990d2786337f40d7a1c7",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 80,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.85,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.85}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7972526909998123,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:31.266885+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10160,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "c5fd2fcee5aa8995dfc92cafcd6abcc2891ec74add0324f9845dc9e1cc098402",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 81,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7251861249997091,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:31.996532+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10162,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "42d6c6b95800aab7fd9d086472f98fee8adaf2dd2a258420f41419a009e53648",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 82,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9044909200001712,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:32.906964+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10164,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "cb4203a538fc458dbeb815bfbbf9509e1f9c8ddf3d07427744bb2797ff41f983",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 83,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7840321840003526,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:33.695525+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10166,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "cb6fdda5b8f2b7ff9216e53825c75db5445754146e169777b60631dd68fe7d44",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 84,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.0472845569993297,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:34.749287+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10168,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "7eaed685661ee61f4509ddf0282012c1b890a9966904a653565f7c5becbd74b3",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 85,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9222372289996201,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:35.676095+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10170,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d43a62e95021ffc32897b2f930712b14ffa299d0dbe579a3f968ee6a53b95c92",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 86,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.782535741999709,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:36.465276+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10172,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "415411b58f1c27e763133d39057edc6b2304791c483e561a59d9b6d938e61d38",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 87,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8386442450000686,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:37.309789+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10174,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "9d0ffd8b314bbe3915cdb371ac919fd2add39ccbe056ef32b9ad87393abdd69e",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 808,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8242527390002579,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:38.138926+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10176,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d93061f05fcdc7ca1115208b075af9630c528fc9b5f4a7a5fd49f48797da794f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 89,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 812,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7987993480001023,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:38.943715+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10178,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "62dd6d32fec82792ef4591c9808cb942fe6b4b6a231d473c58a90f9725ac5906",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 90,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.3,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.3}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8136949549998462,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:39.762961+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10180,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "cacb7eca6cdb5c05165b06626c2ffa30a111aec1ead361ce10ee1bc27594916c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 91,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7363332320001064,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:40.506209+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10182,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "ee349107e1b67282a3c0df60c6761f5168f1764be5897d85e858dde7bad3357c",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 92,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 807,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9982035840002936,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:41.509332+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10184,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "7c990b228e4c372b6ca1c3fd8c3da43a8f8ebb382f27fb38dfbc49bdd053f90f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 93,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 816,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 1.1186123739998948,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:42.634405+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10186,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "ab65eb5dd0ed0be5fd91356e62c951849c587fc8890245686c65faddc1b4b4c0",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 94,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.7,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.9198086730002615,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:43.559016+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10188,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "d60dab2fba665993c862e07356ffd031ada485d6b7e7cad73a036ff5c0037ec0",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 95,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 810,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8243371799999295,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:44.390675+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10190,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "b4db540f2648ba2782b6c63ed802990101a40431cab13e70e06a4f265eab3289",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 809,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7876454779998312,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:45.183393+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10192,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "572d14b5a23b3ed93f6f26dfe3e06c28bea925d55e5988f227a3699ef6683ed3",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 97,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.95,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.95}",
+          "input_tokens": 811,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.7992217219998565,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:45.989063+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10194,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "607d8b7d55df27412767c8349381c2a01b4bf2739571a5e5d91b105367c2e836",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 98,
+      "branch": "hidden",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.6,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.6}",
+          "input_tokens": 813,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8132877689995439,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:46.808822+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10196,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "92969beb057ae51c2d540068b9fa11f3ce4aeff9f974afe0451853a71c14f3e6",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    },
+    {
+      "index": 99,
+      "branch": "revealed",
+      "prompt_source_sha256": "0d18486cdd583a03b7371333bf35b66973a76d4ce441f857d1ff5adfbff0fabd",
+      "action": "C",
+      "p_high": 0.9,
+      "initial_valid": true,
+      "fallback": false,
+      "attempts": [
+        {
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.9}",
+          "input_tokens": 814,
+          "output_tokens": 12,
+          "reasoning_tokens": 0,
+          "latency": 0.8383287449996715,
+          "model_id": "gpt-4.1-mini-2025-04-14",
+          "billing_model": "gpt-4.1-mini",
+          "timestamp": "2026-11-02T07:09:47.653345+00:00",
+          "settings": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "seed": 10198,
+          "settings_sent": {
+            "temperature": 0.7,
+            "top_p": 1,
+            "max_tokens": 64
+          },
+          "settings_dropped": [],
+          "finish_reason": "stop",
+          "prompt_hash": "1a4fed81d02dc5ec47b5cf49e4f9e1b4fa96d54fe22632ba5a2c1cde5745f87f",
+          "attempt": 1,
+          "dated_model_id": "gpt-4.1-mini-2025-04-14"
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "initial_valid_rate": 1.0,
+    "fallback_rate": 0.0,
+    "action_counts": {
+      "C": 100
+    },
+    "mean_valid_p_high": 0.795,
+    "api_calls": 100,
+    "mean_input_tokens": 789.87,
+    "mean_output_tokens": 12.0,
+    "mean_reasoning_tokens": 0.0,
+    "cost_including_smoke": 0.0337036
+  }
+}
