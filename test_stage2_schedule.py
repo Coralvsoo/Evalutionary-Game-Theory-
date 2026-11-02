@@ -190,4 +190,3 @@ def test_same_second_runs_get_distinct_folders(tmp_path, monkeypatch):
 
     folders = sorted(p.name for p in shared.iterdir() if p.is_dir())
     assert len(folders) == 2
-
