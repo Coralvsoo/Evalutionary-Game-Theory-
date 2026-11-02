@@ -28,6 +28,18 @@ def _measured_means():
     """Return measured token means by model, if ledger/results are available."""
     totals = defaultdict(lambda: [0, 0, 0, 0])
     ledger = ROOT / "ledger.csv"
+    models = load_config()["models"]
+    if ledger.exists():
+        with ledger.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                model = next((m["display_name"] for m in models if row["model"] == m["api_id"] or row["model"].startswith(m["api_id"] + "-")), row["model"])
+                for i, field in enumerate(("input_tokens", "output_tokens", "reasoning_tokens")):
+                    totals[model][i] += int(row[field])
+                totals[model][3] += 1
+    return {model: {"input": v[0] / v[3], "output": v[1] / v[3], "reasoning": v[2] / v[3]} for model, v in totals.items() if v[3]}
+    # Historical result files include retries in totals but omit API-call counts.
+    totals = defaultdict(lambda: [0, 0, 0, 0])
+    ledger = ROOT / "ledger.csv"
     result_models = set()
     results_dir = ROOT / "results" / "format_check"
     if results_dir.exists():
@@ -76,7 +88,7 @@ def model_inputs(model, assumptions, measured):
 def cost_per_call(model, tokens):
     return (
         tokens["input"] / 1_000_000 * model["input_price_per_1m"]
-        + (tokens["output"] + tokens["reasoning"]) / 1_000_000 * model["output_price_per_1m"]
+        + tokens["output"] / 1_000_000 * model["output_price_per_1m"]
         + model["extra_charges"]
     )
 
@@ -115,7 +127,7 @@ def write_csv(path, rows):
             for field in row:
                 if field not in fieldnames:
                     fieldnames.append(field)
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -142,6 +154,7 @@ def header(config, generated):
 
 
 def write_outputs(config, out_dir=OUT_DIR):
+    config = {**config, "models": [m for m in config["models"] if isinstance(m["input_price_per_1m"], (int, float)) and isinstance(m["output_price_per_1m"], (int, float))]}
     out_dir.mkdir(parents=True, exist_ok=True)
     generated = datetime.now().astimezone().isoformat()
     assumptions = config["assumptions"]
@@ -177,8 +190,8 @@ def write_outputs(config, out_dir=OUT_DIR):
     lines = [header(config, generated), "## Totals by model", md_table(totals, list(totals[0])), "",
              "## All three models", md_table([{"scope": "all three models", **all_totals}], list(all_totals)), "",
              f"Budget: ${assumptions['budget_dollars']:.2f}; 70% warning line: ${assumptions['budget_dollars'] * 0.70:.2f}.",
-             "Individual scenarios crossing the 70% warning line: none. The aggregate all-scenarios total with reserve is $107.06, so it crosses the $105 warning line.",
-             "The 60-block and 120-block studies fit within the $150 budget for all three models together (with the configured reserve)."]
+             f"Aggregate all-scenarios total with reserve: ${all_totals['all_scenarios_reserve']:.2f}.",
+             "These are projections; see ledger_spend.md for recorded historical spend."]
     (out_dir / "cost_totals.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     sensitivity, reasoning = [], []
@@ -191,11 +204,11 @@ def write_outputs(config, out_dir=OUT_DIR):
                                     "reasoning_tokens": 0, "calls": main_calls, "cost": cost_per_call(model, tokens) * main_calls})
         if model["display_name"] in {"gpt-5-nano", "gpt-6-luna"}:
             for reasoning_tokens in (200, 500):
-                tokens = {"input": assumptions["input_tokens_per_call"], "output": assumptions["output_tokens_per_call"], "reasoning": reasoning_tokens}
+                tokens = {"input": assumptions["input_tokens_per_call"], "output": assumptions["output_tokens_per_call"] + reasoning_tokens, "reasoning": reasoning_tokens}
                 reasoning.append({"model": model["display_name"], "input_tokens": tokens["input"], "output_tokens": tokens["output"],
                                   "reasoning_tokens": reasoning_tokens, "calls": main_calls,
                                   "cost": round(cost_per_call(model, tokens) * main_calls, 6),
-                                  "increase_vs_zero_reasoning": round((cost_per_call(model, tokens) - cost_per_call(model, {**tokens, "reasoning": 0})) * main_calls, 6)})
+                                  "increase_vs_zero_reasoning": round((cost_per_call(model, tokens) - cost_per_call(model, {**tokens, "output": assumptions["output_tokens_per_call"], "reasoning": 0})) * main_calls, 6)})
     write_csv(out_dir / "cost_sensitivity.csv", sensitivity + reasoning)
     sens_cols = list(sensitivity[0])
     reason_cols = list(reasoning[0])
@@ -208,6 +221,8 @@ def write_outputs(config, out_dir=OUT_DIR):
 def self_test(config):
     expected = {"gpt-5-nano": 5.67, "gpt-6-luna": 9.68, "gpt-4o-mini": 13.69}
     for model in config["models"]:
+        if model["display_name"] not in expected:
+            continue
         tokens = {"input": 800, "output": 64, "reasoning": 0}
         actual = cost_per_call(model, tokens) * 86_400
         assert abs(actual - expected[model["display_name"]]) <= 0.01, (model["display_name"], actual)
@@ -241,5 +256,38 @@ def main():
     print("Assumptions to check: token means, reserve, budget, seconds/call, concurrency, and whether reasoning tokens are billed as output.")
 
 
+def write_ledger_reports():
+    config = load_config()
+    models = {m['display_name']: m for m in config['models']}
+    totals = defaultdict(lambda: [0, 0, 0, 0, 0.0, 0.0])
+    with (ROOT / 'ledger.csv').open(newline='', encoding='utf-8') as handle:
+        for row in csv.DictReader(handle):
+            model = next((m for m in models if row['model'] == m or row['model'].startswith(m + '-')), None)
+            if model is None:
+                continue
+            vals = totals[model]
+            vals[0] += 1
+            for i, key in enumerate(('input_tokens', 'output_tokens', 'reasoning_tokens'), 1):
+                vals[i] += int(row[key])
+            vals[4] += float(row['cost'])
+            vals[5] += cost_per_call(models[model], {'input': int(row['input_tokens']), 'output': int(row['output_tokens']), 'reasoning': int(row['reasoning_tokens'])})
+    budget = config['assumptions']['budget_dollars']
+    rows = [{'model': m, 'api_calls': v[0], 'mean_input_per_api_call': v[1]/v[0], 'mean_output_per_api_call': v[2]/v[0], 'mean_reasoning_per_api_call': v[3]/v[0], 'recorded_cost': v[4], 'corrected_estimated_cost': v[5]} for m, v in totals.items()]
+    decision_rows = []
+    for path in sorted((ROOT / 'results/format_check').glob('gpt*.json')):
+        d = json.loads(path.read_text(encoding='utf-8'))
+        n = len(d.get('rows', []))
+        if n:
+            decision_rows.append({'model': d['model_requested'], 'decisions': n, 'mean_input_per_decision': d['total_input_tokens']/n, 'mean_output_per_decision': d['total_output_tokens']/n, 'mean_reasoning_per_decision': d['total_reasoning_tokens']/n})
+    out = ROOT / 'results/cost_measured'
+    write_csv(out / 'ledger_api_call_means.csv', rows)
+    write_csv(out / 'decision_means.csv', decision_rows)
+    recorded, corrected = sum(r['recorded_cost'] for r in rows), sum(r['corrected_estimated_cost'] for r in rows)
+    report = '# Ledger spend\n\n' + md_table(rows, list(rows[0]))
+    report += f'\n\nRecorded total: ${recorded:.8f}; corrected estimate: ${corrected:.8f} ({corrected / budget:.4%} of ${budget:.2f}). 70% line: ${budget * 0.7:.2f}.\n\nThe first nano smoke call is missing; its cost is unknown. Recorded costs may double-count reasoning. Corrected values are estimates from saved token counts, not invoices.\n'
+    (ROOT / 'results/cost/ledger_spend.md').write_text(report, encoding='utf-8')
+
+
 if __name__ == "__main__":
     main()
+    write_ledger_reports()

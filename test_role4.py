@@ -3,6 +3,8 @@ import copy
 from model_client import get_agent_decision, parse_and_validate
 from population import PopulationManager
 from run import World, branch_model_seeds
+from cost_ledger import call_cost, check_budget, BudgetExceeded
+import pytest
 
 
 def test_parser_accepts_fence_and_rejects_placeholder():
@@ -34,3 +36,12 @@ def test_fork_starts_equal_and_model_seeds_differ(tmp_path):
     second = (copy.deepcopy(world.pop.agents), copy.deepcopy(world.history))
     assert first == second
     assert branch_model_seeds(7)["hidden"] != branch_model_seeds(7)["revealed"]
+
+
+def test_reasoning_is_included_in_completion_cost():
+    assert call_cost('gpt-5-nano', 100, 64, 64) == call_cost('gpt-5-nano', 100, 64, 0)
+
+
+def test_budget_blocks_before_request():
+    with pytest.raises(BudgetExceeded):
+        check_budget('gpt-5-nano', 'prompt', {'max_tokens': 64}, budget_limit=0)

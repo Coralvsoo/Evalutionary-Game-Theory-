@@ -30,9 +30,8 @@ def check_model(model, count=100, budget_limit=1.0):
     for i in range(count):
         branch = "hidden" if i % 2 == 0 else "revealed"
         prompt = build_prompt(bank[i % len(bank)]["text"], _history(i), branch, 0.90 if branch == "revealed" else None)["prompt_text"]
-        decision = get_agent_decision(model, prompt, seed=10000 + i)
+        decision = get_agent_decision(model, prompt, seed=10000 + 2 * i, budget_limit=budget_limit)
         for call in decision["calls"]:
-            append_call(call, budget_limit=budget_limit)
             all_calls.append(call)
         rows.append({
             "index": i, "branch": branch, "raw_response": decision["raw_response"],
@@ -41,6 +40,7 @@ def check_model(model, count=100, budget_limit=1.0):
             "initial_valid": decision["initial_valid"],
             "model_id": decision["model_id"], "seed": decision["seed"],
             "timestamp": decision["timestamp"],
+            "attempts": decision["calls"],
         })
     actions = {action: sum(row["action"] == action for row in rows) for action in "COU"}
     p_values = [row["p_high"] for row in rows if row["p_high"] is not None]

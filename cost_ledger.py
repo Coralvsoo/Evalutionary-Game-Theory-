@@ -31,9 +31,9 @@ def budget():
 
 def call_cost(model, input_tokens, output_tokens, reasoning_tokens=0):
     price = _prices().get(model)
-    if not price or price.get("input_per_1m") is None or price.get("output_per_1m") is None:
+    if not price or not all(isinstance(price.get(k), (int, float)) for k in ("input_per_1m", "output_per_1m")):
         raise ValueError(f"No verified price for {model}; fill config/prices.json first")
-    billable_output = output_tokens + reasoning_tokens
+    billable_output = output_tokens
     return ((input_tokens * price["input_per_1m"] + billable_output * price["output_per_1m"]) / 1_000_000
             + price.get("extra_charges", 0))
 
@@ -45,13 +45,24 @@ def spent():
         return sum(float(row["cost"]) for row in csv.DictReader(handle))
 
 
+def check_budget(model, prompt, settings, budget_limit=None):
+    """Conservative input allowance including message/tool framing."""
+    limit = budget() if budget_limit is None else budget_limit
+    output_limit = settings.get("max_completion_tokens", settings.get("max_tokens"))
+    if not isinstance(output_limit, int) or output_limit <= 0:
+        raise ValueError("A finite output token limit is required")
+    projected = spent() + call_cost(model, len(prompt.encode("utf-8")) * 4 + 4096, output_limit)
+    if projected > limit:
+        raise BudgetExceeded(f"Worst-case estimated spend ${projected:.6f} exceeds ${limit:.2f}")
+    if projected >= limit * 0.7:
+        print(f"WARNING: projected spend is at least 70% of ${limit:.2f}")
+
+
 def append_call(record, budget_limit=None):
     billing_model = record.get("billing_model", record["model_id"])
     cost = call_cost(billing_model, record["input_tokens"], record["output_tokens"], record.get("reasoning_tokens", 0))
     total = spent() + cost
     limit = budget() if budget_limit is None else budget_limit
-    if total > limit:
-        raise BudgetExceeded(f"Call would exceed ${limit:.2f} budget (total ${total:.4f})")
     exists = LEDGER_PATH.exists()
     with LEDGER_PATH.open("a", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)

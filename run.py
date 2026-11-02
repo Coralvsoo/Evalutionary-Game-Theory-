@@ -62,8 +62,10 @@ class RealModelClient:
         self.model_id = model_id
         self.seed = seed
 
-    def get_decision(self, agent_id, prompt_text):
-        return get_agent_decision(self.model_id, prompt_text, seed=self.seed)
+    def get_decision(self, agent_id, prompt_text, round_number=0):
+        slot = int(agent_id.rsplit('_', 1)[1])
+        seed = self.seed * 1000000 + round_number * 100 + slot * 2
+        return get_agent_decision(self.model_id, prompt_text, seed=seed)
 
 
 def branch_model_seeds(seed):
@@ -115,7 +117,10 @@ class World:
         for slot, agent in enumerate(agents):
             built = build_prompt(agent["strategy_text"], self.history, branch_id, shown_p)
             self.save_prompt(built)
-            res = self.model.get_decision(agent_id=f"agent_{slot}", prompt_text=built["prompt_text"])
+            kwargs = {"agent_id": f"agent_{slot}", "prompt_text": built["prompt_text"]}
+            if self.model_id:
+                kwargs["round_number"] = rnd
+            res = self.model.get_decision(**kwargs)
             actions.append(res["action"])
             results.append(res)
             prompt_hashes.append(built["prompt_hash"])
@@ -155,6 +160,7 @@ class World:
                 latency=res["latency"],
                 fallback_used=res["fallback_used"],
                 timestamp=res.get("timestamp", datetime.now().astimezone().isoformat()),
+                model_attempts=res.get("calls"),
             ))
 
         # 4. Only now does this round become history, then scores and reproduction.

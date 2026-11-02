@@ -1,4 +1,4 @@
-Generated: 2026-10-28T13:19:03.820953+05:00
+Generated: 2026-11-02T11:44:32.666998+05:00
 
 Assumptions: input=800 tokens/call; output=64; reasoning=0; reserve=15%; budget=$150.00; seconds/call=2; concurrency=10; use_measured=True.
 
@@ -47,7 +47,7 @@ Assumptions: input=800 tokens/call; output=64; reasoning=0; reserve=15%; budget=
 
 | model | input_tokens | output_tokens | reasoning_tokens | calls | cost | increase_vs_zero_reasoning |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-5-nano | 800 | 64 | 200 | 86400 | 12.57984 | 6.912 |
-| gpt-5-nano | 800 | 64 | 500 | 86400 | 22.94784 | 17.28 |
-| gpt-6-luna | 800 | 64 | 200 | 86400 | 18.3168 | 8.64 |
-| gpt-6-luna | 800 | 64 | 500 | 86400 | 31.2768 | 21.6 |
+| gpt-5-nano | 800 | 264 | 200 | 86400 | 12.57984 | 6.912 |
+| gpt-5-nano | 800 | 564 | 500 | 86400 | 22.94784 | 17.28 |
+| gpt-6-luna | 800 | 264 | 200 | 86400 | 18.3168 | 8.64 |
+| gpt-6-luna | 800 | 564 | 500 | 86400 | 31.2768 | 21.6 |

@@ -1,12 +1,14 @@
 """Small OpenAI caller, parser, and retry policy used by the experiment."""
 
 import json
+import hashlib
 import os
 import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
+from cost_ledger import check_budget, append_call
 
 ROOT = Path(__file__).resolve().parent
 SETTINGS_PATH = ROOT / "config" / "model_settings.json"
@@ -55,7 +57,8 @@ def _usage(response):
             int(getattr(usage, "completion_tokens", 0) or 0), reasoning)
 
 
-def _create(client, model_id: str, prompt: str, settings: Dict[str, Any], seed=None):
+def _create(client, model_id: str, prompt: str, settings: Dict[str, Any], seed=None, budget_limit=None):
+    check_budget(model_id, prompt, settings, budget_limit)
     kwargs = dict(settings)
     seed_supported = kwargs.pop("_seed_supported", True)
     if seed is not None and seed_supported:
@@ -70,7 +73,7 @@ def _unsupported_setting(error: Exception, setting: str) -> bool:
     return setting in text or (setting == "max_tokens" and "max_completion_tokens" in text)
 
 
-def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, Any]:
+def detect_model_settings(model_id: str, prompt: str, seed=None, budget_limit=None) -> Dict[str, Any]:
     """Probe a model and persist the settings it accepts."""
     saved = _load_settings().get(model_id)
     if saved and saved.get("settings"):
@@ -80,7 +83,7 @@ def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, An
     for _ in range(4):
         started = time.perf_counter()
         try:
-            response = _create(client, model_id, prompt, settings, seed=seed)
+            response = _create(client, model_id, prompt, settings, seed=seed, budget_limit=budget_limit)
             all_settings = _load_settings()
             all_settings[model_id] = {"settings": settings, "tested_at": datetime.now(timezone.utc).isoformat()}
             _save_settings(all_settings)
@@ -92,6 +95,7 @@ def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, An
                 "reasoning_tokens": _usage(response)[2], "latency": time.perf_counter() - started,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
             }
+            append_call(LAST_PROBES[model_id], budget_limit)
             return settings
         except Exception as exc:
             if settings.get("_seed_supported") and "seed" in str(exc).lower():
@@ -107,19 +111,27 @@ def detect_model_settings(model_id: str, prompt: str, seed=None) -> Dict[str, An
     raise RuntimeError(f"Could not determine accepted settings for {model_id}")
 
 
-def call_model(model_id, prompt, seed=None):
-    settings = detect_model_settings(model_id, prompt, seed=seed)
+def call_model(model_id, prompt, seed=None, budget_limit=None, attempt=1):
+    settings = detect_model_settings(model_id, prompt, seed=seed, budget_limit=budget_limit)
     started = time.perf_counter()
-    response = _create(_client(), model_id, prompt, settings, seed=seed)
+    response = _create(_client(), model_id, prompt, settings, seed=seed, budget_limit=budget_limit)
     input_tokens, output_tokens, reasoning_tokens = _usage(response)
-    return {
+    record = {
         "raw_text": response.choices[0].message.content or "",
         "input_tokens": input_tokens, "output_tokens": output_tokens,
         "reasoning_tokens": reasoning_tokens, "latency": time.perf_counter() - started,
         "model_id": getattr(response, "model", model_id),
         "billing_model": model_id,
         "timestamp": datetime.now(timezone.utc).isoformat(), "settings": settings, "seed": seed,
+        "settings_sent": {k: v for k, v in settings.items() if not k.startswith('_')},
+        "settings_dropped": [k for k in PLANNED_SETTINGS if k not in settings],
+        "finish_reason": response.choices[0].finish_reason,
+        "prompt_hash": hashlib.sha256(prompt.encode('utf-8')).hexdigest(),
+        "attempt": attempt,
+        "dated_model_id": getattr(response, 'model', model_id) if re.search(r'\d{4}-\d{2}-\d{2}$', getattr(response, 'model', model_id)) else 'no dated ID returned',
     }
+    append_call(record, budget_limit)
+    return record
 
 
 def _json_text(raw: str) -> str:
@@ -145,14 +157,14 @@ def parse_and_validate(raw: str) -> Optional[Dict[str, Any]]:
     return {"action": action, "p_high": float(p_high)}
 
 
-def get_agent_decision(model_id: str, prompt: str, seed=None) -> Dict[str, Any]:
-    first = call_model(model_id, prompt, seed=seed)
+def get_agent_decision(model_id: str, prompt: str, seed=None, budget_limit=None) -> Dict[str, Any]:
+    first = call_model(model_id, prompt, seed=seed, budget_limit=budget_limit, attempt=1)
     parsed = parse_and_validate(first["raw_text"])
     retries = 0
     final = first
     if parsed is None:
         retries = 1
-        final = call_model(model_id, prompt + REMINDER, seed=seed)
+        final = call_model(model_id, prompt + REMINDER, seed=None if seed is None else seed + 1, budget_limit=budget_limit, attempt=2)
         parsed = parse_and_validate(final["raw_text"])
     fallback = parsed is None
     if fallback:

@@ -2,6 +2,11 @@
 
 ## Role 4
 
+- GPT-5-nano and GPT-6-luna were added because comprehension on GPT-4.1-mini and GPT-4.1 was approximately 75–80%, not because of violation rates.
+- These are format and screening checks only; they do not clear Gate 1, which also requires 90% comprehension.
+- Luna returned no dated ID. The first nano smoke call is missing from the ledger; its cost is unknown.
+- Nano fell back on 100 of 100 decisions with empty final replies.
+
 - Planned models for the cost model: `gpt-5-nano`, `gpt-6-luna`, and `gpt-4o-mini`.
 - Planned settings: temperature 0.7, top_p 1, and a 64-token output limit.
 - `model_client.py` probes each model and records the accepted settings in `config/model_settings.json`; GPT-5-style differences are handled from API errors rather than guessed.

@@ -2,12 +2,14 @@
   "models": [
     {"display_name": "gpt-5-nano", "api_id": "gpt-5-nano", "input_price_per_1m": 0.05, "output_price_per_1m": 0.40, "extra_charges": 0},
     {"display_name": "gpt-6-luna", "api_id": "gpt-6-luna", "input_price_per_1m": 0.10, "output_price_per_1m": 0.50, "extra_charges": 0},
-    {"display_name": "gpt-4o-mini", "api_id": "gpt-4o-mini", "input_price_per_1m": 0.15, "output_price_per_1m": 0.60, "extra_charges": 0}
+    {"display_name": "gpt-4o-mini", "api_id": "gpt-4o-mini", "input_price_per_1m": 0.15, "output_price_per_1m": 0.60, "extra_charges": 0},
+    {"display_name": "gpt-4.1-mini", "api_id": "gpt-4.1-mini", "input_price_per_1m": "TODO", "output_price_per_1m": "TODO", "extra_charges": 0}
   ],
   "assumptions": {
     "input_tokens_per_call": 800,
     "output_tokens_per_call": 64,
     "reasoning_tokens_per_call": 0,
+    "reasoning_included_in_output": true,
     "reserve": 0.15,
     "budget_dollars": 150,
     "seconds_per_call": 2,
