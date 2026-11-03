@@ -41,11 +41,12 @@ def records(tmp_path):
 def test_model_config_is_exact_and_sourced():
     models = load_models()
     assert set(models) == {CHAT, "gpt-4.1-2025-04-14", RESPONSES, "gpt-5-nano-2025-08-07"}
-    assert models[RESPONSES].reasoning_effort == "none"
+    # Supervisor decision, 3 Nov 2026: luna runs Gate 1 at effort low with a 2048-token cap.
+    assert models[RESPONSES].reasoning_effort == "low"
     assert models["gpt-5-nano-2025-08-07"].reasoning_effort == "minimal"
     for name, config in models.items():
         assert config.name == name
-        assert config.max_output_tokens == 64
+        assert config.max_output_tokens == (2048 if name == RESPONSES else 64)
         assert "https://developers.openai.com/" in config.price_source
         assert "2026-11-03" in config.price_source
         assert "https://developers.openai.com/" in config.notes
