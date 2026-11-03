@@ -12,7 +12,8 @@ from .strategy_signal import (
     read_rows, template_hash, text_hash, write_json,
 )
 
-BANK_PATH = Path(__file__).resolve().parents[1] / "stage3" / "bank2.json"
+# Frozen v3 quiz. Pass --bank stage3/bank2.json to reproduce the first 3 Nov run.
+BANK_PATH = Path(__file__).resolve().parents[1] / "stage4" / "bank3.json"
 
 
 def load_questions(bank_path=BANK_PATH):
@@ -168,7 +169,7 @@ def main(argv=None):
     add_client_arguments(parser)
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--exclude", default="", help="Comma-separated question ids to omit explicitly")
-    parser.add_argument("--bank", type=Path, default=BANK_PATH, help="Quiz bank JSON path (default: stage3/bank2.json)")
+    parser.add_argument("--bank", type=Path, default=BANK_PATH, help="Quiz bank JSON path (default: stage4/bank3.json, the frozen v3 quiz)")
     args = parser.parse_args(argv)
     client, models = make_client(args)
     status = run_comprehension(client, args.run_dir, models, args.reps,

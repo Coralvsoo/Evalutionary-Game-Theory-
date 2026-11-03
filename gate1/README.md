@@ -59,7 +59,7 @@ The shared rules now say that each action describes one agent, define total use 
 Run the re-test in a new run directory:
 
 ```sh
-python -m gate1.comprehension --run-dir DIR --models gpt-4.1-2025-04-14,gpt-5.6-luna --reps 3 --budget 2 --bank stage4/bank3.json
+python -m gate1.comprehension --run-dir DIR --models gpt-5-nano-2025-08-07,gpt-5.6-luna --reps 3 --budget 2
 ```
 
 Add `--dry-run` for a free check using synthetic replies. Both the quiz runner and smoke runner accept `--bank`. The default remains `stage3/bank2.json` to preserve selection of the 3 Nov bank. Reproducing the original prompts also requires the original rules revision. Use a new directory after changing the bank or rules because the frozen manifest prevents mixing runs.

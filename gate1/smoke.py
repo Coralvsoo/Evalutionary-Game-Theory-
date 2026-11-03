@@ -138,7 +138,7 @@ def main(argv=None):
     parser.add_argument("--skip-cap-check", action="store_true")
     parser.add_argument("--efforts", help="Comma-separated reasoning efforts for the cap check")
     parser.add_argument("--exclude", default="", help="Comma-separated quiz question ids to omit explicitly")
-    parser.add_argument("--bank", type=Path, default=BANK_PATH, help="Quiz bank JSON path (default: stage3/bank2.json)")
+    parser.add_argument("--bank", type=Path, default=BANK_PATH, help="Quiz bank JSON path (default: stage4/bank3.json, the frozen v3 quiz)")
     args = parser.parse_args(argv)
     client, models = make_client(args)
     efforts = None if args.efforts is None else [value.strip() for value in args.efforts.split(",")]

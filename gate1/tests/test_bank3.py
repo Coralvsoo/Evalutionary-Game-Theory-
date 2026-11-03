@@ -79,7 +79,7 @@ def test_answerability_detects_removed_sum_rule_and_builder_refuses_it(monkeypat
 def test_old_bank_still_flags_missing_public_field_definition(monkeypatch):
     changed = rules_text().replace(bank3.PUBLIC_TOTAL, "")
     monkeypatch.setattr(comprehension, "rules_text", lambda: changed)
-    report = comprehension.check_answerability(comprehension.load_questions())
+    report = comprehension.check_answerability(comprehension.load_questions(bank3.REPO / "stage3" / "bank2.json"))
     assert [q["question_id"] for q in report["questions_relying_on_unstated_facts"]] == ["a10"]
 
 
@@ -117,14 +117,14 @@ def test_bank_cli_selects_questions_and_records_path_and_file_hash(tmp_path, mon
     assert bank["questions"][0]["stem"] in quiz_calls[0]["prompt"]
 
 
-def test_cli_default_keeps_bank2(tmp_path, monkeypatch):
+def test_cli_default_uses_frozen_bank3(tmp_path, monkeypatch):
     client = FakeClient()
     monkeypatch.setattr(smoke, "make_client", lambda args: (client, ["m1"]))
     comprehension.main(["--run-dir", str(tmp_path), "--dry-run"])
     manifest = json.loads((tmp_path / "comprehension_manifest.json").read_text())
     assert manifest["bank_path"] == str(comprehension.BANK_PATH)
     assert len(manifest["observations"]) == 40
-    assert manifest["observations"][0]["question_id"] == "a1"
+    assert manifest["observations"][0]["question_id"] == "v3_a1"
 
 
 def test_resume_rejects_changed_bank_metadata_before_any_call(tmp_path):
