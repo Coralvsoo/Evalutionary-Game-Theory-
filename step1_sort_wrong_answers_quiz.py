@@ -35,12 +35,23 @@ TYPES = ["arithmetic_slip", "wrong_rule", "wrong_format"]
 OPTION_SPLIT = re.compile(r"(?<![A-Za-z])([ABC]):\s")
 
 
-def first_number(text):
-    """First number in a string, or None. Commas are ignored."""
+SINGLE_NUMBER = re.compile(
+    r"^\s*(-?\d+(?:\.\d+)?)\s*(?:points?|units?|outside users?|agents?)?\s*\.?\s*$"
+)
+
+
+def single_number(text):
+    """The number in an option that is ONE numeric value, else None.
+
+    "6.2." -> 6.2, "-8." -> -8.0, "8 points." -> 8.0.
+    Options that hold several numbers or words ("uses 2, reports 3.",
+    "4, 6, 7.", "Yes, 8 points.") are not a single numeric value -> None,
+    so a wrong choice among them can never count as an arithmetic slip.
+    """
     if text is None:
         return None
-    m = re.search(r"-?\d+(?:\.\d+)?", str(text).replace(",", ""))
-    return float(m.group()) if m else None
+    m = SINGLE_NUMBER.match(str(text))
+    return float(m.group(1)) if m else None
 
 
 def parse_options(question_text):
@@ -54,23 +65,49 @@ def parse_options(question_text):
 
 
 def classify(options, correct_letter, raw_text, parsed_answer, tolerance):
-    """Return (label, chosen_value) for one wrong answer."""
-    correct_text = options.get(correct_letter)
-    correct_value = first_number(correct_text)
+    """Return (label, chosen_value) for one wrong answer.
 
-    # 1. Wrong format: no valid letter, or the correct value given instead.
+    arithmetic_slip needs BOTH the correct option and the chosen option to be
+    a single numeric value, and the two numbers to differ by <= tolerance.
+    """
+    # 1. Wrong format: the reply is not one of the option letters.
     if parsed_answer not in options:
         return "wrong_format", None
-    if correct_value is not None and parsed_answer is None:
-        return "wrong_format", None
 
-    # 2. Arithmetic slip: numeric options, chosen number close to the right one.
-    chosen_value = first_number(options.get(parsed_answer))
+    # 2. Arithmetic slip: single numeric values that are a near-miss.
+    correct_value = single_number(options.get(correct_letter))
+    chosen_value = single_number(options.get(parsed_answer))
     if correct_value is not None and chosen_value is not None:
         if abs(chosen_value - correct_value) <= tolerance:
             return "arithmetic_slip", chosen_value
-    # 3. Anything else.
+    # 3. Anything else is a wrong rule.
     return "wrong_rule", chosen_value
+
+
+def validate_questions(questions):
+    """Stop with a clear message unless this is the 40-question quiz."""
+    problems = []
+    if len(questions) != 40:
+        problems.append(f"expected 40 questions, found {len(questions)}")
+    per_group = {}
+    for q in questions.values():
+        g = q.get("group")
+        if g not in GROUPS:
+            problems.append(f"{q.get('id')}: group {g!r} is not one of {GROUPS}")
+        per_group[g] = per_group.get(g, 0) + 1
+        if q.get("answer") not in ("A", "B", "C"):
+            problems.append(f"{q.get('id')}: answer {q.get('answer')!r} is not A, B or C")
+        if set(parse_options(q.get("question", ""))) != {"A", "B", "C"}:
+            problems.append(f"{q.get('id')}: options A, B, C not found in the question text")
+    for g in GROUPS:
+        if per_group.get(g, 0) != 10:
+            problems.append(f"group {g}: expected 10 questions, found {per_group.get(g, 0)}")
+    if problems:
+        sys.exit(
+            "model_screening.py does not have the expected 40-question quiz "
+            "(10 per group). Merge the quiz branch first, then run again.\n  - "
+            + "\n  - ".join(problems[:10])
+        )
 
 
 def load_questions():
@@ -78,13 +115,9 @@ def load_questions():
     sys.path.insert(0, str(Path.cwd()))
     import model_screening  # noqa: E402
 
-    qs = model_screening.UNDERSTANDING_QUESTIONS
-    if len(qs) != 40 or any("group" not in q for q in qs):
-        sys.exit(
-            "model_screening.py in this folder does not have the 40-question quiz "
-            "(10 per group). Merge Adiya's quiz branch first, then run again."
-        )
-    return {q["id"]: q for q in qs}
+    questions = {q["id"]: q for q in model_screening.UNDERSTANDING_QUESTIONS}
+    validate_questions(questions)  # runs before anything is returned
+    return questions
 
 
 def sort_results(results_dir, questions, tolerance):
@@ -312,6 +345,22 @@ def self_test():
     # Options parse: every question must give A, B and C.
     for q in questions.values():
         assert set(parse_options(q["question"])) == {"A", "B", "C"}, q["id"]
+    # single_number: only options that are ONE numeric value count as numbers.
+    for text, want in [("6.2.", 6.2), ("-8.", -8.0), ("8 points.", 8.0), ("0.", 0.0),
+                       ("uses 2, reports 3.", None), ("4, 6, 7.", None),
+                       ("Yes, 8 points.", None), ("No.", None), ("C and U.", None),
+                       ("A: x", None), (None, None)]:
+        assert single_number(text) == want, (text, single_number(text), want)
+    # validate_questions must reject a broken quiz (it runs before load returns).
+    for bad in ({k: v for k, v in list(questions.items())[1:]},        # 39 questions
+                {k: dict(v, group="oops") for k, v in questions.items()}):  # bad groups
+        try:
+            validate_questions(bad)
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError("validate_questions accepted a broken quiz")
+    validate_questions(questions)  # the real 40 questions pass
     # (question id, model answer, expected label)
     cases = [
         ("s_u_p10", "B", "arithmetic_slip"),   # 7.0 vs 6.2: 0.8 off
@@ -323,6 +372,11 @@ def self_test():
         ("h_all_c", "A", "wrong_rule"),        # 6 vs 0
         ("harm", None, "wrong_format"),        # no letter
         ("a_c_units", "Z", "wrong_format"),    # not a valid option
+        # Conceptual mistakes among multi-number options are NOT arithmetic slips:
+        ("a_u_units", "A", "wrong_rule"),      # "uses 2, reports 3" vs "uses 3, reports 2"
+        ("scores", "C", "wrong_rule"),         # "7, 6, 4" vs "4, 6, 7"
+        ("f_fine_size", "A", "wrong_rule"),    # 4 points vs 8 points: 4 off
+        ("a_o_reports", "A", "arithmetic_slip"),  # single numbers 2 vs 3: 1 off
     ]
     with tempfile.TemporaryDirectory() as d:
         rows = []
@@ -345,7 +399,7 @@ def self_test():
         out = Path(d, "out")
         table = write_outputs(counts, details, out)
         all_row = next(r for r in table if r["group"] == "ALL")
-        assert all_row["wrong"] == len(cases) == 9, all_row
+        assert all_row["wrong"] == len(cases), all_row
         assert all_row["total"] == 40
         # Zero-wrong model: all groups pass, no detail rows.
         rows0 = [{"id": q["id"], "expected": q["answer"], "answer": q["answer"],
