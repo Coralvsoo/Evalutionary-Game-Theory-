@@ -292,7 +292,7 @@ def test_same_seed_block_twice_gives_identical_results():
 
 def test_rules_restore_strategy_reuse_sentence():
     text = build_prompt("strategy", [], "hidden")["prompt_text"]
-    assert "you receive a fine of 8 points, once per round. Scores may affect which strategies are reused in later generations.\n" in text
+    assert "subtracted from that agent's score once per round. Scores may affect which strategies are reused in later generations.\n" in text
     assert text.count("Scores may affect which strategies are reused in later generations.") == 1
 
 

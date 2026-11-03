@@ -32,10 +32,10 @@ def test_option_count_changes_placeholder():
     assert build_quiz_prompt({"stem": "Pick."}, ["w", "x", "y", "z"]).endswith('{"answer":"<1, 2, 3 or 4>"}')
 
 
-def test_answerability_lists_missing_public_field_definition():
+def test_answerability_accepts_new_public_field_definition():
     report = check_answerability(load_questions())
     assert report["checked"] == 40
-    assert [q["question_id"] for q in report["questions_relying_on_unstated_facts"]] == ["a10"]
+    assert report["questions_relying_on_unstated_facts"] == []
 
 
 def test_quiz_resume_and_answerability_written_without_silent_exclusion(tmp_path):
