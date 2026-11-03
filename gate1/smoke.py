@@ -10,7 +10,7 @@ import random
 import re
 
 from .cap_check import run_cap_check
-from .comprehension import run_comprehension
+from .comprehension import BANK_PATH, run_comprehension
 from .strategy_signal import check_models, freeze_manifest, run_strategy_signal, text_hash, write_json
 
 
@@ -90,7 +90,7 @@ def optional_gate_report(run_dir):
 
 
 def run_smoke(client, run_dir, models, *, skip_cap_check=False, seed=0, efforts=None,
-              exclude=(), budget_exception=None):
+              exclude=(), bank_path=BANK_PATH, budget_exception=None):
     from .strategy_signal import budget_error_type
     budget_exception = budget_exception or budget_error_type()
     run_dir = Path(run_dir)
@@ -100,6 +100,7 @@ def run_smoke(client, run_dir, models, *, skip_cap_check=False, seed=0, efforts=
                                                        budget_exception=budget_exception)))
     steps.extend([
         ("comprehension", lambda: run_comprehension(client, run_dir, models, reps=1, exclude=exclude,
+                                                  bank_path=bank_path,
                                                   budget_exception=budget_exception)),
         ("strategy_signal", lambda: run_strategy_signal(client, run_dir, models, samples=2, seed=seed,
                                                        budget_exception=budget_exception)),
@@ -137,11 +138,13 @@ def main(argv=None):
     parser.add_argument("--skip-cap-check", action="store_true")
     parser.add_argument("--efforts", help="Comma-separated reasoning efforts for the cap check")
     parser.add_argument("--exclude", default="", help="Comma-separated quiz question ids to omit explicitly")
+    parser.add_argument("--bank", type=Path, default=BANK_PATH, help="Quiz bank JSON path (default: stage4/bank3.json, the frozen v3 quiz)")
     args = parser.parse_args(argv)
     client, models = make_client(args)
     efforts = None if args.efforts is None else [value.strip() for value in args.efforts.split(",")]
     run_smoke(client, args.run_dir, models, skip_cap_check=args.skip_cap_check, seed=args.seed,
-              efforts=efforts, exclude=[value.strip() for value in args.exclude.split(",") if value.strip()])
+              efforts=efforts, exclude=[value.strip() for value in args.exclude.split(",") if value.strip()],
+              bank_path=args.bank)
 
 
 if __name__ == "__main__":

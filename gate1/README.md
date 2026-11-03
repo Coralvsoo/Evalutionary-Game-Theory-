@@ -49,3 +49,17 @@ The results are in `results/gate1_smoke_20261103/`: 690 calls for $0.30, 100% va
 1. The reasoning effort for luna and nano ("none" or "minimal" with a 64-token cap, or "low" with a 2048-token cap), recorded in `models.json`.
 2. Which 2 models to use.
 3. Fix or drop quiz question a10, then run the quiz with `--reps 3`.
+
+## Quiz v3 (4 Nov)
+
+The shared rules now say that each action describes one agent, define total use and total reported use as sums, and define `total_reported_use` for the public record. They state that every O or U agent displaces one outside user, that C never displaces or receives a fine, and that a fine is subtracted only from the audited O or U agent's score. The action scores are labelled as scores before any fine. Game facts, the strategy-reuse sentence, and the decision output section are unchanged. No expected-score formula or recommendation was added to the rules.
+
+`stage4/bank3.json` contains 40 fresh questions, 10 per skill, with engine-computed answers and the rule sentences supporting each question. Rebuild it with `python comprehension_bank3.py`. The builder checks for reused stems and checks expected answers against every possible audit outcome. The bank records the SHA-256 fingerprint of the shared rules. The run manifest records the resolved bank path and SHA-256 of the entire bank file.
+
+Run the re-test in a new run directory:
+
+```sh
+python -m gate1.comprehension --run-dir DIR --models gpt-5-nano-2025-08-07,gpt-5.6-luna --reps 3 --budget 2
+```
+
+Add `--dry-run` for a free check using synthetic replies. Both the quiz runner and smoke runner accept `--bank`. The default remains `stage3/bank2.json` to preserve selection of the 3 Nov bank. Reproducing the original prompts also requires the original rules revision. Use a new directory after changing the bank or rules because the frozen manifest prevents mixing runs.
