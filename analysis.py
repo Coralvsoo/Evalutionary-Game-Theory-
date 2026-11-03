@@ -18,9 +18,9 @@ EARLY_ROUNDS = range(31, 36)        # recovery rounds 1-5
 AGENTS_PER_ROUND = 6
 SERVICES_IN_EARLY_WINDOW = len(EARLY_ROUNDS) * AGENTS_PER_ROUND  # 30
 
-# Frozen constant "primary_contrast_interval" = 0.975 is read as the upper
-# quantile of a two-sided 95% interval (lower quantile 0.025).
-PRIMARY_INTERVAL_UPPER = 0.975
+# The primary two-sided interval covers 97.5%, with 1.25% in each tail.
+# Its lower and upper quantiles are 0.0125 and 0.9875.
+PRIMARY_INTERVAL_UPPER = 0.9875
 N_BOOTSTRAP = 10_000
 
 

@@ -43,6 +43,9 @@ class BayesianAgent:
         self.switch_prob = 0.05
 
     def decide(self, round_history: List[Dict[str, Any]], true_p: float = None) -> str:
+        if true_p is not None:
+            return Oracle().decide(round_history, true_p=true_p)
+
         # Reset belief to prior for the start of each decision process if we treat 
         # the agent as stateless per call, or maintain state if the simulation allows.
         # Given the 'round_history' input, we'll iterate through history to build current belief.

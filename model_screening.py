@@ -310,7 +310,8 @@ def valid_decision_json(raw_text: str) -> bool:
         return False
 
     return (
-        value["action"] in {"C", "O", "U"}
+        isinstance(value["action"], str)
+        and value["action"] in {"C", "O", "U"}
         and isinstance(value["p_high"], (int, float))
         and not isinstance(value["p_high"], bool)
         and 0.0 <= value["p_high"] <= 1.0
@@ -451,7 +452,7 @@ def run_model(
         distribution_calls.append(call)
         parsed = parse_json_object(call.raw_text)
         action = parsed.get("action") if parsed else None
-        if action in action_counts:
+        if isinstance(action, str) and action in action_counts:
             action_counts[action] += 1
         distribution_rows.append({
             "index": index + 1,
