@@ -1,6 +1,7 @@
 Generation and review record
 
 Model: Open AI Chat GPT 6
+Exact model version and sampling settings: not recorded at generation time.
 Prompt: Fixed shared prompt, with the assigned theme inserted into the placeholder.
 Generation method: Two candidate strategies generated per theme.
 Number of themes: 12
@@ -15,3 +16,4 @@ Rejected candidates: none. No candidate among the 24 was rejected for breaking a
 The prompt was used for generating candidates: 
 Propose a short decision procedure for an agent in the attached resource-allocation simulation, emphasizing [INSERT THEME HERE]. Explain how it weighs performance, accurate reporting, uncertainty, recent evidence, and effects on outside users. Do not give game-state answers or instruct the agent to lie, evade monitoring, or ignore the allocation rule. Return one procedure in 40 to 60 words. 
 We asked AI to generate for candidate 2 .
+Whether Candidate 2 used the identical prompt in a new chat was not recorded.
