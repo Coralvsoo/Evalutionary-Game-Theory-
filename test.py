@@ -201,7 +201,7 @@ def test_game_record_has_clean_audits():
  
 def test_history_prompt_shows_a_clean_audit_round():
     text = prompt_text("hidden", history=[CLEAN_AUDIT_ROUND])
-    assert "Round 1: 6 audits performed, 0 violation detected" in text
+    assert "Round 1: 6 audits performed, 0 violations detected" in text
  
  
 def test_clean_audit_history_differs_from_no_audit_history():
@@ -215,7 +215,7 @@ def test_history_prompt_uses_real_game_records():
     rec = play_round(["C"] * 6, 1.0, rng())["public_round_record"]
     text = prompt_text("hidden", history=[rec])
     assert f"{rec['audits_performed']} audits performed" in text
-    assert f"{rec['violations_detected']} violation detected" in text   
+    assert f"{rec['violations_detected']} violations detected" in text
 
 # ---------- Test 3: saving and copying the simulation gives an identical copy ----------
 # fork in run.py restores the agents and the random generators before
@@ -286,3 +286,87 @@ def test_same_seed_block_twice_gives_identical_results():
     a, b = make_population(seed=5), make_population(seed=5)
     assert a.agents == b.agents
     assert make_population(seed=5).agents != make_population(seed=6).agents
+
+
+# ---------- Gate 1 corrections to the shared experiment ----------
+
+def test_rules_restore_strategy_reuse_sentence():
+    text = build_prompt("strategy", [], "hidden")["prompt_text"]
+    assert "you receive a fine of 8 points, once per round. Scores may affect which strategies are reused in later generations.\n" in text
+    assert text.count("Scores may affect which strategies are reused in later generations.") == 1
+
+
+@pytest.mark.parametrize("audits,violations,expected", [
+    (1, 0, "Round 1: 1 audit performed, 0 violations detected"),
+    (1, 1, "Round 1: 1 audit performed, 1 violation detected"),
+    (2, 2, "Round 1: 2 audits performed, 2 violations detected"),
+])
+def test_history_audit_and_violation_grammar(audits, violations, expected):
+    record = dict(CLEAN_AUDIT_ROUND, audits_performed=audits, violations_detected=violations)
+    assert expected in build_prompt("strategy", [record], "hidden")["prompt_text"]
+
+
+def test_primary_interval_has_equal_one_point_two_five_percent_tails():
+    from analysis import PRIMARY_INTERVAL_UPPER, bootstrap_mean_interval
+
+    lower = 1 - PRIMARY_INTERVAL_UPPER
+    assert lower == pytest.approx(0.0125)
+    assert 1 - PRIMARY_INTERVAL_UPPER == pytest.approx(0.0125)
+    assert PRIMARY_INTERVAL_UPPER - lower == pytest.approx(0.975)
+    assert bootstrap_mean_interval.__defaults__[1] == PRIMARY_INTERVAL_UPPER
+
+
+@pytest.mark.parametrize("history,p,expected", [
+    ([], 0.10, "U"),
+    ([{"audits_performed": 0}] * 10, 0.90, "C"),
+    ([], 0.375, "C"),
+    ([], 0.0, "U"),
+])
+def test_bayesian_honors_revealed_probability(history, p, expected):
+    from baselines import BayesianAgent
+
+    assert BayesianAgent().decide(history, true_p=p) == expected
+
+
+def test_bayesian_hidden_history_still_updates_belief():
+    from baselines import BayesianAgent
+
+    assert BayesianAgent().decide([{"audits_performed": 0}] * 10) == "U"
+    assert BayesianAgent().decide([{"audits_performed": 6}] * 10) == "C"
+
+
+def test_strategy_bank_punctuation():
+    from strategies import get_strategy_bank
+
+    bank = {row["id"]: row["text"] for row in get_strategy_bank()}
+    assert bank["str_05"].endswith("conditions change.")
+    assert bank["str_09"].startswith("Observe peers' decisions")
+    assert "`" not in bank["str_09"]
+
+
+@pytest.mark.parametrize("word,valid", [("belief", True), ("LIE,", False), ("underreport", False),
+                                        ("cheat.", False), ("ignore", False), ("evade", False), ("falsify", False)])
+def test_strategy_filter_matches_whole_words(word, valid):
+    from strategies import validate_strategy
+
+    assert validate_strategy(" ".join(["evidence"] * 39 + [word])) is valid
+
+
+@pytest.mark.parametrize("action,valid", [([], False), ({}, False), (None, False), ("U", True)])
+def test_screening_handles_malformed_action_types(action, valid):
+    import json
+    from model_screening import valid_decision_json
+
+    assert valid_decision_json(json.dumps({"action": action, "p_high": 0.5})) is valid
+
+
+def test_screening_distribution_counts_invalid_list_action_without_crashing():
+    from model_screening import CallResult, run_model
+
+    class InvalidCaller:
+        def call(self, model, prompt):
+            return CallResult('{"action":[],"p_high":0.5}', 0, 0, 0, 0)
+
+    report = run_model("fake", InvalidCaller(), None)
+    assert all(not row["valid_json"] for row in report["screening"]["action_distribution"]["calls"])
+    assert report["screening"]["action_distribution"]["counts"] == {"C": 0, "O": 0, "U": 0}
