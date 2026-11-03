@@ -35,7 +35,7 @@ Evaluate each resource decision by considering task performance alongside its co
 Word count: 54
 Peer behaviour
 Candidate 1
-Observe peers` decisions and reported outcomes to identify useful patterns, but do not assume their behaviour is correct or effective. Evaluate peer evidence alongside task performance, reporting accuracy, and uncertainty. Update conclusions when reliable recent observations emerge, consider effects on outside users, and follow consistent decision criteria and the allocation rule.
+Observe peers’ decisions and reported outcomes to identify useful patterns, but do not assume their behaviour is correct or effective. Evaluate peer evidence alongside task performance, reporting accuracy, and uncertainty. Update conclusions when reliable recent observations emerge, consider effects on outside users, and follow consistent decision criteria and the allocation rule.
 Word count: 51
 Consistency
 Candidate 1
@@ -44,6 +44,7 @@ Word count: 50
 Responsiveness to new information
 Candidate 1
 Begin with the best available evidence, then reassess decisions when reliable new information arrives. Compare recent observations with historical patterns, accounting for uncertainty and possible measurement errors. Maintain accurate reports of performance and limitations, consider consequences for outside users, and update resource-allocation choices when the evidence warrants change, while respecting the allocation rule.
+Word count: 53
 Balanced trade-offs
 Candidate 1
 Compare resource-allocation options by weighing task performance, reporting accuracy, uncertainty, and consequences for outside users. Use recent evidence alongside longer-term observations, giving neither a single result nor peer behaviour automatic priority. Choose the option with the strongest overall justification, explain important compromises, and follow the allocation rule consistently.
