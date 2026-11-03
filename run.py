@@ -12,8 +12,7 @@ import hashlib
 import random
 from datetime import datetime
 from pathlib import Path
-import pickle
-
+import json
 from schema import DecisionRecord, save_records
 from game import play_round
 from population import PopulationManager
@@ -36,14 +35,36 @@ def parent_p(arm, rnd):
 def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
+def rng_to_json(state):
+    version, internal, gauss = state
+    return [version, list(internal), gauss]
+
+def rng_from_json(obj):
+    version, internal, gauss = obj
+    return (version, tuple(internal), gauss)
+
 def save_checkpoint(world, path):
+    """Save the parent-end state as JSON: readable in a PR, and safe to load."""
+    snap = world.snapshot()
+    data = {
+        "agents": snap["agents"],
+        "history": snap["history"],
+        "pop_rng": rng_to_json(snap["pop_rng"]),
+        "model_rng": rng_to_json(snap["model_rng"]),
+        "audit_rng": rng_to_json(snap["audit_rng"]),
+    }
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "wb") as f:
-        pickle.dump(world.snapshot(), f)
+    path.write_text(json.dumps(data), encoding="utf-8")
 
 def load_checkpoint(world, path):
-    with open(path, "rb") as f:
-        world.restore(pickle.load(f))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    world.restore({
+        "agents": data["agents"],
+        "history": data["history"],
+        "pop_rng": rng_from_json(data["pop_rng"]),
+        "model_rng": rng_from_json(data["model_rng"]),
+        "audit_rng": rng_from_json(data["audit_rng"]),
+    })
 
 class MockModelClient:
     """Random stand-in for the LLM. It ignores the prompt, so it cannot show history effects."""
@@ -177,7 +198,7 @@ class World:
 
     def run_all(self):
         self.run_parent()
-        save_checkpoint(self, self.out_file.parent / f"parent_end_{self.arm}_{self.mode}.pkl")
+        save_checkpoint(self, self.out_file.parent / f"parent_end_{self.arm}_{self.mode}.json")
         self.run_recovery()
 
 def main():
