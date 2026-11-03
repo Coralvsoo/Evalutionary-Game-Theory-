@@ -32,7 +32,9 @@ def _threshold(successes, count, target, description):
             "threshold": target, "detail": description}
 
 
-def _coverage(decisions, quiz):
+def _coverage(decisions, quiz, excluded_by_skill=None):
+    # Questions dropped on purpose (listed in comprehension_manifest.json) do not count as missing.
+    excluded_by_skill = excluded_by_skill or {}
     cells = defaultdict(set)
     for row in decisions:
         cells[row["strategy_id"], row["state_id"]].add(row["sample_index"])
@@ -47,8 +49,8 @@ def _coverage(decisions, quiz):
     minimum_samples = min(cell_counts, default=0)
     minimum_reps = min((len(reps) for reps in questions.values()), default=0)
     complete = (len(strategies) == 12 and len(states) == 4 and minimum_samples >= 10
-                and len(questions) == 40 and minimum_reps >= 3
-                and all(len(questions_by_skill[skill]) == 10 for skill in SKILLS))
+                and len(questions) == 40 - sum(excluded_by_skill.values()) and minimum_reps >= 3
+                and all(len(questions_by_skill[skill]) == 10 - excluded_by_skill.get(skill, 0) for skill in SKILLS))
     return {"complete": complete, "strategy_count": len(strategies), "state_count": len(states),
             "min_samples_per_strategy_state": minimum_samples,
             "question_count": len(questions), "min_quiz_reps": minimum_reps,
@@ -115,7 +117,7 @@ def _spend(attempts):
             "detail": "Spend includes all logged attempts. PASS means cost records are complete; it is not a budget check."}
 
 
-def _model_report(decisions, quiz, cap, signal, attempts):
+def _model_report(decisions, quiz, cap, signal, attempts, excluded_by_skill=None):
     checks = {}
     for skill in SKILLS:
         rows = [row for row in quiz if row["skill"] == skill]
@@ -157,7 +159,7 @@ def _model_report(decisions, quiz, cap, signal, attempts):
     }
     checks["cap_recommendation"] = _cap_check(cap)
     checks["spend"] = _spend(attempts)
-    coverage = _coverage(decisions, quiz)
+    coverage = _coverage(decisions, quiz, excluded_by_skill)
     required = [check["status"] for name, check in checks.items() if name != "comprehension_fines"]
     overall = "FAIL" if "FAIL" in required else (NOT_ENOUGH if NOT_ENOUGH in required else "PASS")
     if not coverage["complete"] and overall == "PASS":
@@ -170,7 +172,9 @@ def _model_report(decisions, quiz, cap, signal, attempts):
 
 def _markdown(report):
     lines = [report["banner"], ""] if report["banner"] else []
-    lines += ["# Gate 1 report", "", "Observed checks below are diagnostic during a smoke run.", ""]
+    lines += ["# Gate 1 report", ""]
+    if report["banner"]:
+        lines += ["Observed checks below are diagnostic during a smoke run.", ""]
     if not report["models"]:
         lines += ["NOT ENOUGH DATA: no model observations were found.", ""]
     for model, result in report["models"].items():
@@ -208,6 +212,19 @@ def _markdown(report):
     return "\n".join(lines)
 
 
+def _excluded_by_skill(run_dir):
+    manifest = _read_json(Path(run_dir) / "comprehension_manifest.json") or {}
+    excluded = set(manifest.get("exclude") or [])
+    if not excluded:
+        return {}
+    bank = json.loads((Path(__file__).resolve().parent.parent / "stage3" / "bank2.json").read_text(encoding="utf-8"))
+    counts = defaultdict(int)
+    for question in bank["questions"]:
+        if question["id"] in excluded:
+            counts[question["skill"]] += 1
+    return dict(counts)
+
+
 def build_report(run_dir):
     """Write gate_report.json and gate_report.md from whichever inputs exist."""
     run_dir = Path(run_dir)
@@ -224,12 +241,14 @@ def build_report(run_dir):
     signals = signal.get("models", {})
     models = ({row["model"] for row in decisions + quiz} | set(caps) | set(signals)
               | {row.get("model_requested", row.get("model")) for row in attempts}) - {None}
+    excluded_by_skill = _excluded_by_skill(run_dir)
     results = {}
     for model in sorted(models):
         results[model] = _model_report(
             [row for row in decisions if row["model"] == model],
             [row for row in quiz if row["model"] == model], caps.get(model, {}), signals.get(model, {}),
-            [row for row in attempts if row.get("model_requested", row.get("model")) == model])
+            [row for row in attempts if row.get("model_requested", row.get("model")) == model],
+            excluded_by_skill)
     smoke = not results or any(result["smoke_run"] for result in results.values())
     statuses = [result["status"] for result in results.values()]
     status = "FAIL" if "FAIL" in statuses else ("PASS" if statuses and all(value == "PASS" for value in statuses) else NOT_ENOUGH)
