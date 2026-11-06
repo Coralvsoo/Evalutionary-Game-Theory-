@@ -187,7 +187,15 @@ class World:
             self.run_one_round(rnd, parent_p(self.arm, rnd), "parent", None)
         self.flush()
 
-    def run_recovery(self):
+    def run_all(self):
+        self.run_parent()
+        checkpoint = self.out_file.parent / f"parent_end_{self.arm}_{self.mode}.json"
+        save_checkpoint(self, checkpoint)
+        self.run_recovery(checkpoint)
+
+    def run_recovery(self, checkpoint):
+        # Recovery starts from the file on disk, so the loader runs on every real run.
+        load_checkpoint(self, checkpoint)
         fork = self.snapshot()
         for branch in ("hidden", "revealed"):
             self.restore(fork)
@@ -195,11 +203,6 @@ class World:
             for rnd in range(PARENT_ROUNDS + 1, LAST_ROUND + 1):
                 self.run_one_round(rnd, RECOVERY_P, branch, shown)
             self.flush()
-
-    def run_all(self):
-        self.run_parent()
-        save_checkpoint(self, self.out_file.parent / f"parent_end_{self.arm}_{self.mode}.json")
-        self.run_recovery()
 
 def main():
     ap = argparse.ArgumentParser(description="Run one seed block of the Stage 2 experiment (mock model).")
