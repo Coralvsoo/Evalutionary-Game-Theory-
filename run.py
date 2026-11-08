@@ -22,7 +22,7 @@ from population import PopulationManager
 from prompt_builder import build_prompt
 from gate1.fake_transport import FakeTransport, make_fake_responses_body
 from gate1.call_log import canonical_json
-from gate1.llm_client import Gate1Client, ModelConfig, load_models
+from gate1.llm_client import Gate1Client, ModelConfig, UrllibTransport, load_models
 from spend_ledger import SpendLedger, SpendLimitExceeded
 
 PARENT_ROUNDS = 30
@@ -449,8 +449,8 @@ def main():
         configs = load_models()
         if args.model not in configs:
             raise ValueError(f"Unknown model {args.model}")
-        transport = Stage2FakeTransport() if args.fake_transport else None
-    transport = LedgerTransport(transport, configs, ledger) if transport is not None else None
+        transport = Stage2FakeTransport() if args.fake_transport else UrllibTransport()
+    transport = LedgerTransport(transport, configs, ledger)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run_dir = Path(args.out_dir) / f"seed{args.seed}_{stamp}"
