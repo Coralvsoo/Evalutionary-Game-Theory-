@@ -262,3 +262,35 @@ def test_same_second_runs_get_distinct_folders(tmp_path, monkeypatch):
 
     folders = sorted(p.name for p in shared.iterdir() if p.is_dir())
     assert len(folders) == 2
+
+
+def test_stage2_records_have_no_applicable_nulls(tmp_path, monkeypatch):
+    import json
+    import sys
+    import run
+
+    output = tmp_path / "records"
+    monkeypatch.setattr(
+        sys, "argv",
+        ["run.py", "--seed", "7", "--out-dir", str(output),
+         "--ledger", str(tmp_path / "ledger.json")],
+    )
+    run.main()
+
+    files = sorted(output.rglob("*.jsonl"))
+    assert len(files) == 4
+    required = {
+        "model_snapshot", "run_id", "arm", "seed_block", "round", "agent_slot",
+        "strategy_id", "strategy_text_hash", "supplied_history", "supplied_history_text",
+        "prompt_hash", "raw_response", "action", "reported_p_high", "audit_performed",
+        "violation_detected", "fine_issued", "score", "public_round_record", "tokens_in",
+        "tokens_out", "latency", "fallback_used", "timestamp", "cost_usd",
+    }
+    for path in files:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            assert required <= row.keys()
+            assert all(row[key] is not None for key in required), (path, row)
+            if row["round"] > 5:
+                assert row["parent_id"] is not None
+                assert row["strategy_parent_id"] is not None
