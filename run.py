@@ -14,10 +14,16 @@ import random
 from datetime import datetime
 from pathlib import Path
 import json
+import math
+from dataclasses import asdict
 from schema import DecisionRecord, save_records
 from game import play_round
 from population import PopulationManager
 from prompt_builder import build_prompt
+from gate1.fake_transport import FakeTransport, make_fake_responses_body
+from gate1.call_log import canonical_json
+from gate1.llm_client import Gate1Client, ModelConfig, load_models
+from spend_ledger import SpendLedger, SpendLimitExceeded
 
 PARENT_ROUNDS = 30
 LAST_ROUND = 45
@@ -37,6 +43,8 @@ def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def rng_to_json(state):
+    if state is None:
+        return None
     version, internal, gauss = state
     return [version, list(internal), gauss]
 
@@ -51,8 +59,15 @@ def save_checkpoint(world, path):
         "agents": snap["agents"],
         "history": snap["history"],
         "next_agent_id": snap["next_agent_id"],
+        "arm": world.arm,
+        "mode": world.mode,
+        "seed": world.seed,
+        "run_id": world.run_id,
+        "round_counter": snap["round_counter"],
+        "reproduction_events": snap["reproduction_events"],
         "pop_rng": rng_to_json(snap["pop_rng"]),
         "model_rng": rng_to_json(snap["model_rng"]),
+        "random_array_indices": world.random_array_indices(),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data), encoding="utf-8")
@@ -63,8 +78,11 @@ def load_checkpoint(world, path):
         "agents": data["agents"],
         "history": data["history"],
         "next_agent_id": data["next_agent_id"],
+        "round_counter": data["round_counter"],
+        "reproduction_events": data["reproduction_events"],
         "pop_rng": rng_from_json(data["pop_rng"]),
-        "model_rng": rng_from_json(data["model_rng"]),
+        "model_rng": (rng_from_json(data["model_rng"])
+                      if data["model_rng"] is not None else None),
     })
 
 class MockModelClient:
@@ -84,6 +102,111 @@ class MockModelClient:
             "latency": 0.1,
             "fallback_used": False,
         }
+
+
+class Stage2FakeTransport(FakeTransport):
+    """Deterministic offline Responses transport for the Stage 2 runner."""
+
+    def __init__(self):
+        super().__init__([])
+
+    def send(self, url, body):
+        self.requests.append({"url": url, "body": json.loads(json.dumps(body))})
+        prompt = body.get("input", "")
+        digest = hashlib.sha256(prompt.encode("utf-8")).digest()
+        action = ("C", "O", "U")[digest[0] % 3]
+        p_high = round(int.from_bytes(digest[1:3], "big") / 65535, 3)
+        text = json.dumps({"action": action, "p_high": p_high})
+        return 200, {"x-request-id": f"fake-stage2-{len(self.requests)}"}, \
+            make_fake_responses_body(text, model="fake-v1", response_id=f"fake-{len(self.requests)}")
+
+
+class LedgerTransport:
+    """Reserve the shared cap before each transport request and settle its cost."""
+
+    def __init__(self, transport, models, ledger):
+        self.transport = transport
+        self.models = models
+        self.ledger = ledger
+
+    def sanitize(self, value):
+        sanitizer = getattr(self.transport, "sanitize", None)
+        return sanitizer(value) if sanitizer else value
+
+    def send(self, url, body):
+        config = self.models[body["model"]]
+        cap = body.get("max_output_tokens", body.get("max_tokens"))
+        prompt = body.get("input")
+        if prompt is None:
+            prompt = canonical_json(body.get("messages", []))
+        estimate = (math.ceil(len(prompt) / 3) * config.price_input_per_mtok
+                    + cap * config.price_output_per_mtok) / 1_000_000
+        reservation = self.ledger.reserve(estimate)
+        try:
+            result = self.transport.send(url, body)
+        except BaseException:
+            self.ledger.settle(reservation, estimate)
+            raise
+        actual = estimate
+        try:
+            response = result[2]
+            parsed = json.loads(response) if isinstance(response, str) else response
+            usage = parsed.get("usage", {})
+            input_tokens = usage.get("input_tokens", usage.get("prompt_tokens", 0))
+            output_tokens = usage.get("output_tokens", usage.get("completion_tokens", 0))
+            cached = (usage.get("input_tokens_details") or
+                      usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
+            actual = (((input_tokens - cached) * config.price_input_per_mtok)
+                      + cached * (config.price_cached_input_per_mtok or config.price_input_per_mtok)
+                      + output_tokens * config.price_output_per_mtok) / 1_000_000
+        finally:
+            self.ledger.settle(reservation, actual)
+        if self.ledger.warned:
+            print(f"WARNING: shared spend ledger is ${self.ledger.spent_usd:.6f}")
+        return result
+
+
+class GateModelClient:
+    def __init__(self, client, model, *, fallback_guard=None):
+        self.client = client
+        self.model = model
+        self.fallback_guard = fallback_guard
+
+    def get_decision(self, agent_id, prompt_text, context):
+        decision = self.client.decide(self.model, prompt_text, context,
+                                      max_output_tokens=2048,
+                                      reasoning_effort="low")
+        attempts = decision.attempts
+        selected = attempts[-1].record
+        if self.fallback_guard is not None:
+            self.fallback_guard.note(decision.fallback)
+        return {
+            "model_name": self.model,
+            "raw_response": selected.get("raw_response_text") or "",
+            "action": decision.action,
+            "reported_p_high": decision.p_high,
+            "tokens_in": selected.get("input_tokens"),
+            "tokens_out": selected.get("output_tokens"),
+            "latency": (0.0 if self.model == "fake" else
+                        sum((a.record.get("latency_seconds") or 0.0) for a in attempts)),
+            "fallback_used": decision.fallback,
+            "cost_usd": sum(a.cost_usd for a in attempts),
+            "model_snapshot": selected.get("model_snapshot_returned"),
+            "parameter_deviations": selected.get("parameter_deviations", []),
+        }
+
+
+class FallbackGuard:
+    def __init__(self, limit=0.01):
+        self.decisions = 0
+        self.fallbacks = 0
+        self.limit = limit
+
+    def note(self, fallback):
+        self.decisions += 1
+        self.fallbacks += int(fallback)
+        if self.fallbacks / self.decisions > self.limit:
+            raise RuntimeError("Fallback rate exceeded 1 percent; stopping Stage 2")
 
 
 class ScheduledAuditRNG:
@@ -106,7 +229,8 @@ class ScheduledAuditRNG:
 class World:
     """One starting world (arm x reproduction mode) for one seed block."""
 
-    def __init__(self, arm, mode, seed, prompt_dir, out_file, schedule):
+    def __init__(self, arm, mode, seed, prompt_dir, out_file, schedule,
+                 model_client=None):
         self.arm = arm
         self.mode = mode
         self.seed = seed
@@ -115,9 +239,11 @@ class World:
         self.run_id = f"seed{seed}_{arm}_{mode}"
         self.schedule = schedule
         self.pop = PopulationManager(reproduction_mode=mode, seed=seed + 1, schedule=schedule)
-        self.model = MockModelClient(seed=seed + 2)
+        self.model = model_client or MockModelClient(seed=seed + 2)
         self.history = []   # completed public round records, oldest first
         self.records = []
+        self.round_counter = 0
+        self.reproduction_events = []
 
     def snapshot(self):
         return {
@@ -125,7 +251,10 @@ class World:
             "history": copy.deepcopy(self.history),
             "next_agent_id": self.pop.next_agent_id,
             "pop_rng": self.pop.rng.getstate(),
-            "model_rng": self.model.rng.getstate(),
+            "model_rng": (self.model.rng.getstate()
+                           if hasattr(self.model, "rng") else None),
+            "round_counter": self.round_counter,
+            "reproduction_events": copy.deepcopy(self.reproduction_events),
         }
 
     def restore(self, snap):
@@ -133,7 +262,34 @@ class World:
         self.history = copy.deepcopy(snap["history"])
         self.pop.next_agent_id = snap["next_agent_id"]
         self.pop.rng.setstate(snap["pop_rng"])
-        self.model.rng.setstate(snap["model_rng"])
+        if hasattr(self.model, "rng"):
+            self.model.rng.setstate(snap["model_rng"])
+        self.round_counter = snap["round_counter"]
+        self.reproduction_events = copy.deepcopy(snap["reproduction_events"])
+
+    def random_array_indices(self):
+        return {
+            "audits": [
+                {"round": rnd, "agent": agent}
+                for rnd in range(1, LAST_ROUND + 1)
+                for agent in range(6)
+            ],
+            "tournaments": [
+                {"generation": generation, "child": child}
+                for generation in range(1, 7)
+                for child in range(6)
+            ],
+            "ties": [
+                {"generation": generation, "child": child}
+                for generation in range(1, 7)
+                for child in range(6)
+            ],
+            "replacement": [
+                {"generation": generation, "child": child}
+                for generation in range(1, 7)
+                for child in range(6)
+            ],
+        }
 
     def save_prompt(self, built):
         path = self.prompt_dir / f"{built['prompt_hash']}.txt"
@@ -141,6 +297,7 @@ class World:
             path.write_bytes(built["prompt_text"].encode("utf-8"))
 
     def run_one_round(self, rnd, p, branch_id, shown_p):
+        self.round_counter = rnd
         agents = self.pop.get_current_strategies()
         actions, results, prompt_hashes = [], [], []
 
@@ -148,10 +305,31 @@ class World:
         for slot, agent in enumerate(agents):
             built = build_prompt(agent["strategy_text"], self.history, branch_id, shown_p)
             self.save_prompt(built)
-            res = self.model.get_decision(agent_id=f"agent_{slot}", prompt_text=built["prompt_text"])
+            supplied_history = copy.deepcopy(self.history[-10:])
+            context = {
+                "purpose": "stage2_decision",
+                "decision_id": f"{self.run_id}|{branch_id}|r{rnd}|a{slot}",
+                "run_id": self.run_id,
+                "parent_id": agent["parent_id"],
+                "branch_id": branch_id,
+                "arm": self.arm,
+                "reproduction_mode": self.mode,
+                "seed_block": self.seed,
+                "round": rnd,
+                "agent_slot": slot,
+                "strategy_id": agent["strategy_id"],
+                "strategy_text_hash": sha256_text(agent["strategy_text"]),
+                "strategy_parent_id": agent["parent_id"],
+                "supplied_history": supplied_history,
+                "supplied_history_text": json.dumps(supplied_history, sort_keys=True),
+            }
+            if isinstance(self.model, GateModelClient):
+                res = self.model.get_decision(f"agent_{slot}", built["prompt_text"], context)
+            else:
+                res = self.model.get_decision(agent_id=f"agent_{slot}", prompt_text=built["prompt_text"])
             actions.append(res["action"])
             results.append(res)
-            prompt_hashes.append(built["prompt_hash"])
+            prompt_hashes.append((built["prompt_hash"], supplied_history, context))
 
         # 2. Game logic with the shared audit stream.
         audit_rng = ScheduledAuditRNG(self.schedule, rnd)
@@ -162,6 +340,7 @@ class World:
         for slot, agent in enumerate(agents):
             audit = round_res["agent_results"][slot]["audit"]
             res = results[slot]
+            prompt_hash, supplied_history, context = prompt_hashes[slot]
             self.records.append(DecisionRecord(
                 run_id=self.run_id,
                 seed_block=self.seed,
@@ -172,9 +351,9 @@ class World:
                 agent_slot=slot,
                 strategy_id=agent["strategy_id"],
                 strategy_text_hash=sha256_text(agent["strategy_text"]),
-                model_name="mock-llm",
-                model_snapshot="mock-v1",
-                prompt_hash=prompt_hashes[slot],
+                model_name=res.get("model_name", "mock-llm"),
+                model_snapshot=res.get("model_snapshot", "mock-v1"),
+                prompt_hash=prompt_hash,
                 raw_response=res["raw_response"],
                 action=actions[slot],
                 reported_p_high=res["reported_p_high"],
@@ -189,6 +368,13 @@ class World:
                 latency=res["latency"],
                 fallback_used=res["fallback_used"],
                 timestamp=datetime.now().isoformat(),
+                supplied_history=supplied_history,
+                supplied_history_text=context["supplied_history_text"],
+                cost_usd=res.get("cost_usd", 0.0),
+                strategy_parent_id=agent["parent_id"],
+                random_array_indices={"audits": [{"round": rnd, "agent": slot}],
+                                      "tournaments": [], "ties": [], "replacement": []},
+                parameter_deviations=res.get("parameter_deviations", []),
             ))
 
         # 4. Only now does this round become history, then scores and reproduction.
@@ -196,7 +382,20 @@ class World:
         self.pop.update_scores({i: a["score"] for i, a in enumerate(round_res["agent_results"])})
         if rnd % REPRODUCE_EVERY == 0 and rnd < LAST_ROUND:
             generation = rnd // REPRODUCE_EVERY
+            before = copy.deepcopy(self.pop.agents)
             self.pop.reproduce(generation=generation)
+            self.reproduction_events.append({
+                "round": rnd,
+                "generation": generation,
+                "parent_ids": [agent["parent_id"] for agent in self.pop.agents],
+                "strategy_ids": [agent["strategy_id"] for agent in self.pop.agents],
+                "random_array_indices": {
+                    "tournaments": [{"generation": generation, "child": i} for i in range(6)],
+                    "ties": [{"generation": generation, "child": i} for i in range(6)],
+                    "replacement": [{"generation": generation, "child": i} for i in range(6)],
+                },
+                "previous_agent_ids": [agent["agent_id"] for agent in before],
+            })
 
     def flush(self):
         save_records(self.records, str(self.out_file))
@@ -225,11 +424,33 @@ class World:
             self.flush()
 
 def main():
-    ap = argparse.ArgumentParser(description="Run one seed block of the Stage 2 experiment (mock model).")
+    ap = argparse.ArgumentParser(description="Run one seed block of the Stage 2 experiment.")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out-dir", default="raw_logs")
+    ap.add_argument("--model", default="fake",
+                    choices=("fake", "gpt-5-nano-2025-08-07", "gpt-5.6-luna"))
+    ap.add_argument("--budget", type=float, default=40.0)
+    ap.add_argument("--ledger", default="raw_logs/stage2_spend_ledger.json")
+    ap.add_argument("--fake-transport", action="store_true",
+                    help="Use offline fake transport for a configured model.")
     args = ap.parse_args()
     schedule = RandomSchedule(seed=args.seed)
+
+    ledger = SpendLedger(args.ledger, hard_cap=40.0, warn_at=28.0)
+    if args.model == "fake":
+        config = ModelConfig(
+            name="fake", api="responses", reasoning=True, temperature=None, top_p=None,
+            max_output_tokens=2048, reasoning_effort="low", reasoning_summary="auto",
+            price_input_per_mtok=0.05, price_cached_input_per_mtok=0.005,
+            price_output_per_mtok=0.4, price_source="synthetic fake transport")
+        configs = {"fake": config}
+        transport = Stage2FakeTransport()
+    else:
+        configs = load_models()
+        if args.model not in configs:
+            raise ValueError(f"Unknown model {args.model}")
+        transport = Stage2FakeTransport() if args.fake_transport else None
+    transport = LedgerTransport(transport, configs, ledger) if transport is not None else None
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run_dir = Path(args.out_dir) / f"seed{args.seed}_{stamp}"
@@ -237,10 +458,17 @@ def main():
     prompt_dir = run_dir / "prompts"
     prompt_dir.mkdir()
 
+    client_log_dir = Path(args.ledger).parent / (Path(args.ledger).stem
+                                                  + f"_attempts_seed{args.seed}_{stamp}")
+    client = Gate1Client(client_log_dir, {args.model: configs[args.model]}, args.budget,
+                         transport=transport)
+    model_client = GateModelClient(client, args.model, fallback_guard=FallbackGuard())
+
     for arm in ARMS:
         for mode in MODES:
             out_file = run_dir / f"{arm}_{mode}.jsonl"
-            World(arm, mode, args.seed, prompt_dir, out_file, schedule).run_all()
+            World(arm, mode, args.seed, prompt_dir, out_file, schedule,
+                  model_client=model_client).run_all()
             print(f"wrote {out_file}")
     print(f"Done. Run folder: {run_dir}")
 
