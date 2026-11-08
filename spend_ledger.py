@@ -5,6 +5,8 @@ import math
 import os
 import threading
 import uuid
+from contextlib import contextmanager
+import fcntl
 from pathlib import Path
 
 
@@ -41,29 +43,43 @@ class SpendLedger:
         temporary.write_text(json.dumps(self.data, sort_keys=True) + "\n", encoding="utf-8")
         os.replace(temporary, self.path)
 
+    @contextmanager
+    def _process_lock(self):
+        lock_path = self.path.with_name(self.path.name + ".lock")
+        with lock_path.open("a+") as stream:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+            try:
+                if self.path.exists():
+                    self.data = json.loads(self.path.read_text(encoding="utf-8"))
+                yield
+            finally:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
     def reserve(self, estimate):
         with self._lock:
-            if not math.isfinite(estimate) or estimate < 0:
-                raise ValueError("estimate must be finite and nonnegative")
-            if self.spent_usd + estimate > self.hard_cap:
-                raise SpendLimitExceeded("shared spend ledger hard cap reached")
-            token = str(uuid.uuid4())
-            self.data["reservations"].append({"id": token, "estimate_usd": estimate,
-                                              "settled_usd": None})
-            self.data["spent_usd"] += estimate
-            self._write()
-            return token
+            with self._process_lock():
+                if not math.isfinite(estimate) or estimate < 0:
+                    raise ValueError("estimate must be finite and nonnegative")
+                if self.spent_usd + estimate > self.hard_cap:
+                    raise SpendLimitExceeded("shared spend ledger hard cap reached")
+                token = str(uuid.uuid4())
+                self.data["reservations"].append({"id": token, "estimate_usd": estimate,
+                                                  "settled_usd": None})
+                self.data["spent_usd"] += estimate
+                self._write()
+                return token
 
     def settle(self, token, actual):
         with self._lock:
-            if not math.isfinite(actual) or actual < 0:
-                raise ValueError("actual must be finite and nonnegative")
-            for reservation in self.data["reservations"]:
-                if reservation["id"] == token:
-                    if reservation["settled_usd"] is not None:
+            with self._process_lock():
+                if not math.isfinite(actual) or actual < 0:
+                    raise ValueError("actual must be finite and nonnegative")
+                for reservation in self.data["reservations"]:
+                    if reservation["id"] == token:
+                        if reservation["settled_usd"] is not None:
+                            return
+                        self.data["spent_usd"] += actual - reservation["estimate_usd"]
+                        reservation["settled_usd"] = actual
+                        self._write()
                         return
-                    self.data["spent_usd"] += actual - reservation["estimate_usd"]
-                    reservation["settled_usd"] = actual
-                    self._write()
-                    return
-            raise KeyError(token)
+                raise KeyError(token)
