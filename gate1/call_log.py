@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import threading
 from pathlib import Path
 
 
@@ -110,6 +111,7 @@ class CallLog:
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.path = self.run_dir / "attempts.jsonl"
+        self._lock = threading.RLock()
         self.failed = False
         costs = []
         if self.path.exists():
@@ -126,13 +128,14 @@ class CallLog:
 
     def write_manifest(self, manifest):
         """Keep prior client configurations when a run resumes."""
-        target = self.run_dir / "manifest.json"
-        if target.exists():
-            previous = json.loads(target.read_text(encoding="utf-8"))
-            manifest["previous_sessions"] = previous.get("previous_sessions", []) + [
-                {key: value for key, value in previous.items() if key != "previous_sessions"}
-            ]
-        self._write(target, canonical_json(redact(manifest)) + "\n", "w")
+        with self._lock:
+            target = self.run_dir / "manifest.json"
+            if target.exists():
+                previous = json.loads(target.read_text(encoding="utf-8"))
+                manifest["previous_sessions"] = previous.get("previous_sessions", []) + [
+                    {key: value for key, value in previous.items() if key != "previous_sessions"}
+                ]
+            self._write(target, canonical_json(redact(manifest)) + "\n", "w")
 
     def _write(self, target, text, mode):
         if self.failed:
@@ -147,9 +150,10 @@ class CallLog:
             raise
 
     def append(self, record):
-        explain_nulls(record)
-        missing = SCHEMA_KEYS - record.keys()
-        if missing:
-            raise ValueError(f"Attempt record lacks keys: {sorted(missing)}")
-        self._write(self.path, canonical_json(record) + "\n", "a")
-        self.spent_usd = math.fsum((self.spent_usd, record["cost_usd"]))
+        with self._lock:
+            explain_nulls(record)
+            missing = SCHEMA_KEYS - record.keys()
+            if missing:
+                raise ValueError(f"Attempt record lacks keys: {sorted(missing)}")
+            self._write(self.path, canonical_json(record) + "\n", "a")
+            self.spent_usd = math.fsum((self.spent_usd, record["cost_usd"]))
