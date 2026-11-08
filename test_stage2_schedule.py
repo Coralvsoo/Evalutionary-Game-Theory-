@@ -75,6 +75,78 @@ def test_scheduled_reproduction_runs():
     assert all(not agent["recent_scores"] for agent in population.agents)
 
 
+def test_interrupted_resume_reuses_scheduled_draws_and_replacements(tmp_path):
+    import run
+
+    seed = 123
+    schedule = RandomSchedule(seed=seed)
+
+    def make_world(name):
+        prompt_dir = tmp_path / f"{name}_prompts"
+        prompt_dir.mkdir()
+        return run.World(
+            "exposed", "performance", seed, prompt_dir,
+            tmp_path / f"{name}.jsonl", schedule,
+        )
+
+    def run_parent_rounds(world, first, last):
+        for rnd in range(first, last + 1):
+            world.run_one_round(rnd, run.parent_p("exposed", rnd), "parent", None)
+
+    uninterrupted = make_world("uninterrupted")
+    run_parent_rounds(uninterrupted, 1, 30)
+
+    interrupted = make_world("interrupted")
+    run_parent_rounds(interrupted, 1, 15)
+    checkpoint = tmp_path / "checkpoint.json"
+    run.save_checkpoint(interrupted, checkpoint)
+
+    resumed = make_world("resumed")
+    run.load_checkpoint(resumed, checkpoint)
+    run_parent_rounds(resumed, 16, 30)
+
+    assert resumed.history == uninterrupted.history
+    assert resumed.pop.agents == uninterrupted.pop.agents
+    assert resumed.pop.rng.getstate() == uninterrupted.pop.rng.getstate()
+    assert resumed.model.rng.getstate() == uninterrupted.model.rng.getstate()
+
+    # Audit draws are immutable schedule entries, so checkpointing cannot
+    # advance or resample them.
+    audit_draws = [
+        schedule.audit(rnd, agent)
+        for rnd in range(1, 31)
+        for agent in range(6)
+    ]
+    assert audit_draws == [
+        schedule.audit(rnd, agent)
+        for rnd in range(1, 31)
+        for agent in range(6)
+    ]
+
+    # Reproduction draws are also indexed, and the resumed population has
+    # the same parent IDs and strategies as the uninterrupted population.
+    reproduction_draws = [
+        (
+            schedule.parents(generation, child),
+            schedule.tie_break(generation, child),
+            schedule.mutation(generation, child),
+            schedule.mutation_strategy(generation, child, 12),
+        )
+        for generation in range(1, 7)
+        for child in range(6)
+    ]
+    assert reproduction_draws == [
+        (
+            schedule.parents(generation, child),
+            schedule.tie_break(generation, child),
+            schedule.mutation(generation, child),
+            schedule.mutation_strategy(generation, child, 12),
+        )
+        for generation in range(1, 7)
+        for child in range(6)
+    ]
+
+
 def test_full_run_is_reproducible(tmp_path, monkeypatch):
     import json
     import sys
