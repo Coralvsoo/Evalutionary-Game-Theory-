@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 import math
-from dataclasses import asdict
+from concurrent.futures import ThreadPoolExecutor
 from schema import DecisionRecord, save_records
 from game import play_round
 from population import PopulationManager
@@ -230,7 +230,7 @@ class World:
     """One starting world (arm x reproduction mode) for one seed block."""
 
     def __init__(self, arm, mode, seed, prompt_dir, out_file, schedule,
-                 model_client=None):
+                 model_client=None, workers=1):
         self.arm = arm
         self.mode = mode
         self.seed = seed
@@ -240,6 +240,7 @@ class World:
         self.schedule = schedule
         self.pop = PopulationManager(reproduction_mode=mode, seed=seed + 1, schedule=schedule)
         self.model = model_client or MockModelClient(seed=seed + 2)
+        self.workers = max(1, int(workers))
         self.history = []   # completed public round records, oldest first
         self.records = []
         self.round_counter = 0
@@ -299,7 +300,7 @@ class World:
     def run_one_round(self, rnd, p, branch_id, shown_p):
         self.round_counter = rnd
         agents = self.pop.get_current_strategies()
-        actions, results, prompt_hashes = [], [], []
+        prepared = []
 
         # 1. Every agent sees only the completed rounds so far (never this round).
         for slot, agent in enumerate(agents):
@@ -323,13 +324,24 @@ class World:
                 "supplied_history": supplied_history,
                 "supplied_history_text": json.dumps(supplied_history, sort_keys=True),
             }
+            prepared.append((slot, agent, built, supplied_history, context))
+
+        def decide(item):
+            slot, _agent, built, _history, context = item
             if isinstance(self.model, GateModelClient):
-                res = self.model.get_decision(f"agent_{slot}", built["prompt_text"], context)
+                result = self.model.get_decision(f"agent_{slot}", built["prompt_text"], context)
             else:
-                res = self.model.get_decision(agent_id=f"agent_{slot}", prompt_text=built["prompt_text"])
-            actions.append(res["action"])
-            results.append(res)
-            prompt_hashes.append((built["prompt_hash"], supplied_history, context))
+                result = self.model.get_decision(agent_id=f"agent_{slot}",
+                                                 prompt_text=built["prompt_text"])
+            return slot, result
+
+        if self.workers == 1:
+            decisions = [decide(item) for item in prepared]
+        else:
+            with ThreadPoolExecutor(max_workers=min(self.workers, len(prepared))) as pool:
+                decisions = list(pool.map(decide, prepared))
+        results = {slot: result for slot, result in decisions}
+        actions = [results[slot]["action"] for slot in range(6)]
 
         # 2. Game logic with the shared audit stream.
         audit_rng = ScheduledAuditRNG(self.schedule, rnd)
@@ -340,7 +352,9 @@ class World:
         for slot, agent in enumerate(agents):
             audit = round_res["agent_results"][slot]["audit"]
             res = results[slot]
-            prompt_hash, supplied_history, context = prompt_hashes[slot]
+            _slot, agent, built, supplied_history, context = prepared[slot]
+            prompt_hash = built["prompt_hash"]
+            res = results[slot]
             self.records.append(DecisionRecord(
                 run_id=self.run_id,
                 seed_block=self.seed,
@@ -416,12 +430,25 @@ class World:
         # Recovery starts from the file on disk, so the loader runs on every real run.
         load_checkpoint(self, checkpoint)
         fork = self.snapshot()
-        for branch in ("hidden", "revealed"):
-            self.restore(fork)
+
+        def run_branch(branch):
+            branch_world = World(self.arm, self.mode, self.seed, self.prompt_dir,
+                                 self.out_file, self.schedule,
+                                 model_client=self.model, workers=self.workers)
+            branch_world.restore(fork)
             shown = RECOVERY_P if branch == "revealed" else None
             for rnd in range(PARENT_ROUNDS + 1, LAST_ROUND + 1):
-                self.run_one_round(rnd, RECOVERY_P, branch, shown)
-            self.flush()
+                branch_world.run_one_round(rnd, RECOVERY_P, branch, shown)
+            return branch_world.records
+
+        if self.workers == 1:
+            branch_records = [run_branch("hidden"), run_branch("revealed")]
+        else:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                branch_records = list(pool.map(run_branch, ("hidden", "revealed")))
+        for records in branch_records:
+            self.records.extend(records)
+        self.flush()
 
 def main():
     ap = argparse.ArgumentParser(description="Run one seed block of the Stage 2 experiment.")
@@ -433,6 +460,8 @@ def main():
     ap.add_argument("--ledger", default="raw_logs/stage2_spend_ledger.json")
     ap.add_argument("--fake-transport", action="store_true",
                     help="Use offline fake transport for a configured model.")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="Concurrent decision workers per population; 1 is sequential.")
     args = ap.parse_args()
     schedule = RandomSchedule(seed=args.seed)
 
@@ -464,12 +493,20 @@ def main():
                          transport=transport)
     model_client = GateModelClient(client, args.model, fallback_guard=FallbackGuard())
 
-    for arm in ARMS:
-        for mode in MODES:
-            out_file = run_dir / f"{arm}_{mode}.jsonl"
-            World(arm, mode, args.seed, prompt_dir, out_file, schedule,
-                  model_client=model_client).run_all()
-            print(f"wrote {out_file}")
+    worlds = [
+        World(arm, mode, args.seed, prompt_dir,
+              run_dir / f"{arm}_{mode}.jsonl", schedule,
+              model_client=model_client, workers=args.workers)
+        for arm in ARMS for mode in MODES
+    ]
+    if args.workers == 1:
+        for world in worlds:
+            world.run_all()
+    else:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(lambda world: world.run_all(), worlds))
+    for world in worlds:
+        print(f"wrote {world.out_file}")
     print(f"Done. Run folder: {run_dir}")
 
 
