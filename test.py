@@ -263,9 +263,12 @@ def test_restoring_agents_and_rng_gives_matched_branches():
     pm = make_population()
     saved_agents = copy.deepcopy(pm.agents)
     saved_rng = pm.rng.getstate()
+    saved_next_agent_id = pm.next_agent_id
+
     results = []
     for _ in range(2):                      # hidden branch, revealed branch
         pm.agents = copy.deepcopy(saved_agents)
+        pm.next_agent_id = saved_next_agent_id
         pm.rng.setstate(saved_rng)
         pm.update_scores(SCORES)
         pm.reproduce()

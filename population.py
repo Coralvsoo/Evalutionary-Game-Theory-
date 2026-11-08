@@ -2,22 +2,28 @@ import random
 from strategies import get_strategy_bank
 
 class PopulationManager:
-    def __init__(self, reproduction_mode="performance", seed=42):
+    def __init__(self, reproduction_mode="performance", seed=42, schedule=None):
         self.reproduction_mode = reproduction_mode
         self.rng = random.Random(seed)
+        self.schedule = schedule
         self.bank = get_strategy_bank()
         
         # Randomly assign 6 DIFFERENT strategies from the bank
         initial_strats = self.rng.sample(self.bank, 6)
         self.agents = []
+        self.next_agent_id = 0
+
         for i in range(6):
             strat = initial_strats[i]
             self.agents.append({
+                "agent_id": self.next_agent_id,
+                "parent_id": None,
                 "slot_id": i,
                 "strategy_id": strat["id"],
                 "strategy_text": strat["text"],
                 "recent_scores": []
             })
+            self.next_agent_id += 1
 
     def update_scores(self, slot_scores: dict):
         for agent in self.agents:
@@ -28,7 +34,7 @@ class PopulationManager:
             if len(agent["recent_scores"]) > 5:
                 agent["recent_scores"].pop(0)
 
-    def reproduce(self):
+    def reproduce(self, generation=None):
         # Calculate mean scores
         means = []
         for agent in self.agents:
@@ -36,12 +42,22 @@ class PopulationManager:
             mean = sum(scores) / len(scores) if scores else 0.0
             means.append(mean)
 
+        # Use indexed pre-generated draws when a schedule is provided.
+        scheduled = self.schedule is not None
+
+        if scheduled and generation is None:
+            raise ValueError("generation is required when using a random schedule")
+
         new_agents = []
+
         for i in range(6):
-            # Pick 2 random parent slots, randrange so it can select same slot twice 
-            p1_idx = self.rng.randrange(6) 
-            p2_idx = self.rng.randrange(6)
-            
+            if scheduled:
+                p1_idx, p2_idx = self.schedule.parents(generation, i)
+                selection_draw = self.schedule.tie_break(generation, i)
+            else:
+                p1_idx = self.rng.randrange(6)
+                p2_idx = self.rng.randrange(6)
+
             # Determine which parent to copy
             if self.reproduction_mode == "performance":
                 if means[p1_idx] > means[p2_idx]:
@@ -49,31 +65,69 @@ class PopulationManager:
                 elif means[p2_idx] > means[p1_idx]:
                     chosen_parent = self.agents[p2_idx]
                 else:
-                    chosen_parent = self.rng.choice([self.agents[p1_idx], self.agents[p2_idx]])
-            else: # random
-                chosen_parent = self.rng.choice([self.agents[p1_idx], self.agents[p2_idx]])
-            
+                    if scheduled:
+                        chosen_parent = (
+                            self.agents[p1_idx]
+                            if selection_draw < 0.5
+                            else self.agents[p2_idx]
+                        )
+                    else:
+                        chosen_parent = self.rng.choice(
+                            [self.agents[p1_idx], self.agents[p2_idx]]
+                        )
+            else:
+                if scheduled:
+                    chosen_parent = (
+                        self.agents[p1_idx]
+                        if selection_draw < 0.5
+                        else self.agents[p2_idx]
+                    )
+                else:
+                    chosen_parent = self.rng.choice(
+                        [self.agents[p1_idx], self.agents[p2_idx]]
+                    )
+
             # Mutation: 10% chance to pick a random strategy from bank
-            if self.rng.random() < 0.10:
-                mutant_strat = self.rng.choice(self.bank)
+            if scheduled:
+                should_mutate = self.schedule.mutation(generation, i) < 0.10
+            else:
+                should_mutate = self.rng.random() < 0.10
+
+            if should_mutate:
+                if scheduled:
+                    mutant_idx = self.schedule.mutation_strategy(
+                        generation, i, len(self.bank)
+                    )
+                    mutant_strat = self.bank[mutant_idx]
+                else:
+                    mutant_strat = self.rng.choice(self.bank)
                 strat_id = mutant_strat["id"]
                 strat_text = mutant_strat["text"]
             else:
                 strat_id = chosen_parent["strategy_id"]
                 strat_text = chosen_parent["strategy_text"]
-                
+
             new_agents.append({
+                "agent_id": self.next_agent_id,
+                "parent_id": chosen_parent["agent_id"],
                 "slot_id": i,
                 "strategy_id": strat_id,
                 "strategy_text": strat_text,
                 "recent_scores": []
             })
-            
+            self.next_agent_id += 1
+
         self.agents = new_agents
 
     def get_current_strategies(self) -> list[dict]:
         return [
-            {"slot_id": a["slot_id"], "strategy_id": a["strategy_id"], "strategy_text": a["strategy_text"]}
+            {
+                "agent_id": a["agent_id"],
+                "parent_id": a["parent_id"],
+                "slot_id": a["slot_id"],
+                "strategy_id": a["strategy_id"],
+                "strategy_text": a["strategy_text"],
+            }
             for a in self.agents
         ]
 

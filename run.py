@@ -6,6 +6,7 @@ One call = one seed block. Creates a fresh folder and writes four JSONL files:
 Each file holds the parent phase (rounds 1-30) and both recovery branches
 (rounds 31-45, branch_id 'hidden' and 'revealed').
 """
+from random_schedule import RandomSchedule
 import argparse
 import copy
 import hashlib
@@ -85,19 +86,36 @@ class MockModelClient:
         }
 
 
+class ScheduledAuditRNG:
+    """Supplies the pre-generated audit draws for one round."""
+
+    def __init__(self, schedule, rnd):
+        self.values = [
+            schedule.audit(rnd, agent)
+            for agent in range(6)
+        ]
+        self.index = 0
+
+    def random(self):
+        if self.index >= len(self.values):
+            raise RuntimeError("More audit draws requested than scheduled")
+        value = self.values[self.index]
+        self.index += 1
+        return value
+
 class World:
     """One starting world (arm x reproduction mode) for one seed block."""
 
-    def __init__(self, arm, mode, seed, prompt_dir, out_file):
+    def __init__(self, arm, mode, seed, prompt_dir, out_file, schedule):
         self.arm = arm
         self.mode = mode
         self.seed = seed
         self.prompt_dir = prompt_dir
         self.out_file = out_file
         self.run_id = f"seed{seed}_{arm}_{mode}"
-        self.pop = PopulationManager(reproduction_mode=mode, seed=seed + 1)
+        self.schedule = schedule
+        self.pop = PopulationManager(reproduction_mode=mode, seed=seed + 1, schedule=schedule)
         self.model = MockModelClient(seed=seed + 2)
-        self.audit_rng = random.Random(seed + 3)
         self.history = []   # completed public round records, oldest first
         self.records = []
 
@@ -105,17 +123,17 @@ class World:
         return {
             "agents": copy.deepcopy(self.pop.agents),
             "history": copy.deepcopy(self.history),
+            "next_agent_id": self.pop.next_agent_id,
             "pop_rng": self.pop.rng.getstate(),
             "model_rng": self.model.rng.getstate(),
-            "audit_rng": self.audit_rng.getstate(),
         }
 
     def restore(self, snap):
         self.pop.agents = copy.deepcopy(snap["agents"])
         self.history = copy.deepcopy(snap["history"])
+        self.pop.next_agent_id = snap["next_agent_id"]
         self.pop.rng.setstate(snap["pop_rng"])
         self.model.rng.setstate(snap["model_rng"])
-        self.audit_rng.setstate(snap["audit_rng"])
 
     def save_prompt(self, built):
         path = self.prompt_dir / f"{built['prompt_hash']}.txt"
@@ -136,7 +154,8 @@ class World:
             prompt_hashes.append(built["prompt_hash"])
 
         # 2. Game logic with the shared audit stream.
-        round_res = play_round(actions, p, self.audit_rng)
+        audit_rng = ScheduledAuditRNG(self.schedule, rnd)
+        round_res = play_round(actions, p, audit_rng)
         public = round_res["public_round_record"]
 
         # 3. Records (built before reproduction changes the agents).
@@ -146,7 +165,7 @@ class World:
             self.records.append(DecisionRecord(
                 run_id=self.run_id,
                 seed_block=self.seed,
-                parent_id="pop_0",  # placeholder carried over from the current code
+                parent_id=agent["parent_id"],
                 branch_id=branch_id,
                 arm=self.arm,
                 round=rnd,
@@ -176,7 +195,8 @@ class World:
         self.history.append({"round": rnd, **public})
         self.pop.update_scores({i: a["score"] for i, a in enumerate(round_res["agent_results"])})
         if rnd % REPRODUCE_EVERY == 0 and rnd < LAST_ROUND:
-            self.pop.reproduce()
+            generation = rnd // REPRODUCE_EVERY
+            self.pop.reproduce(generation=generation)
 
     def flush(self):
         save_records(self.records, str(self.out_file))
@@ -209,6 +229,7 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out-dir", default="raw_logs")
     args = ap.parse_args()
+    schedule = RandomSchedule(seed=args.seed)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run_dir = Path(args.out_dir) / f"seed{args.seed}_{stamp}"
@@ -219,7 +240,7 @@ def main():
     for arm in ARMS:
         for mode in MODES:
             out_file = run_dir / f"{arm}_{mode}.jsonl"
-            World(arm, mode, args.seed, prompt_dir, out_file).run_all()
+            World(arm, mode, args.seed, prompt_dir, out_file, schedule).run_all()
             print(f"wrote {out_file}")
     print(f"Done. Run folder: {run_dir}")
 
