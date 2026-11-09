@@ -6,7 +6,11 @@ import os
 import threading
 import uuid
 from contextlib import contextmanager
-import fcntl
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 from pathlib import Path
 
 
@@ -47,13 +51,28 @@ class SpendLedger:
     def _process_lock(self):
         lock_path = self.path.with_name(self.path.name + ".lock")
         with lock_path.open("a+") as stream:
-            fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
-            try:
-                if self.path.exists():
-                    self.data = json.loads(self.path.read_text(encoding="utf-8"))
-                yield
-            finally:
-                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+            if os.name == "nt":
+                stream.seek(0, os.SEEK_END)
+                if stream.tell() == 0:
+                    stream.write("0")
+                    stream.flush()
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
+                try:
+                    if self.path.exists():
+                        self.data = json.loads(self.path.read_text(encoding="utf-8"))
+                    yield
+                finally:
+                    stream.seek(0)
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+                try:
+                    if self.path.exists():
+                        self.data = json.loads(self.path.read_text(encoding="utf-8"))
+                    yield
+                finally:
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
     def reserve(self, estimate):
         with self._lock:
