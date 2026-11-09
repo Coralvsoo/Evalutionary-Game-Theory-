@@ -50,9 +50,9 @@ def save_checkpoint(world, path):
     data = {
         "agents": snap["agents"],
         "history": snap["history"],
+        "next_agent_id": snap["next_agent_id"],
         "pop_rng": rng_to_json(snap["pop_rng"]),
         "model_rng": rng_to_json(snap["model_rng"]),
-        "audit_rng": rng_to_json(snap["audit_rng"]),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data), encoding="utf-8")
@@ -62,9 +62,9 @@ def load_checkpoint(world, path):
     world.restore({
         "agents": data["agents"],
         "history": data["history"],
+        "next_agent_id": data["next_agent_id"],
         "pop_rng": rng_from_json(data["pop_rng"]),
         "model_rng": rng_from_json(data["model_rng"]),
-        "audit_rng": rng_from_json(data["audit_rng"]),
     })
 
 class MockModelClient:
