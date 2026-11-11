@@ -1,4 +1,4 @@
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 import json
 from typing import Optional, List, Dict, Any
 from datetime import datetime
@@ -31,6 +31,12 @@ class DecisionRecord:
     latency: float
     fallback_used: bool
     timestamp: str
+    supplied_history: List[Dict[str, Any]] = field(default_factory=list)
+    supplied_history_text: str = ""
+    cost_usd: float = 0.0
+    strategy_parent_id: Optional[int] = None
+    random_array_indices: Dict[str, Any] = field(default_factory=dict)
+    parameter_deviations: List[Dict[str, Any]] = field(default_factory=list)
 
 def record_to_dict(record: DecisionRecord) -> Dict[str, Any]:
     return asdict(record)
