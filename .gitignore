@@ -2,3 +2,6 @@
 
 __pycache__/
 scratch/logs/
+
+# Generated pilot logs are kept locally and outside Git tracking.
+raw_logs/
