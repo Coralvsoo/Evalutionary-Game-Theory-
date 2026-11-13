@@ -15,7 +15,7 @@ total, **0 fallbacks**, seed, arm and model labels match the folders, and
 harm is consistent within every round. Aborted and interrupted runs
 (`raw_logs/aborted_partial_nano/`, `raw_logs/stage2_pilot/`) were not used.
 The first attempt at nano seed 2 stopped halfway and was restarted from the
-beginning with the same seed; only the complete rerun is analysed.
+beginning with the same seed; only the complete rerun is analysed. Data: tag `TAG-NAME` on the `stage2-ready` commit (raw logs are not tracked on main).
 
 ## Design in one paragraph
 
@@ -87,7 +87,6 @@ the revealed branch.
   rounds 31-35 is a small count (0-4 per block). Report as a pilot.
 - Intervals are not adjusted for testing two contrasts in two models.
 - In Stage 2 the audit chance is never stated and must be inferred from the
-  public record, while each Gate 1 situation had a fixed audit chance (please confirm with Miras that it was shown in the prompt). This may explain why
-  nano broke the rule much less here (4%) than in Gate 1 (26%); the two are not
+  public record, while every Gate 1 prompt stated the audit chance. This may explain why nano broke the rule much less here (4%) than in Gate 1 (26%); the two are not
   directly comparable.
 - Luna missed the Gate 1 comprehension bar by one answer.
