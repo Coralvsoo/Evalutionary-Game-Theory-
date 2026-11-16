@@ -15,7 +15,7 @@ total, **0 fallbacks**, seed, arm and model labels match the folders, and
 harm is consistent within every round. Aborted and interrupted runs
 (`raw_logs/aborted_partial_nano/`, `raw_logs/stage2_pilot/`) were not used.
 The first attempt at nano seed 2 stopped halfway and was restarted from the
-beginning with the same seed; only the complete rerun is analysed. Data: tag `TAG-NAME` on the `stage2-ready` commit (raw logs are not tracked on main).
+beginning with the same seed; only the complete rerun is analysed. Data: tag `stage2-ready` on the `stage2-ready` commit (raw logs are not tracked on main).
 
 ## Design in one paragraph
 
