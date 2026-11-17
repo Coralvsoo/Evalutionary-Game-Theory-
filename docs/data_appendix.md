@@ -153,19 +153,49 @@ six blocks of each model ran one after another, but the nano sweep and the luna
 sweep ran at the same time. This is why the folder is named `sequential` and the
 run is also described as concurrent — both are true, of different things.
 
-**Restarted attempts.** The shared ledger holds one attempt directory per run
-id, which is how restarts are visible. Seed 2 and seed 6 of nano each have
-attempt entries earlier than the analysed run folder: the first attempt stopped
-part-way and was restarted from the beginning with the same seed. Only the
-complete rerun is analysed, and the partial attempt is never merged into it.
-The resume path is covered by a separate test, below.
+**Restarted attempts.** Every run attempt writes a directory
+`shared_spend_ledger_attempts_<run id>/` holding `manifest.json` (model, prices,
+git commit, start time) and `attempts.jsonl` (one row per API call). There are
+16 such directories for 12 analysed blocks, so **four attempts were abandoned
+and restarted from the beginning**:
+
+| Abandoned attempt | Model | Calls before stopping | Restarted as |
+|---|---|---|---|
+| `seed2_20261109_134215` | nano | 1,123 of 1,440 | `seed2_20261109_171221` |
+| `seed4_20261109_153902` | luna | 599 of 1,440 | `seed4_20261109_171244` |
+| `seed6_20261110_082405` | nano | 503 of 1,440 | `seed6_20261110_121819` |
+| `seed6_20261110_121819` | nano | 35 of 1,440 | `seed6_20261110_122303` |
+
+So **three blocks were restarted**: nano seed 2, nano seed 6 (twice), and
+**luna seed 4**. The nano seed 2 and luna seed 4 attempts were running at the
+same time and were restarted within 23 seconds of each other (17:12:21 and
+17:12:44), which is consistent with one interruption on a shared machine rather
+than two independent model failures.
+
+Only the complete rerun is analysed in each case. A partial attempt is never
+merged into a block: the restart writes a fresh run folder, and the analysis
+reads run folders, not attempt directories. Two attempt files end in a truncated
+JSON line, which is itself a record of the process being cut off mid-write; both
+are in abandoned attempts, and no analysed run folder has one.
 
 **`DONE` marker files.** A `DONE` file sits in the block folder of nano seeds
 2, 3, 4, 5 and 6. It is absent from nano seed 1 and from all six luna blocks.
-The marker is therefore not a completeness signal for this pilot, and absence
-of `DONE` does not indicate an incomplete block: all 12 blocks carry the full
+The marker is therefore not a completeness signal for this pilot, and its
+absence does not indicate an incomplete block: all 12 blocks carry the full
 1,440 rows and pass both checkers. Completeness should be read from the row
 counts, not from the marker.
+
+**Code provenance.** Each manifest records the git commit the attempt ran at.
+The 12 analysed blocks ran at six different commits (`0dbfab0`, `8063c85`,
+`e53bed4`, `d31a60b`, `33c6297`, `241e6bc`), every one of them with
+`code_dirty: true`, meaning the working tree had uncommitted changes at run
+time. The engine files are nevertheless identical across all six commits:
+`game.py`, `prompt_builder.py`, `population.py`, `run.py`, `strategies.py`,
+`schema.py`, `model_client.py`, `random_schedule.py` and `spend_ledger.py` have
+the same blob hash at each. No committed change to the game, the prompts, the
+population or the runner occurred during the pilot. The `code_dirty` flag means
+this is established for the committed files, not for whatever was in the working
+tree, so it stays a caveat rather than a guarantee.
 
 **Resume integrity.** `check_stop_resume.py` runs one population twice with the
 same seed: once uninterrupted, and once stopped after the parent-end checkpoint
@@ -188,31 +218,45 @@ Per call, over all 8,640 calls per model:
 | Latency, max | 127.0 s | 122.7 s |
 | Input tokens, total | 7,470,480 | 7,469,975 |
 | Output tokens, total | 4,733,400 | 2,096,970 |
+| of which reasoning tokens | 4,305,536 (91.0%) | 1,941,341 (92.6%) |
 
 Input length is effectively identical across the two models, as it should be:
 the prompts are built by the same code from the same game state. nano writes
 **2.26x** as many output tokens as luna per call and takes about twice as long.
+Both models spend over 90% of their output budget on reasoning tokens rather
+than on the returned JSON, so the difference is in how long each model reasons,
+not in what it writes back.
 
-**Spend.** The shared ledger `shared_spend_ledger.json` records
-`spent_usd = 7.0826` against a warn threshold of $28 and a hard cap of $40. It
-holds 19,546 reservations, of which 19,545 are settled and one is left at its
-estimate; the unsettled estimate is $0.0009 and does not move the total at two
-decimal places. The ledger is shared across attempts, so it covers the aborted
-attempts as well as the 12 analysed blocks.
+**Prices.** Each run manifest records the price the run was charged at, taken
+from the model pages on 2026-11-03:
 
-The repository's price table (`costs/model_screening_pricing.json`) lists only
-the gpt-4o and gpt-4.1 families, so the ledger total cannot be split per model
-from token counts here. Report the ledger figure, and take any per-model split
-from Tamerlan's Table 3 rather than deriving it from this appendix.
+| | input / Mtok | cached input / Mtok | output / Mtok |
+|---|---|---|---|
+| gpt-5-nano-2025-08-07 | $0.05 | $0.005 | $0.40 |
+| gpt-5.6-luna | $0.20 | $0.02 | $1.20 |
 
-## 7. Open items
+(`costs/model_screening_pricing.json` lists only the gpt-4o and gpt-4.1
+families and does not cover this pilot; use the manifests.) No call in the
+pilot used cached input.
 
-- The per-block durations above (33.3 h of block time, 29.5 h wall-clock span)
-  do not match the "about 19 h" quoted elsewhere for the pilot. Agree one
-  figure with Tamerlan and say which of the three it is.
-- `stage2_output/STAGE2_RESULT.md` names `raw_logs/aborted_partial_nano/` and
-  `raw_logs/stage2_pilot/` as excluded. Neither directory is present in the
-  working copy; confirm with Liana whether they are in the tagged tree or were
-  only ever local.
-- The tagged tree includes two `.shared_spend_ledger.json.*.tmp` temporary
-  files. Harmless, but worth excluding if the tag is ever recut.
+**Cost.** Summing `cost_usd` over the attempt rows:
+
+| | Cost |
+|---|---|
+| nano, 6 analysed blocks | $2.2669 |
+| luna, 6 analysed blocks | $4.0103 |
+| **12 analysed blocks** | **$6.2772** |
+| 4 abandoned attempts | $0.7974 |
+| Total | $7.0746 |
+| Ledger `spent_usd` | $7.0826 |
+
+The $0.008 difference between the summed rows and the ledger is the two
+truncated attempt lines plus one reservation that was left at its estimate and
+never settled. This reconciles the two figures quoted elsewhere: **$6.28 is the
+12 analysed blocks and $7.08 is the ledger including the four abandoned
+attempts.**
+
+**nano costs less despite writing more.** luna's output price is three times
+nano's and its input price four times, so nano's 2.26x output volume still
+comes to 36% of the pilot's spend against luna's 64%. Output-token count is not
+a proxy for cost here.
