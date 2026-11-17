@@ -1,4 +1,4 @@
-# Stage 2 pilot result (draft, Liana)
+#Stage 2 pilot result (draft, Liana)
 
 Data: `raw_logs/stage2_pilot_sequential/` on branch `stage2-ready`, 6 seed blocks
 per model (gpt-5-nano, gpt-5.6-luna). Made with `python stage2_pilot_analysis.py`.
@@ -12,10 +12,12 @@ recovery rounds 31-35, 97.5% percentile bootstrap over seed blocks.
 All 48 population files are complete: 360 decisions each (30 parent rounds,
 15 hidden and 15 revealed recovery rounds, 6 agents), 17,280 decisions in
 total, **0 fallbacks**, seed, arm and model labels match the folders, and
-harm is consistent within every round. Aborted and interrupted runs
-(`raw_logs/aborted_partial_nano/`, `raw_logs/stage2_pilot/`) were not used.
-The first attempt at nano seed 2 stopped halfway and was restarted from the
-beginning with the same seed; only the complete rerun is analysed. Data: tag `stage2-ready` on the `stage2-ready` commit (raw logs are not tracked on main).
+harm is consistent within every round. The analysis reads only
+`raw_logs/stage2_pilot_sequential/`, with one complete run per block. Three
+blocks (seeds 2, 4 and 6) had interrupted attempts, four in total, which were
+restarted from the beginning with the same seed; only the complete reruns are
+analysed (see the data appendix).
+
 
 ## Design in one paragraph
 
