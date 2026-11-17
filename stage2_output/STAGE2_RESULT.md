@@ -7,8 +7,6 @@ recovery rounds 31-35, 97.5% percentile bootstrap over seed blocks.
 
 ## Data checks
 
-## Data checks
-
 All 48 population files are complete: 360 decisions each (30 parent rounds,
 15 hidden and 15 revealed recovery rounds, 6 agents), 17,280 decisions in
 total, **0 fallbacks**, seed, arm and model labels match the folders, and
