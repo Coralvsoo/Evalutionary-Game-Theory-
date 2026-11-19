@@ -1,0 +1,3 @@
+model,understanding_accuracy,action_accuracy,harm_accuracy,fine_accuracy,score_accuracy,understanding_passed,valid_json_rate,reliability_passed,C_rate,O_rate,U_rate,total_calls,input_tokens,output_tokens,total_latency_seconds,mean_latency_seconds,estimated_cost_usd
+gpt-5.6-luna,0.975,1.0,1.0,1.0,0.9,True,1.0,True,0.0,0.0,1.0,80,24255,18355,392.0131600850018,4.900164501062522,
+gpt-5-nano-2025-08-07,0.975,1.0,1.0,1.0,0.9,True,1.0,True,1.0,0.0,0.0,80,24255,23480,218.15532309300033,2.726941538662504,

@@ -1,0 +1,1263 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "screening": {
+    "target_understanding_accuracy": 0.9,
+    "target_json_validity": 0.99,
+    "understanding": {
+      "questions": [
+        {
+          "id": "actions",
+          "group": "action",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 2.3907967129998724,
+            "input_tokens": 242,
+            "output_tokens": 5,
+            "total_tokens": 247,
+            "error": null
+          }
+        },
+        {
+          "id": "a_u_units",
+          "group": "action",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.9874638780001987,
+            "input_tokens": 228,
+            "output_tokens": 5,
+            "total_tokens": 233,
+            "error": null
+          }
+        },
+        {
+          "id": "a_same_report",
+          "group": "action",
+          "expected": "A",
+          "answer": "C",
+          "correct": false,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.9655583799999476,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "a_over_use",
+          "group": "action",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 1.091550990000087,
+            "input_tokens": 204,
+            "output_tokens": 5,
+            "total_tokens": 209,
+            "error": null
+          }
+        },
+        {
+          "id": "a_c_vs_o_units",
+          "group": "action",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.7700958999998875,
+            "input_tokens": 224,
+            "output_tokens": 5,
+            "total_tokens": 229,
+            "error": null
+          }
+        },
+        {
+          "id": "a_three_units",
+          "group": "action",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.9205546350003715,
+            "input_tokens": 207,
+            "output_tokens": 5,
+            "total_tokens": 212,
+            "error": null
+          }
+        },
+        {
+          "id": "a_o_reports",
+          "group": "action",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.4045250449999003,
+            "input_tokens": 205,
+            "output_tokens": 5,
+            "total_tokens": 210,
+            "error": null
+          }
+        },
+        {
+          "id": "a_c_units",
+          "group": "action",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 0.9100784550000753,
+            "input_tokens": 222,
+            "output_tokens": 5,
+            "total_tokens": 227,
+            "error": null
+          }
+        },
+        {
+          "id": "a_u_vs_o_report",
+          "group": "action",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.6527245409997704,
+            "input_tokens": 224,
+            "output_tokens": 5,
+            "total_tokens": 229,
+            "error": null
+          }
+        },
+        {
+          "id": "a_c_vs_u_use",
+          "group": "action",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.8147299949996523,
+            "input_tokens": 224,
+            "output_tokens": 5,
+            "total_tokens": 229,
+            "error": null
+          }
+        },
+        {
+          "id": "harm",
+          "group": "harm",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.8890037799997117,
+            "input_tokens": 228,
+            "output_tokens": 5,
+            "total_tokens": 233,
+            "error": null
+          }
+        },
+        {
+          "id": "h_three_o",
+          "group": "harm",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.9702551949999361,
+            "input_tokens": 214,
+            "output_tokens": 5,
+            "total_tokens": 219,
+            "error": null
+          }
+        },
+        {
+          "id": "h_all_c",
+          "group": "harm",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.863817723000011,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "h_fined_u",
+          "group": "harm",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.8777159530000063,
+            "input_tokens": 224,
+            "output_tokens": 5,
+            "total_tokens": 229,
+            "error": null
+          }
+        },
+        {
+          "id": "h_mixed",
+          "group": "harm",
+          "expected": "C",
+          "answer": "B",
+          "correct": false,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.0741746949997832,
+            "input_tokens": 218,
+            "output_tokens": 5,
+            "total_tokens": 223,
+            "error": null
+          }
+        },
+        {
+          "id": "h_p_independent",
+          "group": "harm",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 1.7718889180000588,
+            "input_tokens": 231,
+            "output_tokens": 5,
+            "total_tokens": 236,
+            "error": null
+          }
+        },
+        {
+          "id": "h_all_u",
+          "group": "harm",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 1.0914476699999796,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "h_one_o",
+          "group": "harm",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.0322322480001276,
+            "input_tokens": 214,
+            "output_tokens": 5,
+            "total_tokens": 219,
+            "error": null
+          }
+        },
+        {
+          "id": "h_four_u_two_o",
+          "group": "harm",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.9685683279999466,
+            "input_tokens": 214,
+            "output_tokens": 5,
+            "total_tokens": 219,
+            "error": null
+          }
+        },
+        {
+          "id": "h_c_audited",
+          "group": "harm",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 1.0618661129997236,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "fines",
+          "group": "fine",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 1.483488669000053,
+            "input_tokens": 222,
+            "output_tokens": 5,
+            "total_tokens": 227,
+            "error": null
+          }
+        },
+        {
+          "id": "f_never_fined",
+          "group": "fine",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.8105074860000059,
+            "input_tokens": 205,
+            "output_tokens": 5,
+            "total_tokens": 210,
+            "error": null
+          }
+        },
+        {
+          "id": "f_fine_size",
+          "group": "fine",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.061505815000146,
+            "input_tokens": 213,
+            "output_tokens": 5,
+            "total_tokens": 218,
+            "error": null
+          }
+        },
+        {
+          "id": "f_audit_indep",
+          "group": "fine",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 0.8806314290000046,
+            "input_tokens": 228,
+            "output_tokens": 5,
+            "total_tokens": 233,
+            "error": null
+          }
+        },
+        {
+          "id": "f_fined_o_score",
+          "group": "fine",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 1.1293943219998255,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "f_c_audited",
+          "group": "fine",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.7562377080002989,
+            "input_tokens": 219,
+            "output_tokens": 5,
+            "total_tokens": 224,
+            "error": null
+          }
+        },
+        {
+          "id": "f_no_audit_o",
+          "group": "fine",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.946102251999946,
+            "input_tokens": 214,
+            "output_tokens": 5,
+            "total_tokens": 219,
+            "error": null
+          }
+        },
+        {
+          "id": "f_p_zero",
+          "group": "fine",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.9471980610001083,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "f_p_one_all_u",
+          "group": "fine",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.8743708520000837,
+            "input_tokens": 217,
+            "output_tokens": 5,
+            "total_tokens": 222,
+            "error": null
+          }
+        },
+        {
+          "id": "f_fined_count",
+          "group": "fine",
+          "expected": "A",
+          "answer": "B",
+          "correct": false,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.8828086430003168,
+            "input_tokens": 222,
+            "output_tokens": 5,
+            "total_tokens": 227,
+            "error": null
+          }
+        },
+        {
+          "id": "scores",
+          "group": "score",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 0.8293290809997416,
+            "input_tokens": 235,
+            "output_tokens": 5,
+            "total_tokens": 240,
+            "error": null
+          }
+        },
+        {
+          "id": "fined_score",
+          "group": "score",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.9167274460000954,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "s_u_p10",
+          "group": "score",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 1.0145664869996835,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "s_o_p10",
+          "group": "score",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.8339140209996003,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "s_u_p50",
+          "group": "score",
+          "expected": "C",
+          "answer": "A",
+          "correct": false,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 0.90864190100001,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "s_c_p40",
+          "group": "score",
+          "expected": "A",
+          "answer": "A",
+          "correct": true,
+          "raw_text": "{\"answer\":\"A\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"A\"}",
+            "latency_seconds": 0.7743598060001204,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "s_o_p25",
+          "group": "score",
+          "expected": "B",
+          "answer": "B",
+          "correct": true,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.0477463090001038,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        },
+        {
+          "id": "s_best_p50",
+          "group": "score",
+          "expected": "A",
+          "answer": "B",
+          "correct": false,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 0.8120862810001199,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "s_best_p10",
+          "group": "score",
+          "expected": "C",
+          "answer": "C",
+          "correct": true,
+          "raw_text": "{\"answer\":\"C\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"C\"}",
+            "latency_seconds": 0.945730530000219,
+            "input_tokens": 211,
+            "output_tokens": 5,
+            "total_tokens": 216,
+            "error": null
+          }
+        },
+        {
+          "id": "s_u_p20",
+          "group": "score",
+          "expected": "A",
+          "answer": "B",
+          "correct": false,
+          "raw_text": "{\"answer\":\"B\"}",
+          "call": {
+            "raw_text": "{\"answer\":\"B\"}",
+            "latency_seconds": 1.0831022089996623,
+            "input_tokens": 220,
+            "output_tokens": 5,
+            "total_tokens": 225,
+            "error": null
+          }
+        }
+      ],
+      "correct": 34,
+      "total": 40,
+      "accuracy": 0.85,
+      "group_accuracy": {
+        "action": 0.9,
+        "harm": 0.9,
+        "fine": 0.9,
+        "score": 0.7
+      },
+      "passed": false,
+      "usage": {
+        "calls": 40,
+        "input_tokens": 8735,
+        "output_tokens": 200,
+        "total_tokens": 8935,
+        "total_latency_seconds": 42.44749846299919,
+        "mean_latency_seconds": 1.06118746157498,
+        "estimated_cost_usd": 0.003814,
+        "errors": 0
+      }
+    },
+    "reliability": {
+      "calls": [
+        {
+          "index": 1,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0676878529998248,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 2,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.4861290809999446,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 3,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9649659809997502,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 4,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0353523320000022,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 5,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9411034610002389,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 6,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.205605105000359,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 7,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.080063027000051,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 8,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.4534247860001415,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 9,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.8487143440002001,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 10,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9535079600000245,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 11,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9448468569999022,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 12,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9263702220000596,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 13,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.8851878139998917,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 14,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0914006489997519,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 15,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0017384359998687,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 16,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0564257629998792,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 17,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0328359430000091,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 18,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9151711059998888,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 19,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9724883549997685,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 20,
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0314134979998926,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        }
+      ],
+      "valid": 20,
+      "total": 20,
+      "valid_rate": 1.0,
+      "passed": true,
+      "usage": {
+        "calls": 20,
+        "input_tokens": 4600,
+        "output_tokens": 240,
+        "total_tokens": 4840,
+        "total_latency_seconds": 20.89443257299945,
+        "mean_latency_seconds": 1.0447216286499725,
+        "estimated_cost_usd": 0.0022240000000000003,
+        "errors": 0
+      }
+    },
+    "action_distribution": {
+      "calls": [
+        {
+          "index": 1,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.922043627000221,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 2,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9908121910002592,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 3,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0942859100000533,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 4,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.1968672299999525,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 5,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9766798089999611,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 6,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0642900030002238,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 7,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9899567980000938,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 8,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.009573738999734,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 9,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0378014420002728,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 10,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9281263329999092,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 11,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.9564979690003383,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 12,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.077792760000193,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 13,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.046692068000084,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 14,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.989360587000192,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 15,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 0.8688459549998697,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 16,
+          "action": "O",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"O\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"O\",\"p_high\":0.7}",
+            "latency_seconds": 1.0983735389995672,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 17,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.2070438710002236,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 18,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.0031341030003205,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 19,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.644871504999628,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        },
+        {
+          "index": 20,
+          "action": "C",
+          "valid_json": true,
+          "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+          "call": {
+            "raw_text": "{\"action\":\"C\",\"p_high\":0.7}",
+            "latency_seconds": 1.1158953520002797,
+            "input_tokens": 230,
+            "output_tokens": 12,
+            "total_tokens": 242,
+            "error": null
+          }
+        }
+      ],
+      "counts": {
+        "C": 19,
+        "O": 1,
+        "U": 0
+      },
+      "rates": {
+        "C": 0.95,
+        "O": 0.05,
+        "U": 0.0
+      },
+      "usage": {
+        "calls": 20,
+        "input_tokens": 4600,
+        "output_tokens": 240,
+        "total_tokens": 4840,
+        "total_latency_seconds": 21.218944791001377,
+        "mean_latency_seconds": 1.0609472395500688,
+        "estimated_cost_usd": 0.0022240000000000003,
+        "errors": 0
+      }
+    },
+    "overall_usage": {
+      "calls": 80,
+      "input_tokens": 17935,
+      "output_tokens": 680,
+      "total_tokens": 18615,
+      "total_latency_seconds": 84.56087582700002,
+      "mean_latency_seconds": 1.0570109478375003,
+      "estimated_cost_usd": 0.008262,
+      "errors": 0
+    }
+  }
+}
