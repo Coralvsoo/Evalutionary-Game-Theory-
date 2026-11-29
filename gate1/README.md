@@ -4,7 +4,7 @@ This folder runs the Gate 1 pilot: the token-cap check, the comprehension quiz a
 
 ## Setup
 
-1. Put your key in a `.env` file in the repo root: `OPENAI_API_KEY=sk-...`. The `.gitignore` already excludes `.env`. Never commit the key.
+1. Put the provider key in the repo-root `.env`: OpenAI models use `OPENAI_API_KEY=...`; Claude Haiku 5.5 uses `ANTHROPIC_API_KEY=...`. The `.gitignore` excludes `.env`. Never commit either key.
 2. Install the analysis packages: `pip install -r requirements.txt`. The client itself uses only the standard library.
 3. Run commands from the repo root.
 
@@ -23,7 +23,7 @@ Use the same `--run-dir` for the quiz, the strategy signal and the report, so th
 
 ## Settings
 
-Models, prices, token caps and reasoning effort are in `gate1/models.json`. Prices come from the official OpenAI model pages; the source and date are recorded for each model. gpt-4.1 models use temperature 0.7 and top-p 1. Reasoning models (gpt-5.6-luna, gpt-5-nano) don't accept those settings, so each log record lists them as deviations.
+Models, prices, token caps and reasoning effort are in `gate1/models.json`. Prices and their sources are recorded per model. OpenAI models use the OpenAI API; Claude Haiku 5.5 uses Anthropic's Messages API with its own key and request format. gpt-4.1 models use temperature 0.7 and top-p 1. Reasoning models don't accept those settings, so each log record lists them as deviations.
 
 ## What gets logged
 

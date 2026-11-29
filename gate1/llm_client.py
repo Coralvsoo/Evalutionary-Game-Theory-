@@ -31,7 +31,8 @@ QUIZ_REMINDER = (
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 BACKOFF_SECONDS = (1, 4, 16)
 ENDPOINTS = {"chat": "https://api.openai.com/v1/chat/completions",
-             "responses": "https://api.openai.com/v1/responses"}
+             "responses": "https://api.openai.com/v1/responses",
+             "anthropic_messages": "https://api.anthropic.com/v1/messages"}
 
 
 class BudgetExceeded(RuntimeError):
@@ -141,6 +142,25 @@ def _api_key():
     raise RuntimeError("OPENAI_API_KEY is missing from the environment and local .env")
 
 
+def _anthropic_api_key():
+    """Read Claude credentials without falling back to the OpenAI key."""
+    value = os.environ.get("ANTHROPIC_API_KEY")
+    if value:
+        return value
+    path = Path.cwd() / ".env"
+    if path.is_file():
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, value = line.split("=", 1)
+            if name.strip() == "ANTHROPIC_API_KEY":
+                value = value.strip().strip("\"'")
+                if value:
+                    return value
+    raise RuntimeError("ANTHROPIC_API_KEY is missing from the environment and local .env")
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -160,14 +180,15 @@ class UrllibTransport:
     """One send is one HTTP attempt. Credentials stay inside this transport."""
 
     def __init__(self):
-        self._key = None
+        self._keys = {}
 
-    def prepare(self):
-        if self._key is None:
-            self._key = _api_key()
+    def prepare(self, api="chat"):
+        if api not in self._keys:
+            self._keys[api] = (_anthropic_api_key() if api == "anthropic_messages"
+                               else _api_key())
 
     def sanitize(self, value):
-        return redact(value, (self._key,))
+        return redact(value, self._keys.values())
 
     @staticmethod
     def _read_response(response, status, *, decode_errors="strict"):
@@ -179,11 +200,17 @@ class UrllibTransport:
         return status, headers, body
 
     def send(self, url, body):
-        self.prepare()
+        api = "anthropic_messages" if "api.anthropic.com" in url else "chat"
+        self.prepare(api)
+        key = self._keys[api]
+        headers = {"Content-Type": "application/json"}
+        if api == "anthropic_messages":
+            headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
+        else:
+            headers["Authorization"] = f"Bearer {key}"
         request = urllib.request.Request(
             url, data=canonical_json(body).encode("utf-8"), method="POST",
-            headers={"Authorization": f"Bearer {self._key}",
-                     "Content-Type": "application/json"},
+            headers=headers,
         )
         # Disable redirects so credentials cannot follow a different endpoint and
         # an implicit extra HTTP request cannot escape attempt accounting.
@@ -256,6 +283,17 @@ def _normalize(record, body, config):
         record["output_tokens"] = _token_count(usage.get("completion_tokens"))
         input_details = usage.get("prompt_tokens_details") or {}
         output_details = usage.get("completion_tokens_details") or {}
+    elif config.api == "anthropic_messages":
+        content = body.get("content") or []
+        text_parts = [part.get("text", "") for part in content
+                      if part.get("type") == "text" and isinstance(part.get("text"), str)]
+        record["raw_response_text"] = "".join(text_parts)
+        record["finish_reason"] = body.get("stop_reason")
+        record["truncated"] = body.get("stop_reason") == "max_tokens"
+        record["input_tokens"] = _token_count(usage.get("input_tokens"))
+        record["output_tokens"] = _token_count(usage.get("output_tokens"))
+        input_details = {"cached_tokens": usage.get("cache_read_input_tokens")}
+        output_details = {"reasoning_tokens": usage.get("thinking_tokens")}
     else:
         text_parts, summary_parts, encrypted = [], [], []
         for item in body.get("output") or []:
@@ -312,7 +350,7 @@ class Gate1Client:
         self.models = copy.deepcopy(models)
         for config in self.models.values():
             if config.api not in ENDPOINTS:
-                raise ValueError("Model api must be chat or responses")
+                raise ValueError("Unknown model API protocol")
             for price in (config.price_input_per_mtok, config.price_output_per_mtok,
                           config.price_cached_input_per_mtok):
                 if price is not None and (not math.isfinite(price) or price < 0):
@@ -343,12 +381,19 @@ class Gate1Client:
             deviations.append({"parameter": "max_output_tokens",
                                "configured": config.max_output_tokens, "sent": cap,
                                "reason": "Explicit caller override for diagnostic"})
-        body = {"model": config.name, "store": False}
+        body = {"model": config.name}
         if config.api == "chat":
             if reasoning_effort is not None:
                 raise ValueError("Reasoning effort is not applicable to a chat model")
             body.update(messages=[{"role": "user", "content": prompt}],
                         temperature=config.temperature, top_p=config.top_p, max_tokens=cap, n=1)
+        elif config.api == "anthropic_messages":
+            if reasoning_effort is not None:
+                raise ValueError("Reasoning effort is not applicable to this model")
+            body.update(messages=[{"role": "user", "content": prompt}], max_tokens=cap)
+            for parameter, intended in (("temperature", 0.7), ("top_p", 1)):
+                deviations.append({"parameter": parameter, "intended": intended, "sent": None,
+                                   "reason": "Omitted per Claude Haiku 5.5 API guidance"})
         else:
             effort = config.reasoning_effort if reasoning_effort is None else reasoning_effort
             body.update(input=prompt, max_output_tokens=cap,
@@ -387,7 +432,7 @@ class Gate1Client:
             if self.spent_usd + estimate > self.budget_usd:
                 raise BudgetExceeded("Next attempt would exceed the configured budget estimate")
             if isinstance(self.transport, UrllibTransport):
-                self.transport.prepare()
+                self.transport.prepare(config.api)
             record = empty_record(context)
             record.update(call_id=str(uuid.uuid4()), decision_id=decision_id,
                           purpose=context.get("purpose", "completion"),
