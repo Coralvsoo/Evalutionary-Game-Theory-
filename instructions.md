@@ -44,6 +44,13 @@ The runner uses the frozen model configuration for both models: reasoning
 `low`, 2048 output tokens, and the configured temperature/top-p policy. Do not
 add `--fake-transport` for the real pilot.
 
+Claude Haiku 5.5 is available on the separate branch
+`experiment/claude-haiku-5-5` as an additional model option. It requires
+`ANTHROPIC_API_KEY` and uses Anthropic's Messages API; `OPENAI_API_KEY` does not
+authenticate Claude requests. Run the same comprehension, format-reliability,
+and fixed-state screening gates before treating it as comparable to the GPT
+models. Use the model ID `claude-haiku-5-5` and a separate ledger/run directory.
+
 Use one shared ledger for all 12 blocks. Do not reuse the ledger from an
 aborted or partial run. The existing interrupted nano artifacts are quarantined
 under `raw_logs/aborted_partial_nano/`; the interrupted parallel pilot is under

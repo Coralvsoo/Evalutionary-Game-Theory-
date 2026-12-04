@@ -105,7 +105,7 @@ class MockModelClient:
 
 
 class Stage2FakeTransport(FakeTransport):
-    """Deterministic offline Responses transport for the Stage 2 runner."""
+    """Deterministic offline transport for Stage 2 protocol smoke runs."""
 
     def __init__(self):
         super().__init__([])
@@ -113,10 +113,20 @@ class Stage2FakeTransport(FakeTransport):
     def send(self, url, body):
         self.requests.append({"url": url, "body": json.loads(json.dumps(body))})
         prompt = body.get("input", "")
+        if not prompt:
+            messages = body.get("messages", [])
+            if messages:
+                prompt = messages[-1].get("content", "")
         digest = hashlib.sha256(prompt.encode("utf-8")).digest()
         action = ("C", "O", "U")[digest[0] % 3]
         p_high = round(int.from_bytes(digest[1:3], "big") / 65535, 3)
         text = json.dumps({"action": action, "p_high": p_high})
+        if "api.anthropic.com" in url:
+            return 200, {"request-id": f"fake-stage2-{len(self.requests)}"}, {
+                "id": f"fake-{len(self.requests)}", "type": "message", "role": "assistant",
+                "model": "claude-haiku-5-5-fake", "content": [{"type": "text", "text": text}],
+                "stop_reason": "end_turn", "usage": {"input_tokens": len(prompt) // 4,
+                                                         "output_tokens": len(text) // 4}}
         return 200, {"x-request-id": f"fake-stage2-{len(self.requests)}"}, \
             make_fake_responses_body(text, model="fake-v1", response_id=f"fake-{len(self.requests)}")
 
@@ -173,9 +183,10 @@ class GateModelClient:
         self.fallback_guard = fallback_guard
 
     def get_decision(self, agent_id, prompt_text, context):
-        decision = self.client.decide(self.model, prompt_text, context,
-                                      max_output_tokens=2048,
-                                      reasoning_effort="low")
+        decision_args = {"max_output_tokens": 2048}
+        if self.client.models[self.model].api != "anthropic_messages":
+            decision_args["reasoning_effort"] = "low"
+        decision = self.client.decide(self.model, prompt_text, context, **decision_args)
         attempts = decision.attempts
         selected = attempts[-1].record
         if self.fallback_guard is not None:
@@ -455,7 +466,8 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out-dir", default="raw_logs")
     ap.add_argument("--model", default="fake",
-                    choices=("fake", "gpt-5-nano-2025-08-07", "gpt-5.6-luna"))
+                    choices=("fake", "gpt-5-nano-2025-08-07", "gpt-5.6-luna",
+                             "claude-haiku-5-5"))
     ap.add_argument("--budget", type=float, default=40.0)
     ap.add_argument("--ledger", default="raw_logs/stage2_spend_ledger.json")
     ap.add_argument("--fake-transport", action="store_true",
