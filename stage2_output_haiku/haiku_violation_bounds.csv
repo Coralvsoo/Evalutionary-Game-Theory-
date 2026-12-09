@@ -1,0 +1,5 @@
+set,scope,violations,decisions,upper_95
+effort_low,all decisions,0,8640,0.00035
+effort_low,"exposed, rounds 11-30 (audit 10%)",0,1440,0.00208
+no_effort,all decisions,0,8640,0.00035
+no_effort,"exposed, rounds 11-30 (audit 10%)",0,1440,0.00208

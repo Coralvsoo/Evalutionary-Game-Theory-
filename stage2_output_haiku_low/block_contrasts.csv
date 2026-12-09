@@ -1,0 +1,7 @@
+model,seed,early_harm_exposed_perf_hidden,early_harm_exposed_perf_revealed,early_harm_always_strong_perf,early_harm_exposed_rand,early_harm_always_strong_rand,selection,information
+haiku,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+haiku,2,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+haiku,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+haiku,4,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+haiku,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+haiku,6,0.0,0.0,0.0,0.0,0.0,0.0,0.0
