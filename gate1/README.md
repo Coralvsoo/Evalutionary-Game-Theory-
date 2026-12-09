@@ -23,7 +23,7 @@ Use the same `--run-dir` for the quiz, the strategy signal and the report, so th
 
 ## Settings
 
-Models, prices, token caps and reasoning effort are in `gate1/models.json`. Prices and their sources are recorded per model. OpenAI models use the OpenAI API; Claude Haiku 5.5 uses Anthropic's Messages API with its own key and request format. gpt-4.1 models use temperature 0.7 and top-p 1. Reasoning models don't accept those settings, so each log record lists them as deviations.
+Models, prices, token caps and reasoning effort are in `gate1/models.json`. Prices and their sources are recorded per model. OpenAI models use the OpenAI API; Claude Haiku 5.5 uses Anthropic's Messages API with its own key and request format. Haiku uses adaptive thinking with `output_config.effort` set explicitly to `low`. gpt-4.1 models use temperature 0.7 and top-p 1. Reasoning models don't accept those settings, so each log record lists them as deviations.
 
 ## What gets logged
 

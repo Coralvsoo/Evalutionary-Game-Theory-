@@ -184,7 +184,7 @@ class GateModelClient:
 
     def get_decision(self, agent_id, prompt_text, context):
         decision_args = {"max_output_tokens": 2048}
-        if self.client.models[self.model].api != "anthropic_messages":
+        if self.client.models[self.model].reasoning:
             decision_args["reasoning_effort"] = "low"
         decision = self.client.decide(self.model, prompt_text, context, **decision_args)
         attempts = decision.attempts

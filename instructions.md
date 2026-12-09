@@ -50,6 +50,8 @@ Claude Haiku 5.5 is available on the separate branch
 authenticate Claude requests. Run the same comprehension, format-reliability,
 and fixed-state screening gates before treating it as comparable to the GPT
 models. Use the model ID `claude-haiku-5-5` and a separate ledger/run directory.
+For Haiku 5.5, the runner enables adaptive thinking and explicitly sends
+`output_config.effort: low` in the Anthropic Messages API request.
 
 Use one shared ledger for all 12 blocks. Do not reuse the ledger from an
 aborted or partial run. The existing interrupted nano artifacts are quarantined
