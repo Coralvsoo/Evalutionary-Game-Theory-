@@ -47,17 +47,17 @@
   "claude-haiku-5-5": {
     "name": "claude-haiku-5-5",
     "api": "anthropic_messages",
-    "reasoning": false,
+    "reasoning": true,
     "temperature": null,
     "top_p": null,
     "max_output_tokens": 2048,
-    "reasoning_effort": null,
+    "reasoning_effort": "low",
     "reasoning_summary": null,
     "price_input_per_mtok": 0.1,
     "price_cached_input_per_mtok": 0.01,
     "price_output_per_mtok": 0.5,
     "price_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview accessed 2026-11-24",
-    "notes": "Anthropic Messages API. Pricing configured from current standard short-context list prices; verify account pricing before budgeting."
+    "notes": "Anthropic Messages API with adaptive thinking and output_config.effort=low. Haiku 5.5 supports effort levels and defaults to medium; low is explicitly sent for this pilot. Pricing configured from current standard short-context list prices; verify account pricing before budgeting."
   },
   "gpt-5-nano-2025-08-07": {
     "name": "gpt-5-nano-2025-08-07",

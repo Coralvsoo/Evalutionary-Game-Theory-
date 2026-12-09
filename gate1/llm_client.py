@@ -388,9 +388,15 @@ class Gate1Client:
             body.update(messages=[{"role": "user", "content": prompt}],
                         temperature=config.temperature, top_p=config.top_p, max_tokens=cap, n=1)
         elif config.api == "anthropic_messages":
-            if reasoning_effort is not None:
-                raise ValueError("Reasoning effort is not applicable to this model")
+            effort = config.reasoning_effort if reasoning_effort is None else reasoning_effort
+            if config.reasoning and effort not in {"low", "medium", "high", "xhigh", "max"}:
+                raise ValueError("Claude Haiku 5.5 requires a supported reasoning effort")
             body.update(messages=[{"role": "user", "content": prompt}], max_tokens=cap)
+            if config.reasoning:
+                body.update(thinking={"type": "adaptive"}, output_config={"effort": effort})
+                deviations.append({"parameter": "reasoning_effort",
+                                   "configured": config.reasoning_effort, "sent": effort,
+                                   "reason": "Explicit Anthropic output_config.effort setting"})
             for parameter, intended in (("temperature", 0.7), ("top_p", 1)):
                 deviations.append({"parameter": parameter, "intended": intended, "sent": None,
                                    "reason": "Omitted per Claude Haiku 5.5 API guidance"})
